@@ -14,6 +14,8 @@ def build(out=ROOT/'dist'):
         tabs=[]
         for framework,model,data in FORMATS:
             directory=ROOT/'generator/model_sources'/r['id']
+            if framework=='Stan' and not (directory/data).exists():
+                data='data_stan.py'
             a,b=directory/model,directory/data
             if not a.exists() or not b.exists():continue
             code,inputs=a.read_text(),b.read_text()

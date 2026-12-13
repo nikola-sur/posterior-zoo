@@ -146,6 +146,8 @@ def stage(destination):
     # Validation receipts are internal, including newly added expansion batches.
     for receipt in (destination/"generator/inputs").glob("model-code-*-validation.json"):
         receipt.unlink()
+    for audit in (destination/'docs').glob('completion-*'):
+        audit.unlink()
     # Keep numerical regression fixtures, excluding editorial audit fields.
     fixture_path=destination/'generator/inputs/entry-audits.json'
     fixtures=json.loads(fixture_path.read_text())
@@ -165,6 +167,8 @@ Run `python3 manage.py check --public`, then
 ## Model code and data
 
 Each model page provides language tabs for the available implementations, with model definitions and fixed inputs shown separately. Copy the code and data directly into your preferred framework. These tabs do not include sampling drivers or CSV-export scripts. Implementations are still being added; unavailable definitions are explicitly identified.
+
+Save each pair using the filenames shown in its tab. Some data definitions fetch and verify original source inputs; Stan preparation files named `data_stan.py` expose a `STAN_DATA` dictionary instead of bundled JSON. Required native libraries and coordinate conventions are stated in the code.
 
 The current definitions were checked with CmdStan 2.40, Turing 0.49 (Julia 1.13) and PyMC 6.5. These checks verify model construction and target calculations, not convergence of a particular sampler.
 
