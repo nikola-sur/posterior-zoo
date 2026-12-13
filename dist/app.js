@@ -1,0 +1,152 @@
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+const main=$('#main')
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const paths={book:'M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-4-7 4Z',down:'m6 9 6 6 6-6',search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',list:'M3 5h18M3 12h18M3 19h18',filter:'M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z',zoom:'M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6'}
+function icon(name,size=18,fill=false){return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+paths[name]+'"/></svg>'}
+let items=[],saved=new Set(),selected={},query='',sort='Featured',layout='grid',previous='',scroll=0,returnTo='#/'
+try{saved=new Set(JSON.parse(localStorage.getItem('zoo-saved')||'[]'))}catch{}
+const groups={'Research area':r=>r.areas,'Geometry & structure':r=>r.tags,'Dimension':r=>[r.dim==null?'Other or unspecified':r.dim<=2?'1–2 dimensions':r.dim<10?'3–9 dimensions':r.dim<100?'10–99 dimensions':'High dimensional (100+)'],'Distribution':r=>[({posterior:'Bayesian posterior',constructed:'Constructed',physical:'Physical system','constrained distribution':'Constrained'})[r.kind]],'Figure type':r=>[r.view],'Implementation':r=>r.code?['Stan available',r.code,...(r.data?['Data included']:[])]:['Source links only'],'Evidence':r=>[r.status==='lead'?'Literature lead':'Vetted record']}
+function dim(r){return r.dim?r.dim.toLocaleString('en-US')+'D':r.tags.includes('Variable dimension')?'Variable dimension':r.tags.includes('Discrete structure')?'Discrete':''}
+function bookmark(r){
+ const on=saved.has(r.id)
+ return '<button class="save '+(on?'on':'')+'" data-save="'+r.id+'" aria-pressed="'+on+'" aria-label="'+(on?'Unsave ':'Save ')+esc(r.title)+'" title="'+(on?'Unsave':'Save')+'">'+icon('book',19,on)+'</button>'
+}
+function updateSaved(){$('#savedcount').textContent=saved.size?' ('+saved.size+')':''}
+function card(r,i){
+ let figure=r.fig?'<div class="plot"><img '+(i>5?'loading="lazy"':'')+' src="plots/'+r.id+'.webp" alt="'+esc(r.fig[0]+' · '+r.fig[1])+'">'+(['Diagnostics','Structure & inputs','Published summaries'].includes(r.view)?'<span class="plotlabel">'+esc(r.fig[0])+'</span>':'')+'</div>':'<div class="paperonly"><small>Paper only'+(r.year?' · '+r.year:'')+'</small><p>'+esc(r.paper)+'</p></div>'
+ let tags=r.tags.slice(0,2)
+ if(!tags.length)tags=[r.kind==='posterior'?'Bayesian posterior':r.kind==='physical'?'Physical system':'Constructed']
+ return '<article class="card">'+figure+'<div class="body"><div class="meta"><span>'+esc(r.areas[0])+'</span><span class="dim">'+dim(r)+'</span></div><h2><a href="#/model/'+r.id+'">'+esc(r.title)+'</a></h2><div class="cardfoot"><div class="pills">'+tags.map(t=>'<span class="pill">'+esc(t)+'</span>').join('')+'</div>'+bookmark(r)+'</div></div></article>'
+}
+let facets={}
+function matching(r,skip=''){
+ if(location.hash==='#/saved'&&!saved.has(r.id))return false
+ if(!query.toLowerCase().trim().split(/\s+/).every(q=>r.search.includes(q)))return false
+ return Object.keys(selected).every(g=>g===skip||!selected[g].length||groups[g](r).some(x=>selected[g].includes(x)))
+}
+function refresh(){
+ const filtered=items.filter(r=>matching(r))
+ if(sort==='Name A–Z')filtered.sort((a,b)=>a.title.localeCompare(b.title))
+ if(sort==='Dimension')filtered.sort((a,b)=>(b.dim||0)-(a.dim||0))
+ if(sort==='Newest')filtered.sort((a,b)=>(b.year||0)-(a.year||0))
+ $('.count').textContent=filtered.length+(filtered.length===1?' result':' results')
+ $('.done').textContent='Show '+$('.count').textContent
+ $('.chips').innerHTML=Object.entries(selected).flatMap(([g,arr])=>arr.map(t=>'<button class="chip" data-remove="'+esc(g)+'" data-tag="'+esc(t)+'">'+esc(t)+' ×</button>')).join('')
+ const n=$('.chips').childElementCount
+ $('.mobile').innerHTML=icon('filter',16)+' Filters'+(n?' ('+n+')':'')
+ $('.reset').hidden=!n&&!query
+ for(let g in facets){
+  let available=items.filter(r=>matching(r,g))
+  for(const node of facets[g]){
+   node.checked=selected[g]?.includes(node.value)||false
+   node.parentElement.lastElementChild.textContent=available.filter(r=>groups[g](r).includes(node.value)).length
+  }
+ }
+ $('.grid').innerHTML=filtered.map(card).join('')||'<div class="empty"><h2>'+(location.hash==='#/saved'&&!saved.size?'No saved distributions yet':'No matching distributions')+'</h2><p>'+(location.hash==='#/saved'&&!saved.size?'Use the bookmark on a distribution to save it in this browser.':'Try a broader search or remove a filter.')+'</p><button class="plain resetAll">Explore all distributions</button></div>'
+ const u=new URL(location.href);u.search=''
+ if(query)u.searchParams.set('q',query)
+ if(sort!=='Featured')u.searchParams.set('sort',sort)
+ if(layout!=='grid')u.searchParams.set('layout',layout)
+ for(const [k,arr] of Object.entries(selected))for(const v of arr)u.searchParams.append(k,v)
+ history.replaceState(null,'',u)
+}
+function filterMarkup(){
+ return Object.entries(groups).map(([g,get])=>{
+ let values=[...new Set(items.flatMap(get))]
+ if(g==='Research area')values=['Phylogenetics','Physics','Astronomy','Chemistry & molecules','Constructed targets','Statistics',...values.sort().filter(v=>!['Phylogenetics','Physics','Astronomy','Chemistry & molecules','Constructed targets','Statistics'].includes(v))]
+ if(g==='Geometry & structure')values=['Multimodal','Thin shells','Curved ridges','Funnel geometry','Symmetry','Discrete structure','Phase transitions','Rare events','Unequal weights','Variable dimension','Constrained support','Metastability','Topological barriers']
+ if(g==='Dimension')values=['1–2 dimensions','3–9 dimensions','10–99 dimensions','High dimensional (100+)','Other or unspecified']
+ const limit=g==='Research area'?6:g==='Geometry & structure'?7:99
+ const expand=values.slice(limit).some(v=>selected[g]?.includes(v))
+ return '<details '+(['Research area','Geometry & structure','Dimension'].includes(g)||selected[g]?.length?'open':'')+'><summary>'+esc(g)+icon('down',16)+'</summary>'+values.map((t,i)=>'<label '+(i>=limit&&!expand?'style="display:none"':'')+'><input type="checkbox" data-group="'+esc(g)+'" value="'+esc(t)+'">'+esc(t)+'<small></small></label>').join('')+(values.length>limit&&!expand?'<button class="plain more">Show '+(values.length-limit)+' more</button>':'')+'</details>'
+ }).join('')
+}
+function explore(isSaved){
+ const params=new URLSearchParams(location.search)
+ query=params.get('q')||'';sort=params.get('sort')||'Featured';layout=params.get('layout')==='list'?'list':'grid'
+ selected=Object.fromEntries(Object.keys(groups).map(k=>[k,params.getAll(k)]))
+ main.innerHTML='<section class="intro"><div><h1>'+(isSaved?'Saved distributions':'Explore distributions')+'</h1><p>'+(isSaved?'Your bookmarks on this device.':'A visual library of challenging posteriors and sampling benchmarks.')+'</p></div><label class="search">'+icon('search',20)+'<input aria-label="Search distributions" type="search" placeholder="Search models, papers, or keywords" value="'+esc(query)+'"></label></section><div class="layout"><aside class="filters"><div class="filterhead"><strong>Filters</strong><button class="plain reset">Clear all</button><button class="close" aria-label="Close filters">×</button></div>'+filterMarkup()+'<button class="done"></button></aside><section><div class="tools"><div class="count" aria-live="polite"></div><button class="mobile"></button><label class="control"><span>Sort by</span><span class="select"><select aria-label="Sort by">'+['Featured','Name A–Z','Dimension','Newest'].map(k=>'<option '+(k===sort?'selected':'')+'>'+k+'</option>').join('')+'</select>'+icon('down',16)+'</span></label><div class="switch">'+['grid','list'].map(k=>'<button data-layout="'+k+'" aria-label="'+k+' view" aria-pressed="'+(layout===k)+'" class="'+(layout===k?'on':'')+'">'+icon(k)+'</button>').join('')+'</div></div><div class="chips"></div><div class="grid '+(layout==='list'?'list':'')+'"></div></section></div>'
+ facets=Object.fromEntries(Object.keys(groups).map(g=>[g,all('[data-group="'+g+'"]')]))
+ $('.search input').oninput=e=>{query=e.target.value;refresh()}
+ $('select').onchange=e=>{sort=e.target.value;refresh()}
+ $('.filters').onchange=e=>{let k=e.target.dataset.group;selected[k]=facets[k].filter(n=>n.checked).map(n=>n.value);refresh()}
+ refresh()
+}
+function link(url,name){return /^https?:\/\//i.test(url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+'</a>':esc(name)}
+function fig(r){return '<img src="plots/'+r.id+(r.second?'-alt':'')+'.webp" alt="'+esc(r.fig[1])+'">'}
+function caption(r){return '<figcaption><b>'+esc(r.fig[0])+'.</b> '+esc(r.fig[1])+'</figcaption>'}
+function provenance(r){
+ if(!r.figure_provenance)return ''
+ const p=r.figure_provenance
+ return '<div class="section prose"><h2>Figure provenance</h2><p>'+esc(p.method)+'</p><p>'+esc(p.uncertainty)+'</p><details><summary>Parameters and reproduction</summary><p>'+esc(JSON.stringify(p.parameters))+'</p><p>Plot seed: '+esc(p.seed==null?'not used (deterministic calculation)':p.seed)+'</p><pre><code>'+esc(p.command)+'</code></pre></details>'+(r.figure_data?'<p><a download href="figure-data/'+r.id+'.json">Download figure values and provenance</a></p>':'')+'</div>'
+}
+function section(r){
+ if(!r.code)return '<h2>Implementation</h2><p>'+esc(r.publication_note||'Stan source is unavailable for this entry.')+'</p><p>'+esc(r.run)+'</p>'
+ const note={'Stan exact sum':'This generated-quantities program sums finite-state weights using fixed_param. It provides a reference value for this target.','Stan local sampler':'A custom local transition runs inside CmdStan using fixed_param. The program may require an external kernel and prepared inputs.','Stan + external code':'This Stan file calls a model-specific external implementation. Compilation also requires its native header, dependencies and data.','Stan model':'The dimension shown is the number of sampled coordinates in this parameterization.'}
+ return '<div class="row"><h2>'+esc(r.code)+'</h2><div class="links"><button id="copy">Copy code</button><a download href="stan/'+r.id+'.stan">Download .stan</a>'+(r.support?'<a download href="support/'+r.id+'.zip">Preparation files</a>':'')+(r.data?'<a download href="data/'+r.id+'.json">Data .json</a>':'')+'</div></div><p>'+note[r.code]+(r.data?'':' Input data or build dependencies must be obtained separately.')+'</p><pre tabindex="0"><code>Loading source…</code></pre>'+(r.model?'<p>'+esc(r.model)+'</p>':'')
+}
+function setupFigure(r,second=false){
+ const current=second?{...r,second:true,fig:r.alt}:r
+ const buttons=r.alt?'<div class="views">'+[r.fig,r.alt].map((f,j)=>'<button aria-pressed="'+(Boolean(j)===second)+'" data-view="'+j+'">'+esc(f[0])+'</button>').join('')+'</div>':''
+ $('.spread figure').innerHTML=buttons+'<button class="figurebox" aria-label="Enlarge figure">'+fig(current)+icon('zoom',20)+'</button>'+caption(current)
+ for(const btn of all('[data-view]'))btn.onclick=()=>setupFigure(r,btn.dataset.view==='1')
+ $('.figurebox').onclick=()=>{$('#zoom div').innerHTML='<figure>'+fig(current)+caption(current)+'</figure>';$('#zoom').showModal()}
+}
+async function detail(r){
+ document.title=r.title+' · Posterior Zoo'
+ let url=r.doi?'https://doi.org/'+r.doi:r.work||r.sources[0]?.url
+ const intro='<div class="prose"><h2>Background</h2><p>'+esc(r.overview||r.instance)+'</p><h3>Why sampling is hard</h3><p>'+esc(r.evidence)+'</p></div>'
+ main.innerHTML='<a class="back" href="'+returnTo+'">‹ &nbsp; Back to '+(returnTo==='#/saved'?'saved':'collection')+'</a><article class="detail"><div class="meta">'+esc(r.domain)+(r.status==='lead'?' &nbsp; · &nbsp; Literature lead':'')+(dim(r)?' &nbsp; · &nbsp; '+dim(r):'')+'</div><div class="row"><h1>'+esc(r.title)+'</h1>'+bookmark(r)+'</div><div class="pills">'+r.tags.map(t=>'<button class="pill" data-filter="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div><div class="spread">'+(r.fig?'<figure><button class="figurebox" aria-label="Enlarge figure">'+fig(r)+icon('zoom',20)+'</button>'+caption(r)+'</figure>':'<div class="prose"><p class="kicker">Paper only</p><h2>'+esc(r.name)+'</h2><p>See the original study for the published figures and sampling evidence.</p><p>'+link(url,r.paper)+'</p></div>')+intro+'</div><div class="section prose"><h2>What to measure</h2><p>'+esc(r.estimand)+'</p><h3>Reference and limitations</h3><p>'+esc(r.reference)+'</p><p>'+esc(r.caveat)+'</p>'+(r.overview?'<details><summary>Full specification</summary>'+esc(r.instance)+'</details>':'')+'</div>'+provenance(r)+'<div class="section prose" id="code">'+section(r)+'</div><div class="section prose"><h2>Paper and resources</h2><p class="paperlink">'+link(url,r.paper)+'</p><p>'+esc([r.year,r.doi].filter(Boolean).join(' · '))+'</p><div class="links">'+r.sources.filter(s=>s.url!==url||/Fig|§|Table/.test(s.label)).map(s=>link(s.url,s.label)).join('')+'</div><details><summary>Data access and reuse</summary>'+esc(r.rights)+'</details></div></article>'
+ if(r.fig)setupFigure(r)
+ if(r.code){
+ const target=$('#code pre code'),copy=$('#copy')
+ try{
+ const response=await fetch('stan/'+r.id+'.stan');if(!response.ok)throw Error()
+ const source=await response.text();target.textContent=source
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(source);copy.textContent='Copied'}catch{let range=document.createRange();range.selectNodeContents(target);window.getSelection().removeAllRanges();window.getSelection().addRange(range);copy.textContent='Selected for copying'}setTimeout(()=>copy.textContent='Copy code',2000)}
+ }catch{target.textContent='Unable to load this file. Try the download link.';copy.hidden=true}
+ }
+}
+function about(){
+ main.innerHTML='<article class="about prose"><a class="back" href="#/">‹ &nbsp; Explore distributions</a><h1>About Posterior Zoo</h1><p>Can a sampler find both orbital solutions for a binary star? Can it recover the right probability of each tree, or move between phases of a magnet? This collection brings together 160 specific problems where exploring the full distribution is a scientific question.</p><h2>Reading the figures</h2><p>Density plots evaluate the target on a grid. Slices hold coordinates fixed, while marginals integrate them out. A plot of independent draws represents just the displayed coordinates. Regional masses show how much probability belongs to a defined event.</p><p>Diagnostic plots show estimates from finite runs. A chain can miss a mode entirely. A starting tree describes an initialization. Diagrams labeled problem geometry illustrate a mechanism or constraint. The figure caption identifies measured values, illustrative examples and fixed parameters. Use the figure type filter to restrict the collection to density views or marginal probabilities.</p><h2>Choosing an example</h2><p>Multiple choices within a filter are alternatives. Choices across filters are combined. High dimensional means at least 100 coordinates in the recorded representation, including binary states where the native count is available. A discrete system may have a continuous auxiliary representation. Tag assignments are editorial and can overlap.</p><p>Some examples reconstruct a published simulation or use an alternative prior. Each page records what the implementation measures and what its reference can establish. Vetted records have a specific instance, evidence and identifiable source material or a reconstructible implementation. Literature leads have an open question about the target, reference, evidence or reuse. That designation comes from the original catalog review. A code listing alone does not establish a replication.</p><h2>Using the code</h2><p>Stan model files specify the log density. Some call external functions. Other programs sum finite probabilities or execute a custom local transition in fixed-parameter mode. The labels distinguish these uses. See each record for data availability and the original authors’ reuse terms.</p><p>Sampler diagnostics use the archived four-seed comparison of Pigeons.jl 0.4.10 and CmdStan 2.37.0 where available. The pilot and calibrated runs have different budgets. A dashed reference may be empirical.</p><h2>Catalogue review</h2><p>The figure inventory records the evidence, limitations and next step for every entry. Public downloads are restricted to reviewed mathematical implementations and inputs; other cases link to their original sources.</p><p><a href="figure-inventory.csv" download>Download the 160-entry figure inventory</a> · <a href="rights.html">Publication and reuse notes</a></p><h2>Credits</h2><p>Figures were rendered for this collection from the stated formulas, observations and numerical results.</p></article>'
+}
+function panel(open){
+ $('.filters').classList.toggle('show',open);document.body.style.overflow=open?'hidden':''
+ if(open)$('.filters .close').focus();else $('.mobile').focus()
+}
+function route(){
+ const path=location.hash||'#/',isModel=path.startsWith('#/model/'),isSaved=path==='#/saved',isAbout=path==='#/about'
+ document.body.style.overflow='';document.title='Posterior Zoo'
+ if($('#zoom').open)$('#zoom').close()
+ for(const el of all('nav a'))el.classList.toggle('active',el.id===(isSaved?'saved':isAbout?'about':'explore'))
+ if(isModel){
+  if(['#/','#/saved'].includes(previous)){scroll=window.scrollY;returnTo=previous}
+  const item=items.find(x=>x.id===path.slice(8))
+  if(item)detail(item);else main.innerHTML='<p class="back">Unknown distribution. &nbsp;<a href="#/">Browse the collection</a></p>'
+ }else if(isAbout)about();else explore(isSaved)
+ window.scrollTo(0,previous.startsWith('#/model/')&&path===returnTo?scroll:0);previous=path
+}
+main.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return
+ const d=b.dataset
+ if(d.save){
+  saved.has(d.save)?saved.delete(d.save):saved.add(d.save)
+  try{localStorage.setItem('zoo-saved',JSON.stringify([...saved]))}catch{}
+  b.outerHTML=bookmark(items.find(r=>r.id===d.save));updateSaved()
+  if(location.hash==='#/saved')refresh()
+ }else if(d.layout){layout=d.layout;$('.grid').className='grid '+(layout==='list'?'list':'');all('[data-layout]').forEach(n=>{n.classList.toggle('on',n===b);n.setAttribute('aria-pressed',n===b)});refresh()}
+ else if(d.remove){selected[d.remove]=selected[d.remove].filter(t=>t!==d.tag);refresh()}
+ else if(d.filter){scroll=0;let u=new URL(location.href);u.search='';u.searchParams.set('Geometry & structure',d.filter);u.hash='#/';location.href=u}
+ else if(b.matches('.reset,.resetAll')){query='';$('.search input').value='';for(let k in selected)selected[k]=[];refresh();if(b.matches('.resetAll'))location.hash='#/'}
+ else if(b.matches('.more')){b.parentNode.querySelectorAll('label').forEach(n=>n.style.display='flex');b.remove()}
+ else if(b.matches('.mobile'))panel(true)
+ else if(b.matches('.done,.close'))panel(false)
+})
+$('#zoom .close').onclick=()=>$('#zoom').close()
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.filters.show'))panel(false)})
+history.scrollRestoration='manual'
+fetch('catalog.json').then(r=>r.json()).then(data=>{
+ items=data
+ for(const r of items)r.search=[r.title,r.name,r.id,r.domain,r.areas.join(' '),r.tags.join(' '),r.paper,r.doi,r.year,r.kind,r.instance,r.code,r.overview,r.evidence,r.dim>=100?'high dimensional high-dimensional':'',r.fig[0],r.view].join(' ').toLowerCase()
+ updateSaved();window.addEventListener('hashchange',route);route()
+}).catch(err=>{main.textContent='The catalog could not load. Please reload this page.';console.error(err)})

@@ -1,0 +1,36 @@
+{
+  "id": "fernandez-nuclear-family-35",
+  "values": {
+    "joint_parent_mass": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        2.543125042915235e-06,
+        0.49999872843747856
+      ],
+      [
+        0.0,
+        0.49999872843747856,
+        0.0
+      ]
+    ]
+  },
+  "method": "Rational enumeration of 27 genotype triples; seven have positive mass.",
+  "parameters": {
+    "founder_A_frequency": 0.75,
+    "observed_AA": 17,
+    "observed_Aa": 17,
+    "untyped_children": 1
+  },
+  "seed": null,
+  "command": "python generator/improve_figures.py --output dist",
+  "source_urls": [
+    "https://doi.org/10.1186/1297-9686-33-4-337",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2705411/pdf/#page=27"
+  ],
+  "uncertainty": "Exact finite sums or analytic formulas evaluated numerically; no Monte Carlo draws."
+}

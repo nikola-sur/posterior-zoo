@@ -1,0 +1,33 @@
+{
+  "id": "quadrangulation-orientations",
+  "values": {
+    "labels": [
+      "Left sector",
+      "Central",
+      "Right sector"
+    ],
+    "counts": [
+      121,
+      1,
+      121
+    ],
+    "probability": [
+      0.49794238683127573,
+      0.00411522633744856,
+      0.49794238683127573
+    ]
+  },
+  "method": "Enumeration through directed four-cycle reversals; prescribed outdegrees are preserved.",
+  "parameters": {
+    "n": 6,
+    "vertices": 31,
+    "edges": 58
+  },
+  "seed": null,
+  "command": "python generator/improve_figures.py --output dist",
+  "source_urls": [
+    "https://doi.org/10.46298/dmtcs.1376",
+    "https://arxiv.org/abs/1602.02941"
+  ],
+  "uncertainty": "Exact finite sums or analytic formulas evaluated numerically; no Monte Carlo draws."
+}

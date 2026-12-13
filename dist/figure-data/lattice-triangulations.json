@@ -1,0 +1,48 @@
+{
+  "id": "lattice-triangulations",
+  "values": {
+    "height": [
+      -12,
+      -10,
+      -8,
+      -6,
+      -4,
+      -2,
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+    ],
+    "probability": [
+      0.34426865911922677,
+      0.15300843886199253,
+      0.002720160401974303,
+      2.7414481558238107e-06,
+      1.686499591570474e-10,
+      6.447673057630999e-16,
+      6.167593998390139e-22,
+      6.447673057630999e-16,
+      1.686499591570474e-10,
+      2.7414481558238107e-06,
+      0.002720160401974303,
+      0.15300843886199253,
+      0.34426865911922677
+    ]
+  },
+  "method": "Integer dynamic programming and exact integer weights; floating-point normalization.",
+  "parameters": {
+    "width": 1,
+    "height": 12,
+    "lambda": 2
+  },
+  "seed": null,
+  "command": "python generator/improve_figures.py --output dist",
+  "source_urls": [
+    "https://doi.org/10.1214/14-AAP1033",
+    "https://arxiv.org/abs/1211.1784"
+  ],
+  "uncertainty": "Exact finite sums or analytic formulas evaluated numerically; no Monte Carlo draws."
+}

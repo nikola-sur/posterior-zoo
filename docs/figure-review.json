@@ -1,0 +1,35 @@
+{
+  "records": 160,
+  "views": 181,
+  "baseline_leads": {
+    "Density & draws": 27,
+    "Structure & inputs": 41,
+    "Mass & marginals": 24,
+    "Published summaries": 14,
+    "Diagnostics": 54
+  },
+  "current_leads": {
+    "Density & draws": 27,
+    "Mass & marginals": 32,
+    "Structure & inputs": 40,
+    "Published summaries": 14,
+    "Diagnostics": 47
+  },
+  "priorities": {
+    "Review": 37,
+    "Medium": 28,
+    "Completed": 8,
+    "High": 87
+  },
+  "improved": [
+    "phylo-ds1",
+    "aoki-forbidden-diagonal",
+    "crafts-inpainting-highnoise-0",
+    "hexagon-matchings",
+    "quadrangulation-orientations",
+    "lattice-triangulations",
+    "jpda-five-by-sixteen",
+    "fernandez-nuclear-family-35"
+  ],
+  "scope": "Editorial and reproducibility inventory of all 160 records. This does not independently recertify all papers or archived experiments."
+}

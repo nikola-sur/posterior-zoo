@@ -1,0 +1,36 @@
+{
+  "id": "jpda-five-by-sixteen",
+  "values": {
+    "detected_targets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "probability": [
+      2.000657761467994e-05,
+      0.0008874828322969005,
+      0.014578098018838923,
+      0.11045229512087651,
+      0.3844497274280197,
+      0.4896123900223533
+    ]
+  },
+  "method": "Exhaustive weighted enumeration of gated injective partial assignments.",
+  "parameters": {
+    "targets": 5,
+    "observations": 16,
+    "detection_probability": 0.8,
+    "clutter_intensity": 0.5,
+    "gate_squared_radius": 4
+  },
+  "seed": null,
+  "command": "python generator/improve_figures.py --output dist",
+  "source_urls": [
+    "https://people.eecs.berkeley.edu/~sastry/pubs/Pdfs%20of%202009/OhMarkov2009.pdf",
+    "https://doi.org/10.1109/TAC.2009.2012975"
+  ],
+  "uncertainty": "Exact finite sums or analytic formulas evaluated numerically; no Monte Carlo draws."
+}

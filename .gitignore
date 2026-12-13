@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+regenerated/
+public-release/
+research/
+.DS_Store

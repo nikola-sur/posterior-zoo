@@ -1,0 +1,34 @@
+{
+  "id": "hexagon-matchings",
+  "values": {
+    "labels": [
+      "Perfect",
+      "Holes u, v",
+      "Other holes"
+    ],
+    "counts": [
+      1,
+      32,
+      430
+    ],
+    "probability": [
+      0.0021598272138228943,
+      0.06911447084233262,
+      0.9287257019438445
+    ]
+  },
+  "method": "Recursive enumeration of all matchings with zero or two unmatched vertices.",
+  "parameters": {
+    "hexagons": 5,
+    "vertices": 32
+  },
+  "seed": null,
+  "command": "python generator/improve_figures.py --output dist",
+  "source_urls": [
+    "https://arxiv.org/abs/1404.4249",
+    "https://doi.org/10.1371/journal.pone.0147935",
+    "https://github.com/srechner/marathon/tree/f0ee363645e287de59fce2448aab4e91f5a42228/include/marathon/matching",
+    "https://doi.org/10.1145/1008731.1008738"
+  ],
+  "uncertainty": "Exact finite sums or analytic formulas evaluated numerically; no Monte Carlo draws."
+}

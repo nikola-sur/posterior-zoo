@@ -1,0 +1,642 @@
+{
+  "yao-flower-six": {
+    "view": "Density & draws",
+    "figure": "Density"
+  },
+  "neal-funnel-ten": {
+    "view": "Density & draws",
+    "figure": "Exact draws"
+  },
+  "multinest-two-shells-10d": {
+    "view": "Density & draws",
+    "figure": "Density slice"
+  },
+  "sbibm-two-moons-01": {
+    "view": "Density & draws",
+    "figure": "Density"
+  },
+  "noe-mueller-2d": {
+    "view": "Density & draws",
+    "figure": "Density"
+  },
+  "phylo-ds1": {
+    "view": "Structure & inputs",
+    "figure": "Starting tree"
+  },
+  "kou-mixture20": {
+    "view": "Density & draws",
+    "figure": "Density"
+  },
+  "pavliotis-square-difference-42297": {
+    "view": "Density & draws",
+    "figure": "Density"
+  },
+  "physics-potts-cw4": {
+    "view": "Density & draws",
+    "figure": "Density slice"
+  },
+  "archaeology-turin-linen": {
+    "view": "Mass & marginals",
+    "figure": "Marginal"
+  },
+  "vehtari-eight-schools-centered": {
+    "view": "Mass & marginals",
+    "figure": "Marginal"
+  },
+  "fab-manywell-32": {
+    "view": "Mass & marginals",
+    "figure": "Marginal"
+  },
+  "ardizzone-red-conditional": {
+    "view": "Density & draws",
+    "figure": "Density"
+  },
+  "multinest-eggbox": {
+    "view": "Density & draws",
+    "figure": "Density"
+  },
+  "physics-layden-10": {
+    "view": "Mass & marginals",
+    "figure": "Exact mass"
+  },
+  "polychord-rosenbrock-4": {
+    "view": "Density & draws",
+    "figure": "Density slice"
+  },
+  "tak-q0957-usno": {
+    "view": "Mass & marginals",
+    "figure": "Region mass"
+  },
+  "polychord-rastrigin": {
+    "view": "Density & draws",
+    "figure": "Density"
+  },
+  "sbibm-slcp-01": {
+    "view": "Density & draws",
+    "figure": "Density slice"
+  },
+  "beck-au-shear-2dof": {
+    "view": "Density & draws",
+    "figure": "Density"
+  },
+  "latin-square-order-three": {
+    "view": "Structure & inputs",
+    "figure": "Exact support"
+  },
+  "richardson-green-galaxy82": {
+    "view": "Mass & marginals",
+    "figure": "Empirical mass"
+  },
+  "ramsey-stonehenge-ub3788": {
+    "view": "Mass & marginals",
+    "figure": "Marginal"
+  },
+  "physics-phi4-broken": {
+    "view": "Density & draws",
+    "figure": "Density slice"
+  },
+  "gl229-kp": {
+    "view": "Density & draws",
+    "figure": "Likelihood slice"
+  },
+  "phylo-ds6": {
+    "view": "Structure & inputs",
+    "figure": "Starting tree"
+  },
+  "robot-landmark-mirror": {
+    "view": "Density & draws",
+    "figure": "Density slice"
+  },
+  "yao-cauchy-location-100": {
+    "view": "Density & draws",
+    "figure": "Log density"
+  },
+  "green-coal-mining-changepoints": {
+    "view": "Mass & marginals",
+    "figure": "Region mass"
+  },
+  "kou-hp20-square": {
+    "view": "Mass & marginals",
+    "figure": "Exact mass"
+  },
+  "dabg-gmm16-a525": {
+    "view": "Mass & marginals",
+    "figure": "Marginal"
+  },
+  "echard-four-branch-failure": {
+    "view": "Density & draws",
+    "figure": "Density"
+  },
+  "dnest-spike-slab-20": {
+    "view": "Mass & marginals",
+    "figure": "Marginal"
+  },
+  "phylo-five-taxon-mixture": {
+    "view": "Mass & marginals",
+    "figure": "Numerical marginal"
+  },
+  "brewer-galaxyfield47": {
+    "view": "Published summaries",
+    "figure": "Archive"
+  },
+  "cityscapes-mask-flips": {
+    "view": "Mass & marginals",
+    "figure": "Exact mass"
+  },
+  "drton-sur-profile-eight": {
+    "view": "Density & draws",
+    "figure": "Profile"
+  },
+  "physics-hardspheres-swap": {
+    "view": "Structure & inputs",
+    "figure": "Input law"
+  },
+  "dag-alarm": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "fisheries-flathead-2016": {
+    "view": "Published summaries",
+    "figure": "Reported modes"
+  },
+  "schofield-band-errors-three": {
+    "view": "Mass & marginals",
+    "figure": "Exact mass"
+  },
+  "chem-trypsin-benzamidine": {
+    "view": "Published summaries",
+    "figure": "Reported modes"
+  },
+  "partition-c1": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "chem-nanogap-water": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "fasiolo-ricker-zero-process": {
+    "view": "Density & draws",
+    "figure": "Log density"
+  },
+  "physics-cln025-340": {
+    "view": "Mass & marginals",
+    "figure": "Region mass"
+  },
+  "arcusa-columbine-lake-moim": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "peixoto-football-sbm": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "physics-u1-16": {
+    "view": "Density & draws",
+    "figure": "Density slice"
+  },
+  "warner-flat-plate-crack": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "chem-xfel-crambin": {
+    "view": "Mass & marginals",
+    "figure": "Region mass"
+  },
+  "chem-cb8-quinine": {
+    "view": "Published summaries",
+    "figure": "Archive"
+  },
+  "partition-jain-neal": {
+    "view": "Structure & inputs",
+    "figure": "Mode diagram"
+  },
+  "laio-nacl-ion-pair": {
+    "view": "Published summaries",
+    "figure": "Archive"
+  },
+  "deford-grid100": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "herbst-sgu-news-tilted": {
+    "view": "Published summaries",
+    "figure": "Archive"
+  },
+  "edge-triangle-seven": {
+    "view": "Mass & marginals",
+    "figure": "Exact mass"
+  },
+  "physics-dipolar-spin-ice": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "physics-hard-sphere-fcc-hcp": {
+    "view": "Published summaries",
+    "figure": "Archive"
+  },
+  "connecticut-multiscale": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "ballnus-forced-vdp-m5": {
+    "view": "Structure & inputs",
+    "figure": "Observations"
+  },
+  "gw190521-xphm": {
+    "view": "Mass & marginals",
+    "figure": "Region mass"
+  },
+  "desjardins-cd-mnist-rbm": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "hd73526-m1s": {
+    "view": "Mass & marginals",
+    "figure": "Empirical mass"
+  },
+  "ecology-hermann-tortoise": {
+    "view": "Diagnostics",
+    "figure": "Profile"
+  },
+  "m2-sdss-crowded-star-counts": {
+    "view": "Structure & inputs",
+    "figure": "Input law"
+  },
+  "imaging-tracks-meeting": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "imaging-3b-blinking": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "physics-faul-ising": {
+    "view": "Density & draws",
+    "figure": "Density slice"
+  },
+  "kepler51-ttv": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "lisa-katz-binary2": {
+    "view": "Structure & inputs",
+    "figure": "Symmetry diagram"
+  },
+  "whiteley-us-uk-real-exchange-rate": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "lucka-eeg-deep-mask": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "sorrentino-meg-median-50ms": {
+    "view": "Published summaries",
+    "figure": "Reported modes"
+  },
+  "minerva-museum": {
+    "view": "Structure & inputs",
+    "figure": "Input law"
+  },
+  "ecology-brown-thornbill-2001": {
+    "view": "Density & draws",
+    "figure": "Likelihood slice"
+  },
+  "gss-growth-step21": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "ogle-2015-blg-1319": {
+    "view": "Structure & inputs",
+    "figure": "Mode diagram"
+  },
+  "imaging-bamf-emitter-count": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "pg1634-chandra47": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "planck-log-osc": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "chem-silicon-216": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "j0030-stu": {
+    "view": "Published summaries",
+    "figure": "Reported modes"
+  },
+  "chem-rna-uucg": {
+    "view": "Published summaries",
+    "figure": "Archive"
+  },
+  "carlin-chib-radiata42": {
+    "view": "Mass & marginals",
+    "figure": "Region mass"
+  },
+  "chen-symmetric-vorticity-seed22": {
+    "view": "Mass & marginals",
+    "figure": "Region mass"
+  },
+  "imaging-rounded-square": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "sdss-rm119-civ": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "imaging-groel-top-view": {
+    "view": "Structure & inputs",
+    "figure": "Symmetry diagram"
+  },
+  "ballnus-mrna-m1a": {
+    "view": "Mass & marginals",
+    "figure": "Region mass"
+  },
+  "imaging-son-clave": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "mosegaard-fault-gravity": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "physics-st2-water": {
+    "view": "Structure & inputs",
+    "figure": "Mode diagram"
+  },
+  "toi2076-duotransit": {
+    "view": "Published summaries",
+    "figure": "Reported modes"
+  },
+  "weak-lens-ten-halos": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "physics-potts-square10": {
+    "view": "Density & draws",
+    "figure": "Density slice"
+  },
+  "alps-13-skewnormal-20": {
+    "view": "Density & draws",
+    "figure": "Component density"
+  },
+  "physics-lj-grandcanonical": {
+    "view": "Published summaries",
+    "figure": "Reported modes"
+  },
+  "herbst-stylized-dsge-200": {
+    "view": "Mass & marginals",
+    "figure": "Region mass"
+  },
+  "chem-urea-s2": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "physics-blumecapel-3d": {
+    "view": "Structure & inputs",
+    "figure": "Problem geometry"
+  },
+  "andrieu-weak-sinusoid-64": {
+    "view": "Structure & inputs",
+    "figure": "Observations"
+  },
+  "whiteley-well-log-switches": {
+    "view": "Published summaries",
+    "figure": "Archive"
+  },
+  "ppseq-zebra-finch-hvc": {
+    "view": "Structure & inputs",
+    "figure": "Observations"
+  },
+  "jelescu-dmri-noddida-a": {
+    "view": "Published summaries",
+    "figure": "Reported modes"
+  },
+  "physics-faul-xy": {
+    "view": "Density & draws",
+    "figure": "Density slice"
+  },
+  "chem-glucose-pucker": {
+    "view": "Mass & marginals",
+    "figure": "Region mass"
+  },
+  "brewer-two-periods": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "apogee-dr16-03443349": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "shestopaloff-absolute-poisson-path": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "aldp-300k-implicit-ff96": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "wildlife-unknown-fisher": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "physics-sixvertex-f": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "schofield-auckland-four-lists": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "noe-bpti-implicit": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "grid-balanced-partitions": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "ogle-2017-blg-0039": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "noe-dimer36-solvent": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "amaya-braided-aquifer-cm2": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "chicken-population-structure": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "bognanni-us-regime-timing": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "physics-nonadditive-2box": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "jylanki-conflicting-gp": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "yao-mnist-tanh-40": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "eprv3-rv4-one": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "physics-ea-j8": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "wang-stg-individual-zero": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "dettmer-prosim97": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "kou-exponential-mixture-regression": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "jasra-expression-clusters": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "aoki-forbidden-diagonal": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "wildlife-moss-frog-calls": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "crafts-inpainting-highnoise-0": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "zhang-contaminant-example4": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "salakhutdinov-murray-mnist-cd25": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "physics-harddisk-hexatic": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "hexagon-matchings": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "quadrangulation-orientations": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "lattice-triangulations": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "lj38-canonical": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "bart-friedman-low-noise": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "phylo-gephyromantis": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "ogle-2005-blg-086": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "jpda-five-by-sixteen": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "neymanscott-2d-seed1": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "fernandez-nuclear-family-35": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "robot-plaza1-21": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "austen-lda-five-topics": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "linguistics-romance-alignment": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "lindsten-sp500-leverage-pgas": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "jackman-senate105-orientation": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "cart-hidden-root": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "sambridge-rf-sixlayers": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "tak-sensors-6": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "herbst-smets-wouters-diffuse": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "smith-stringer-creek-pdm": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "entity-multilink": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "zanella-correlated-bvs-100": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "kastner-two-factor-stochastic-volatility": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  },
+  "meadows-araisi-intcal20": {
+    "view": "Diagnostics",
+    "figure": "Diagnostic"
+  }
+}

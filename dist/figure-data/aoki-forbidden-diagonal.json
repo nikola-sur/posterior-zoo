@@ -1,0 +1,55 @@
+{
+  "id": "aoki-forbidden-diagonal",
+  "values": {
+    "tables": [
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "probabilities": [
+      0.5,
+      0.5
+    ]
+  },
+  "method": "Enumeration of all permutations satisfying structural zeros.",
+  "parameters": {
+    "rows": 3,
+    "columns": 3,
+    "row_sums": [
+      1,
+      1,
+      1
+    ],
+    "column_sums": [
+      1,
+      1,
+      1
+    ]
+  },
+  "seed": null,
+  "command": "python generator/improve_figures.py --output dist",
+  "source_urls": [
+    "https://doi.org/10.1080/00949650410001690079",
+    "https://www.keisu.t.u-tokyo.ac.jp/data/2002/METR02-08.pdf"
+  ],
+  "uncertainty": "Exact finite sums or analytic formulas evaluated numerically; no Monte Carlo draws."
+}

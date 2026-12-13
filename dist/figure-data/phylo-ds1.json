@@ -1,0 +1,32 @@
+{
+  "id": "phylo-ds1",
+  "values": {
+    "present_mean": 0.7901,
+    "present_range": [
+      0.7719,
+      0.8208
+    ],
+    "reference_runs": 10
+  },
+  "method": "Replot of the ten-run weighted split audit documented with Whidden–Matsen DS1 references; each run is weighted equally.",
+  "parameters": {
+    "taxa": 27,
+    "sites": 1949,
+    "substitution_model": "JC69",
+    "branch_prior": "Exponential(rate=10)",
+    "topology_prior": "uniform unrooted",
+    "reference_summary": "all weighted topologies; no 95% truncation"
+  },
+  "seed": null,
+  "command": "python generator/improve_figures.py --output dist",
+  "source_urls": [
+    "https://doi.org/10.1093/sysbio/syv006",
+    "https://doi.org/10.5061/dryad.jf7b3",
+    "https://doi.org/10.5061/dryad.6hdr7sr3p",
+    "https://github.com/zcrabbit/vbpi-nf/blob/ba68c5d3beba22c94aa79f68ee0631f6d222432b/data/hohna_datasets_fasta/DS1.fasta",
+    "https://github.com/zcrabbit/vbpi-nf/tree/ba68c5d3beba22c94aa79f68ee0631f6d222432b/data/raw_data_DS1-11/DS1",
+    "https://github.com/NBISweden/MrBayes/tree/0176ac2d0bfed53a5bc0aaf3f5a3def71f23575f",
+    "https://github.com/cwhidden/sprspace/tree/d7224d3bd23695ba121c1de83744973fdc15d569"
+  ],
+  "uncertainty": "Empirical archived reference, not exact. Whiskers show between-run range, not a confidence interval; shared bias is possible. No new sampling was performed."
+}
