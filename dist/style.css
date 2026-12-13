@@ -60,3 +60,5 @@ nav{gap:32px}nav a{font-size:.94rem;letter-spacing:.01em}
 @media print{.report-row,#report-dialog{display:none}}
 
 .math-inline{display:inline;vertical-align:baseline}.math-inline .katex-display{margin:0}
+
+.collection-meta a+a{margin-left:0}
