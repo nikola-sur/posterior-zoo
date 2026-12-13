@@ -94,7 +94,7 @@ def stage(destination):
         raise SystemExit('Staging must not replace the workspace or an ancestor.')
     destination.mkdir(parents=True)
     rows=json.loads((ROOT/'dist/catalog.json').read_text())
-    for name in ['index.html','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','style.css','.nojekyll','rights.html']:
+    for name in ['index.html','favicon.svg','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','catalogue-audit.json','catalogue-audit.csv','style.css','.nojekyll','rights.html']:
         target=destination/'dist'/name;target.parent.mkdir(exist_ok=True)
         shutil.copyfile(ROOT/'dist'/name,target)
     for directory in ['plots','figure-data','reference-checks']:

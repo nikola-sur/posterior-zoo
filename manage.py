@@ -6,7 +6,7 @@ archive=root/'pigeons-stan-reproducibility.zip'
 def check(folder, public=False):
  rows=json.loads((folder/'catalog.json').read_text(encoding='utf8'))
  assert len(rows)==len(set(r['id'] for r in rows))==160
- files=['index.html','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','style.css']
+ files=['index.html','favicon.svg','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','catalogue-audit.json','catalogue-audit.csv','style.css']
  for r in rows:
   key=r['id']
   files.append(f'plots/{key}.webp')
@@ -28,6 +28,13 @@ def check(folder, public=False):
   assert path.stat().st_size>0,name
   if name.endswith('.zip'):
    with zipfile.ZipFile(path) as z:assert z.testzip() is None
+ from generator.catalogue_audit import fingerprint
+ audit=json.loads((folder/'catalogue-audit.json').read_text())
+ assert len(audit['entries'])==160
+ audit_by_id={r['id']:r for r in audit['entries']}
+ assert set(audit_by_id)=={r['id'] for r in rows}
+ for row in rows:
+  assert audit_by_id[row['id']]['content_sha256']==fingerprint(row), row['id']
  benchmarks=json.loads((folder/'benchmarks.json').read_text())
  assert len(benchmarks['comparisons'])==71
  for result in benchmarks['comparisons']:
@@ -52,7 +59,7 @@ if __name__=='__main__':
   out=root/'regenerated'
   if out.exists():sys.exit('Move the previous regenerated folder before rebuilding.')
   out.mkdir()
-  for name in ['index.html','app.js','benchmarks.js','style.css','rights.html','.nojekyll']:shutil.copy(d/name,out)
+  for name in ['index.html','favicon.svg','app.js','benchmarks.js','style.css','rights.html','.nojekyll']:shutil.copy(d/name,out)
   with tempfile.TemporaryDirectory() as tmp:
    with zipfile.ZipFile(archive) as z:z.extractall(tmp)
    for p in (root/'generator').glob('*.py'):shutil.copy(p,tmp)
@@ -62,6 +69,8 @@ if __name__=='__main__':
   subprocess.run([sys.executable,str(root/'generator/enrich_figures.py'),'--output',str(out)],check=True)
   from generator.audit_entries import build as audit_entries
   audit_entries(out)
+  from generator.catalogue_audit import build as catalogue_audit
+  catalogue_audit(out)
   from generator.benchmarks import build
   build(out)
   from generator.publication import inventory

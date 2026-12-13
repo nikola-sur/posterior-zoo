@@ -1,0 +1,73 @@
+{
+  "yao-flower-six": {
+    "paper": "Adaptive Path Sampling in Metastable Posterior Distributions",
+    "citation_note": "The arXiv DOI identifies the 2020 title. The linked author manuscript is titled Continuous adaptive path sampling for efficient multimodal sampling and marginalization; figure locators refer to that manuscript."
+  },
+  "vehtari-eight-schools-centered": {
+    "year": 2021
+  },
+  "shestopaloff-absolute-poisson-path": {
+    "year": 2018
+  },
+  "ogle-2005-blg-086": {
+    "year": 2023
+  },
+  "ogle-2017-blg-0039": {
+    "year": 2023
+  },
+  "warner-flat-plate-crack": {
+    "paper": "Probabilistic Damage Characterization Using the Computationally-Efficient Bayesian Approach"
+  },
+  "physics-potts-cw4": {
+    "evidence": "Margossian, Zhong and Mukherjee Fig. 3 compares effective sample size near the transition for complete-graph samplers. This is a coexistence/label-invariant majority test. Archived sampler runs investigate initialization sensitivity; the lead figure instead evaluates exact finite-state mass."
+  },
+  "gw190521-xphm": {
+    "instance": "Nitz and Capano (2021), GW-only H1/L1/V1 IMRPhenomXPHM, source-frame component-mass prior obtained by reweighting the broad uniform-q and total-mass analysis. 13 sampled variables, phase/polarization marginalization, 20–500 Hz. Keep the 2020 waveform implementation and the prior explicit.",
+    "caveat": "The original HDF and configuration specify 13 active coordinates. Archive does not fix LAL/PyCBC source hashes. Two low-q and two high-q initial positions selected from the archive. Crossings and retention for these small pilots do not measure blind discovery. Central finite differences for NUTS; depth cap 2. The target is a historical GW190521 inference rather than a statement about present astrophysical conclusions. Run with the designated Python 3.8 environment and custom build. Raw GWF files and executable environment are obtained by replaying checksummed scripts. A central finite-difference gradient costs up to 27 total likelihood evaluations per NUTS gradient. The comparison includes this cost; an analytic-gradient implementation could change the relative CPU performance."
+  },
+  "fasiolo-ricker-zero-process": {
+    "instance": "Ricker Fig. 1, 50 Poisson observations, generating log r=3.8, σ=0 and observation scale φ=10. Examine r with σ and φ fixed; Poisson observation noise remains. Later process-noise or synthetic-likelihood examples are different targets. The catalogue reconstruction adds a uniform prior on log(r) over [2.2,4.2]; this prior is not supplied by the source paper.",
+    "reference": "Archived recursive interval subdivision integrates the reconstructed likelihood over the full [2.2,4.2] prior support. The recorded six-window enclosures differ from their centers by less than 0.0006. These are numerical bounds without implementation-level guarantees for transcendental roundoff; the original observation vector was reconstructed from the published plot.",
+    "fig": [
+      "Log likelihood",
+      "Fine-scale view around the generating log growth rate. A grid of 18,000 points is shown relative to its highest value, clipping log differences below −60. Narrow spikes can fall between grid points. The uniform catalogue prior is constant on this displayed interval."
+    ]
+  },
+  "ecology-hermann-tortoise": {
+    "kind": "likelihood"
+  },
+  "ecology-brown-thornbill-2001": {
+    "kind": "likelihood"
+  },
+  "jelescu-dmri-noddida-a": {
+    "kind": "likelihood"
+  },
+  "tak-q0957-usno": {
+    "reference": "Archived nuisance-integrated quadrature gives P(delay < 700 days) approximately 0.125. Increasing delay resolution gives 0.1255317, 0.1252321 and 0.1252234. Residual quadrature and tail errors lack a rigorous bound; only about three decimal places are supported. The authors’ 20-million-draw run is a separate empirical comparator.",
+    "fig": [
+      "Approximate region mass",
+      "Approximate nuisance-integrated delay probability split at 700 days: about 0.125 below the threshold. Resolution and tail checks support roughly three decimal places; this is not an exact probability."
+    ]
+  },
+  "green-coal-mining-changepoints": {
+    "reference": "Archived continuous-time ordered-changepoint quadrature gives P(K=3)=0.29020008, 0.29019354 and 0.29018862 at 12, 16 and 24 nodes per inter-event gap. The plotted estimate is about 0.2902; convergence is numerical, without a rigorous error bound. Independent K=1:0 quadrature and four long RJMCMC runs provide separate checks.",
+    "fig": [
+      "Approximate region mass",
+      "Approximate probability of exactly three changepoints, integrating ordered locations and Poisson rates. Refinement from 12 to 24 nodes per inter-event gap changes the estimate by about 0.000011; this is numerical convergence evidence, not a rigorous error bound."
+    ]
+  },
+  "phylo-five-taxon-mixture": {
+    "instance": "Supplement Fig. S1: 1,000 binary CFN sites generated by a 1:1 mixture of trees with cherries (1,2)/(4,5) and (1,4)/(2,5), with taxon 3 on the middle branch. Both internal edges length 0.1; terminal edges 0.01. Inference fits a single tree. The reconstruction fixes seed 42319, independent exponential branch-length priors of rate 10 and a uniform topology prior.",
+    "reference": "Archived per-topology importance integration gives one overwhelmingly dominant topology in this seeded reconstruction. Some rare-topology estimates have importance ESS as low as 1.16. Agreement across scrambles is not a guarantee of rare-tail accuracy; this is not an exact or balanced two-mode reference.",
+    "fig": [
+      "Approximate topology mass",
+      "Negative log10 estimated topology mass for the seeded reconstruction, from per-topology importance integration. Lower bars indicate larger estimated mass. One topology dominates; importance ESS falls to 1.16 for some rare-topology calculations, so rare masses remain uncertain."
+    ]
+  },
+  "apogee-dr16-03443349": {
+    "status": "lead"
+  },
+  "crafts-inpainting-highnoise-0": {
+    "reference": "Analytic Gaussian conditioning of the frozen numeric input gives component weights (0.10068265, 0.89405326, 0.00526410) and completion-tail probability 0.01873624. Earlier ground-truth-branch calculations gave 0.01873620; the small difference reflects the numeric fixture. Two archived 10,000-draw reference sets give 0.0178 and 0.0193, with Monte Carlo uncertainty."
+  }
+}

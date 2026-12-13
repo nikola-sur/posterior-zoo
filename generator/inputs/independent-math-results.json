@@ -1,0 +1,66 @@
+{
+  "yao-flower-six": {
+    "quantity": "Cartesian normalizer",
+    "computed": 18205.50043926469,
+    "expected": 18205.500439264695,
+    "absolute_tolerance": 1e-07,
+    "scope": "Polar Jacobian included; verifies the stated linear-radius target.",
+    "outcome": "pass"
+  },
+  "neal-funnel-ten": {
+    "quantity": "Expected count v < -5 in 2000 independent draws",
+    "computed": 95.5807045456294,
+    "expected": 95.5807045456294,
+    "absolute_tolerance": 1e-10,
+    "scope": "Normal marginal only; no mixing or source replay claim.",
+    "outcome": "pass"
+  },
+  "fab-manywell-32": {
+    "quantity": "log Z for 16 independent pairs",
+    "computed": 164.69567531318188,
+    "expected": 164.69567531318,
+    "absolute_tolerance": 1e-09,
+    "scope": "One-dimensional quadrature of each pair; checks the tilt and normalization.",
+    "outcome": "pass"
+  },
+  "echard-four-branch-failure": {
+    "quantity": "Conditional linear-tail mass",
+    "computed": 0.6056978416206428,
+    "expected": 0.6056978416,
+    "absolute_tolerance": 1e-10,
+    "scope": "Independent normal-coordinate integration; curved-only region excludes linear tails.",
+    "outcome": "pass"
+  },
+  "cityscapes-mask-flips": {
+    "quantity": "Smallest mask probability",
+    "computed": 0.004732870986303551,
+    "expected": 0.0047328709863,
+    "absolute_tolerance": 1e-13,
+    "scope": "All five classes assumed present; label masks then have 32 distinct outcomes.",
+    "outcome": "pass"
+  },
+  "vehtari-eight-schools-centered": {
+    "quantity": "P(tau < 1)",
+    "computed": 0.199900848972837,
+    "expected": 0.199900849,
+    "absolute_tolerance": 1e-10,
+    "scope": "Direct Gaussian covariance marginalization with N(0,5) mean and half-Cauchy(0,5) scale prior.",
+    "outcome": "pass"
+  },
+  "yao-cauchy-location-100": {
+    "quantity": "P(location < 0)",
+    "computed": 1.7065241487802656e-06,
+    "expected": 1.70652414878024e-06,
+    "absolute_tolerance": 1e-14,
+    "scope": "Fresh piecewise full-line quadrature of the frozen observations; data-generation fidelity not re-established.",
+    "outcome": "pass"
+  },
+  "edge-triangle-seven": {
+    "quantity": "P(edge count >= 11)",
+    "computed": 0.4827661468681248,
+    "expected": 0.482766146868,
+    "absolute_tolerance": 1e-10,
+    "scope": "Enumerates all 2^21 labeled graphs; validates the selected finite law, not asymptotic mixing.",
+    "outcome": "pass"
+  }
+}
