@@ -66,7 +66,7 @@ class PyMCTargetTests(unittest.TestCase):
             with self.subTest(model=name):
                 path=SOURCES/name/'sample_pymc.py'
                 spec=importlib.util.spec_from_file_location('sampling_'+name.replace('-','_'),path)
-                module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+                module=importlib.util.module_from_spec(spec);exec(compile(Path(spec.origin).read_text(), spec.origin, 'exec'), module.__dict__)
                 model=module.build_model()
                 evaluate=model.compile_logp(jacobian=False)
                 actual=[];expected=[]

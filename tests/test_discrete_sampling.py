@@ -25,7 +25,7 @@ CASES = ('latin-square-order-three', 'aoki-forbidden-diagonal', 'hexagon-matchin
 def load(case):
     spec = importlib.util.spec_from_file_location(case, SOURCES/case/'sample.py')
     module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    exec(compile(Path(spec.origin).read_text(), spec.origin, 'exec'), module.__dict__)
     return module
 
 
