@@ -1,0 +1,33 @@
+{
+  "id": "physics-potts-cw4",
+  "reviewed": "2026-12-13",
+  "scope": "Finite reference calculation and interpretation; not a certification of every implementation or archived sampler result.",
+  "reference_type": "Exact weighted finite sum",
+  "target": "576 sites, complete graph, q=4, β=1.64 in the R implementation. Count vector (k₁,…,k₄) has unnormalized mass 576! ∏ exp[1.64 kᵣ(kᵣ−1)/575]/kᵣ!.",
+  "verified": "Convolves count weights exp[1.64 k(k−1)/575]/k! for 576 sites and four colors. Cross-checks the majority tail against a capped-count partition sum.",
+  "limitations": "Floating-point evaluation of a finite sum, not samples. The three-dimensional auxiliary representation has different geometry from the 576 categorical spins; neither a conditional slice nor a critical-point estimate is being plotted.",
+  "source_locator": "arXiv:2110.10801v1 and pinned R implementation 3c20205d4878cc911ab32b3736b73f5c88d72463; explicit finite law in this entry.",
+  "sources": [
+    {
+      "label": "Primary paper and Fig. 3",
+      "url": "https://arxiv.org/abs/2110.10801"
+    },
+    {
+      "label": "Pinned R implementation",
+      "url": "https://github.com/charlesm93/potts_simulation/tree/3c20205d4878cc911ab32b3736b73f5c88d72463"
+    },
+    {
+      "label": "Mean-field slow-mixing theory, Cuff et al.",
+      "url": "https://doi.org/10.1007/s10955-012-0599-2"
+    }
+  ],
+  "expected_summary": "P(any strict majority) = 0.295004241561; mean named-color count = 144.",
+  "expected": {
+    "any_strict_majority": 0.295004241561385,
+    "mean_named_count": 144.0
+  },
+  "expected_origin": "Previously published figure values and independent mathematical identities; not regenerated when checks run.",
+  "command": "python -m generator.reference_checks --case physics-potts-cw4",
+  "dependencies": "Python 3.11 or newer; install the pinned requirements.txt from the repository. Validated on Python 3.14.",
+  "seed": null
+}

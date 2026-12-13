@@ -1,0 +1,50 @@
+{
+  "id": "hd73526-m1s",
+  "reviewed": "2026-12-13",
+  "scope": "Finite reference calculation and interpretation; not a certification of every implementation or archived sampler result.",
+  "reference_type": "Published approximate evidence",
+  "target": "Gregory (2005), single-planet Keplerian plus extra Gaussian noise M1s, conditioned on the Tinney et al. (2003) data only. Preserve the original priors and modified Jeffreys noise prior; separately distinguish the M1 fixed-noise model.",
+  "verified": "Normalizes the three rounded M1s evidences in Table 5 (1.2, 1.1, 26 in common units), keeping this model separate from M1 model averaging.",
+  "limitations": "This recomputes normalization, not the evidence integrals or a new orbital fit. Mass is conditional on three reported modes and historical data. The sensitivity envelope is not a credible interval; evidence covariance is unavailable.",
+  "source_locator": "Gregory (2005), Table 5 on manuscript page 40 and equation 28 on page 41.",
+  "sources": [
+    {
+      "label": "Primary evidence paper",
+      "url": "https://doi.org/10.1086/432594"
+    },
+    {
+      "label": "Original velocity observations",
+      "url": "https://doi.org/10.1086/368068"
+    },
+    {
+      "label": "Public historical manuscript with tables",
+      "url": "https://www2.stat.duke.edu/courses/Fall05/sta395/floyd2.pdf"
+    },
+    {
+      "label": "Original 18-point machine-readable data",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/data/ExoData/0042/0042282/data/UID_0042282_RVC_001.tbl"
+    }
+  ],
+  "expected_summary": "Conditional alias masses: 0.04240283, 0.03886926, 0.91872792.",
+  "expected": {
+    "conditional_mass": [
+      0.04240282685512367,
+      0.03886925795053004,
+      0.9187279151943463
+    ],
+    "sensitivity_lower": [
+      0.03740409207161125,
+      0.03480204342273308,
+      0.9076558800315705
+    ],
+    "sensitivity_upper": [
+      0.0485781990521327,
+      0.04390822784810127,
+      0.9277031349968011
+    ]
+  },
+  "expected_origin": "Previously published figure values and independent mathematical identities; not regenerated when checks run.",
+  "command": "python -m generator.reference_checks --case hd73526-m1s",
+  "dependencies": "Python 3.11 or newer; install the pinned requirements.txt from the repository. Validated on Python 3.14.",
+  "seed": null
+}

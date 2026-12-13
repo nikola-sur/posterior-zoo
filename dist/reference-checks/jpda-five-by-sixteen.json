@@ -1,0 +1,36 @@
+{
+  "id": "jpda-five-by-sixteen",
+  "reviewed": "2026-12-13",
+  "scope": "Finite reference calculation and interpretation; not a certification of every implementation or archived sampler result.",
+  "reference_type": "Exact weighted finite sum",
+  "target": "Oh, Russell and Sastry §IV-E Fig. 5. Five predicted 2D centers at origin and its four unit-coordinate neighbors, sixteen observed points printed in the paper. Identity covariance, detection probability 0.8, Poisson clutter intensity 0.5 per unit area; gate at squared Mahalanobis radius 4.",
+  "verified": "Sums gated partial injective assignments with identity covariance, detection probability 0.8, clutter intensity 0.5 and squared gate radius 4. An assigned edge has relative weight 8 exp(-distance²/2)/(2π).",
+  "limitations": "The check conditions on the printed centers and rounded observations. This tractable calibration target does not by itself establish macroscopic multimodality or universal local-sampler failure.",
+  "source_locator": "Oh, Russell & Sastry (2009), §IV-E, Figure 5 and the single-scan association law.",
+  "sources": [
+    {
+      "label": "Full primary publication with equations and observations",
+      "url": "https://people.eecs.berkeley.edu/~sastry/pubs/Pdfs%20of%202009/OhMarkov2009.pdf"
+    },
+    {
+      "label": "Journal DOI",
+      "url": "https://doi.org/10.1109/TAC.2009.2012975"
+    }
+  ],
+  "expected_summary": "P(all five targets detected) = 0.489612390022 across 310294 assignments.",
+  "expected": {
+    "detected_count_mass": [
+      2.000657761467994e-05,
+      0.0008874828322969005,
+      0.014578098018838923,
+      0.11045229512087651,
+      0.3844497274280197,
+      0.4896123900223533
+    ],
+    "all_five_detected": 0.4896123900223533
+  },
+  "expected_origin": "Previously published figure values and independent mathematical identities; not regenerated when checks run.",
+  "command": "python -m generator.reference_checks --case jpda-five-by-sixteen",
+  "dependencies": "Python 3.11 or newer; install the pinned requirements.txt from the repository. Validated on Python 3.14.",
+  "seed": null
+}

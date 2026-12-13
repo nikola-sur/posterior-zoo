@@ -1,0 +1,30 @@
+{
+  "id": "aoki-forbidden-diagonal",
+  "reviewed": "2026-12-13",
+  "scope": "Finite reference calculation and interpretation; not a certification of every implementation or archived sampler result.",
+  "reference_type": "Exact finite enumeration",
+  "target": "Aoki and Takemura original 3 × 3 example. Unit row and column totals and all three diagonal cells structurally zero. Conditional quasi-independence law.",
+  "verified": "Enumerates all permutation tables with forbidden diagonal and checks whether a two-row swap connects them.",
+  "limitations": "A deliberately reducible degree-two kernel is the failure mechanism. A degree-three move makes this an easy control.",
+  "source_locator": "Author report §2; unit margins and structural diagonal zeros.",
+  "sources": [
+    {
+      "label": "Primary paper",
+      "url": "https://doi.org/10.1080/00949650410001690079"
+    },
+    {
+      "label": "Author report, §2",
+      "url": "https://www.keisu.t.u-tokyo.ac.jp/data/2002/METR02-08.pdf"
+    }
+  ],
+  "expected_summary": "Two admissible tables, each with probability 0.5; no degree-two connection.",
+  "expected": {
+    "states": 2,
+    "degree_two_connections": 0,
+    "state_probability": 0.5
+  },
+  "expected_origin": "Previously published figure values and independent mathematical identities; not regenerated when checks run.",
+  "command": "python -m generator.reference_checks --case aoki-forbidden-diagonal",
+  "dependencies": "Python 3.11 or newer; install the pinned requirements.txt from the repository. Validated on Python 3.14.",
+  "seed": null
+}

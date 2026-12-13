@@ -7,3 +7,11 @@
 - Browser checks cover desktop and 390px mobile layouts; benchmark target/cost/reference filters, numerical ties, missing references, shared URLs across reloads, guide navigation, new implementation display, saved entries and figure-value discovery. No JavaScript errors or horizontal page overflow were observed in these checks.
 
 These checks validate calculations, exports and interface behavior. They do not establish that every literature lead is a faithful benchmark, resolve all upstream licenses, or independently certify the convergence of archived reference chains. No new sampler jobs were run.
+
+## Ten-reference update
+
+- Eleven scientific tests pass; new checks independently enumerate Q1 binary orientations and confirm that output-shape changes and lost rare-state probabilities fail validation.
+- All ten reference recipes pass both in the working tree and from the isolated public snapshot, using the installed pinned dependencies. The public runner needs no private archive or raw input bundle. Fresh dependency installation on other platforms was not tested.
+- The public snapshot has 160 entries and 264 validated assets, including ten expected-result/audit JSON files. Source and publication checks retain the reviewed download allowlist.
+- Browser checks cover the new filter (ten results), search, detail navigation, saving/removing an entry, alternate figures, expanded reproduction instructions and the hidden benchmark route. At a 390px viewport, code blocks scroll internally and the document does not overflow. No JavaScript console errors were observed.
+- No plots or sampler results were regenerated in this pass. Two literature leads remain leads, and the orbital evidence remains labeled approximate.

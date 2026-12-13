@@ -1,0 +1,382 @@
+{
+  "aoki-forbidden-diagonal": {
+    "reviewed": "2026-12-13",
+    "scope": "Finite reference calculation and interpretation; not a certification of every implementation or archived sampler result.",
+    "reference_type": "Exact finite enumeration",
+    "target": "Aoki and Takemura original 3 × 3 example. Unit row and column totals and all three diagonal cells structurally zero. Conditional quasi-independence law.",
+    "verified": "Enumerates all permutation tables with forbidden diagonal and checks whether a two-row swap connects them.",
+    "limitations": "A deliberately reducible degree-two kernel is the failure mechanism. A degree-three move makes this an easy control.",
+    "source_locator": "Author report §2; unit margins and structural diagonal zeros.",
+    "sources": [
+      {
+        "label": "Primary paper",
+        "url": "https://doi.org/10.1080/00949650410001690079"
+      },
+      {
+        "label": "Author report, §2",
+        "url": "https://www.keisu.t.u-tokyo.ac.jp/data/2002/METR02-08.pdf"
+      }
+    ],
+    "expected_summary": "Two admissible tables, each with probability 0.5; no degree-two connection.",
+    "expected": {
+      "states": 2,
+      "degree_two_connections": 0,
+      "state_probability": 0.5
+    },
+    "expected_origin": "Previously published figure values and independent mathematical identities; not regenerated when checks run.",
+    "command": "python -m generator.reference_checks --case aoki-forbidden-diagonal",
+    "dependencies": "Python 3.11 or newer; install the pinned requirements.txt from the repository. Validated on Python 3.14.",
+    "seed": null
+  },
+  "latin-square-order-three": {
+    "reviewed": "2026-12-13",
+    "scope": "Finite reference calculation and interpretation; not a certification of every implementation or archived sampler result.",
+    "reference_type": "Exact finite enumeration",
+    "target": "Uniform law over labeled 3×3 Latin squares on symbols 0,1,2; row/column/symbol permutations remain distinct. This is a zoo-selected finite structural control instantiating the published family.",
+    "verified": "Enumerates all triples of permutation rows, checks each column, then tests every pair of rows and columns for an intercalate.",
+    "limitations": "This selected order-three control is not a claim that the Jacobson–Matthews algorithm is reducible; that algorithm enlarges the state space. Uniform density offers no energy barrier for tempering.",
+    "source_locator": "Jacobson & Matthews (1996); finite order three is selected by the catalogue.",
+    "sources": [
+      {
+        "label": "Jacobson & Matthews",
+        "url": "https://doi.org/10.1002/(SICI)1520-6610(1996)4:6%3C405::AID-JCD3%3E3.0.CO;2-J"
+      },
+      {
+        "label": "SageMath Latin squares",
+        "url": "https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/matrices/latin.html"
+      }
+    ],
+    "expected_summary": "12 labeled squares; zero proper intercalate moves.",
+    "expected": {
+      "states": 12,
+      "proper_intercalate_moves": 0,
+      "state_probability": 0.08333333333333333
+    },
+    "expected_origin": "Previously published figure values and independent mathematical identities; not regenerated when checks run.",
+    "command": "python -m generator.reference_checks --case latin-square-order-three",
+    "dependencies": "Python 3.11 or newer; install the pinned requirements.txt from the repository. Validated on Python 3.14.",
+    "seed": null
+  },
+  "fernandez-nuclear-family-35": {
+    "reviewed": "2026-12-13",
+    "scope": "Finite reference calculation and interpretation; not a certification of every implementation or archived sampler result.",
+    "reference_type": "Exact rational posterior",
+    "target": "Two untyped parents, 35 offspring, 17 observed AA and 17 Aa, one untyped child; founder A frequency 0.75, Hardy–Weinberg and Mendelian transmission. A finite target on 27 nominal triples.",
+    "verified": "Uses independent Hardy–Weinberg founder probabilities (1,6,9)/16 and Mendelian transmission, conditions on 17 AA and 17 Aa children, and marginalizes the untyped child.",
+    "limitations": "Rare states are positive despite rounded zeros in the published table. This check validates the stated finite target; the upstream Table VII PDF was not independently retrieved during this pass.",
+    "source_locator": "Fernández et al. (2001), Table VII; archived target transcription.",
+    "sources": [
+      {
+        "label": "Article",
+        "url": "https://doi.org/10.1186/1297-9686-33-4-337"
+      },
+      {
+        "label": "Original Table VII",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2705411/pdf/#page=27"
+      }
+    ],
+    "expected_summary": "P(parent AA) = 0.499998728437; P(both parents Aa) = 0.000002543125.",
+    "expected": {
+      "parent_AA": 0.49999872843747856,
+      "both_Aa": 2.543125042915235e-06,
+      "joint_mass": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.543125042915235e-06,
+          0.49999872843747856
+        ],
+        [
+          0.0,
+          0.49999872843747856,
+          0.0
+        ]
+      ]
+    },
+    "expected_origin": "Previously published figure values and independent mathematical identities; not regenerated when checks run.",
+    "command": "python -m generator.reference_checks --case fernandez-nuclear-family-35",
+    "dependencies": "Python 3.11 or newer; install the pinned requirements.txt from the repository. Validated on Python 3.14.",
+    "seed": null
+  },
+  "hexagon-matchings": {
+    "reviewed": "2026-12-13",
+    "scope": "Finite reference calculation and interpretation; not a certification of every implementation or archived sampler result.",
+    "reference_type": "Exact finite enumeration",
+    "target": "Fig. 3 planar bipartite hexagon graph: k six-cycles in a chain, plus end vertices u,v; 6k+2 vertices. Broder targets the uniform law over all perfect AND near-perfect matchings. k=5 is a zoo-selected finite starter.",
+    "verified": "Reconstructs five joined hexagons and two endpoints, enumerating matchings with zero or two unmatched vertices exactly once.",
+    "limitations": "Uniform perfect-and-near-perfect mass is Broder’s target. Reweighted JSV has a different stationary law. The selected k=5 instance has no new measured mixing-time claim.",
+    "source_locator": "Berger & Rechner, Figure 3 and Proposition 2; selected k=5.",
+    "sources": [
+      {
+        "label": "Berger & Rechner, Fig. 3 and Prop. 2",
+        "url": "https://arxiv.org/abs/1404.4249"
+      },
+      {
+        "label": "Marathon software paper",
+        "url": "https://doi.org/10.1371/journal.pone.0147935"
+      },
+      {
+        "label": "Pinned matching code",
+        "url": "https://github.com/srechner/marathon/tree/f0ee363645e287de59fce2448aab4e91f5a42228/include/marathon/matching"
+      },
+      {
+        "label": "Foundational permanent sampler and weighting",
+        "url": "https://doi.org/10.1145/1008731.1008738"
+      }
+    ],
+    "expected_summary": "463 states: 1 perfect, 32 with endpoint holes, 430 with other holes.",
+    "expected": {
+      "sector_counts": [
+        1,
+        32,
+        430
+      ],
+      "states": 463
+    },
+    "expected_origin": "Previously published figure values and independent mathematical identities; not regenerated when checks run.",
+    "command": "python -m generator.reference_checks --case hexagon-matchings",
+    "dependencies": "Python 3.11 or newer; install the pinned requirements.txt from the repository. Validated on Python 3.14.",
+    "seed": null
+  },
+  "quadrangulation-orientations": {
+    "reviewed": "2026-12-13",
+    "scope": "Finite reference calculation and interpretation; not a certification of every implementation or archived sampler result.",
+    "reference_type": "Exact finite enumeration",
+    "target": "Uniform 2-orientations of the Q_n plane quadrangulation in Fig. 3 on 5n+1 vertices. Outer distinguished vertices and prescribed degrees follow §3. Zoo-selected n=6 yields 31 vertices.",
+    "verified": "Checks the cycle-reversal enumeration against a separate degree-constraint enumerator on the reconstructed Q6 graph: s,t have outdegree zero and all other vertices have outdegree two.",
+    "limitations": "The 31-vertex target is catalogue-selected. State enumeration does not reproduce the paper’s transition probabilities or measure finite-run mixing. This remains a literature lead.",
+    "source_locator": "Felsner & Heldt, §3.1, Figure 3 and Theorem 1; arXiv:1602.02941v3.",
+    "sources": [
+      {
+        "label": "Felsner & Heldt, Theorem 1",
+        "url": "https://doi.org/10.46298/dmtcs.1376"
+      },
+      {
+        "label": "Open paper and Fig. 3",
+        "url": "https://arxiv.org/abs/1602.02941"
+      }
+    ],
+    "expected_summary": "243 states: left 121, central 1, right 121.",
+    "expected": {
+      "sector_counts": [
+        121,
+        1,
+        121
+      ],
+      "states": 243
+    },
+    "expected_origin": "Previously published figure values and independent mathematical identities; not regenerated when checks run.",
+    "command": "python -m generator.reference_checks --case quadrangulation-orientations",
+    "dependencies": "Python 3.11 or newer; install the pinned requirements.txt from the repository. Validated on Python 3.14.",
+    "seed": null
+  },
+  "lattice-triangulations": {
+    "reviewed": "2026-12-13",
+    "scope": "Finite reference calculation and interpretation; not a certification of every implementation or archived sampler result.",
+    "reference_type": "Exact weighted finite sum",
+    "target": "Full triangulations of all lattice vertices of [0,m]×[0,n] with probability proportional to lambda to the sum of Manhattan edge lengths. Hard phase lambda>1. A finite starter, explicitly zoo-selected, is a skinny 1×12 rectangle at lambda=2.",
+    "verified": "Uses integer dynamic programming over paths with 12 up and 12 down steps, weighting each by 2 raised to the sum of absolute heights. The constant part of edge length cancels on normalization.",
+    "limitations": "The 1×12 rectangle at lambda=2 is catalogue-selected. The small-path enumeration test checks the calculation; finite-run mixing failure for this rectangle remains unmeasured. This remains a literature lead.",
+    "source_locator": "Caputo et al., §5.3 path representation and Theorem 1.4; arXiv:1211.1784v2.",
+    "sources": [
+      {
+        "label": "Caputo et al., Theorem 1.4",
+        "url": "https://doi.org/10.1214/14-AAP1033"
+      },
+      {
+        "label": "Open paper",
+        "url": "https://arxiv.org/abs/1211.1784"
+      }
+    ],
+    "expected_summary": "P(midpoint height > 0) = 0.5; a symmetric, strongly separated height marginal.",
+    "expected": {
+      "midpoint_height": [
+        -12,
+        -10,
+        -8,
+        -6,
+        -4,
+        -2,
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "midpoint_mass": [
+        0.34426865911922677,
+        0.15300843886199253,
+        0.002720160401974303,
+        2.7414481558238107e-06,
+        1.686499591570474e-10,
+        6.447673057630999e-16,
+        6.167593998390139e-22,
+        6.447673057630999e-16,
+        1.686499591570474e-10,
+        2.7414481558238107e-06,
+        0.002720160401974303,
+        0.15300843886199253,
+        0.34426865911922677
+      ],
+      "positive_midpoint": 0.5
+    },
+    "expected_origin": "Previously published figure values and independent mathematical identities; not regenerated when checks run.",
+    "command": "python -m generator.reference_checks --case lattice-triangulations",
+    "dependencies": "Python 3.11 or newer; install the pinned requirements.txt from the repository. Validated on Python 3.14.",
+    "seed": null
+  },
+  "jpda-five-by-sixteen": {
+    "reviewed": "2026-12-13",
+    "scope": "Finite reference calculation and interpretation; not a certification of every implementation or archived sampler result.",
+    "reference_type": "Exact weighted finite sum",
+    "target": "Oh, Russell and Sastry §IV-E Fig. 5. Five predicted 2D centers at origin and its four unit-coordinate neighbors, sixteen observed points printed in the paper. Identity covariance, detection probability 0.8, Poisson clutter intensity 0.5 per unit area; gate at squared Mahalanobis radius 4.",
+    "verified": "Sums gated partial injective assignments with identity covariance, detection probability 0.8, clutter intensity 0.5 and squared gate radius 4. An assigned edge has relative weight 8 exp(-distance²/2)/(2π).",
+    "limitations": "The check conditions on the printed centers and rounded observations. This tractable calibration target does not by itself establish macroscopic multimodality or universal local-sampler failure.",
+    "source_locator": "Oh, Russell & Sastry (2009), §IV-E, Figure 5 and the single-scan association law.",
+    "sources": [
+      {
+        "label": "Full primary publication with equations and observations",
+        "url": "https://people.eecs.berkeley.edu/~sastry/pubs/Pdfs%20of%202009/OhMarkov2009.pdf"
+      },
+      {
+        "label": "Journal DOI",
+        "url": "https://doi.org/10.1109/TAC.2009.2012975"
+      }
+    ],
+    "expected_summary": "P(all five targets detected) = 0.489612390022 across 310294 assignments.",
+    "expected": {
+      "detected_count_mass": [
+        2.000657761467994e-05,
+        0.0008874828322969005,
+        0.014578098018838923,
+        0.11045229512087651,
+        0.3844497274280197,
+        0.4896123900223533
+      ],
+      "all_five_detected": 0.4896123900223533
+    },
+    "expected_origin": "Previously published figure values and independent mathematical identities; not regenerated when checks run.",
+    "command": "python -m generator.reference_checks --case jpda-five-by-sixteen",
+    "dependencies": "Python 3.11 or newer; install the pinned requirements.txt from the repository. Validated on Python 3.14.",
+    "seed": null
+  },
+  "physics-potts-cw4": {
+    "reviewed": "2026-12-13",
+    "scope": "Finite reference calculation and interpretation; not a certification of every implementation or archived sampler result.",
+    "reference_type": "Exact weighted finite sum",
+    "target": "576 sites, complete graph, q=4, β=1.64 in the R implementation. Count vector (k₁,…,k₄) has unnormalized mass 576! ∏ exp[1.64 kᵣ(kᵣ−1)/575]/kᵣ!.",
+    "verified": "Convolves count weights exp[1.64 k(k−1)/575]/k! for 576 sites and four colors. Cross-checks the majority tail against a capped-count partition sum.",
+    "limitations": "Floating-point evaluation of a finite sum, not samples. The three-dimensional auxiliary representation has different geometry from the 576 categorical spins; neither a conditional slice nor a critical-point estimate is being plotted.",
+    "source_locator": "arXiv:2110.10801v1 and pinned R implementation 3c20205d4878cc911ab32b3736b73f5c88d72463; explicit finite law in this entry.",
+    "sources": [
+      {
+        "label": "Primary paper and Fig. 3",
+        "url": "https://arxiv.org/abs/2110.10801"
+      },
+      {
+        "label": "Pinned R implementation",
+        "url": "https://github.com/charlesm93/potts_simulation/tree/3c20205d4878cc911ab32b3736b73f5c88d72463"
+      },
+      {
+        "label": "Mean-field slow-mixing theory, Cuff et al.",
+        "url": "https://doi.org/10.1007/s10955-012-0599-2"
+      }
+    ],
+    "expected_summary": "P(any strict majority) = 0.295004241561; mean named-color count = 144.",
+    "expected": {
+      "any_strict_majority": 0.295004241561385,
+      "mean_named_count": 144.0
+    },
+    "expected_origin": "Previously published figure values and independent mathematical identities; not regenerated when checks run.",
+    "command": "python -m generator.reference_checks --case physics-potts-cw4",
+    "dependencies": "Python 3.11 or newer; install the pinned requirements.txt from the repository. Validated on Python 3.14.",
+    "seed": null
+  },
+  "physics-layden-10": {
+    "reviewed": "2026-12-13",
+    "scope": "Finite reference calculation and interpretation; not a certification of every implementation or archived sampler result.",
+    "reference_type": "Exact finite enumeration",
+    "target": "Fixed ten spins on an open line, ten fields and nine unequal bonds, T=0.1. Archived energy convention E=sᵀJs+sᵀh, J strictly upper triangular, bit 0 is +1.",
+    "verified": "Normalizes exp(-E/0.1) over all 1024 spin states, using the ten fields and nine bonds transcribed to eight decimals; bit zero denotes spin +1.",
+    "limitations": "Exact for the transcribed coefficients, up to floating-point error. Auxiliary Gaussian geometry and quantum proposal performance are separate questions. Coefficients: David Layden, Zenodo v1, CC BY 4.0; see THIRD_PARTY_NOTICES.md.",
+    "source_locator": "Layden et al. (2023); Zenodo 7799889 version 1.",
+    "sources": [
+      {
+        "label": "Layden et al., Nature 2023",
+        "url": "https://doi.org/10.1038/s41586-023-06095-4"
+      },
+      {
+        "label": "Code, data, and license",
+        "url": "https://doi.org/10.5281/zenodo.7799889"
+      },
+      {
+        "label": "Open paper",
+        "url": "https://arxiv.org/abs/2203.12497"
+      }
+    ],
+    "expected_summary": "P(state 480) = 0.426344200323; mean magnetization = 0.150261565272.",
+    "expected": {
+      "state_480": 0.426344200323,
+      "mean_magnetization": 0.150261565272
+    },
+    "expected_origin": "Previously published figure values and independent mathematical identities; not regenerated when checks run.",
+    "command": "python -m generator.reference_checks --case physics-layden-10",
+    "dependencies": "Python 3.11 or newer; install the pinned requirements.txt from the repository. Validated on Python 3.14.",
+    "seed": null
+  },
+  "hd73526-m1s": {
+    "reviewed": "2026-12-13",
+    "scope": "Finite reference calculation and interpretation; not a certification of every implementation or archived sampler result.",
+    "reference_type": "Published approximate evidence",
+    "target": "Gregory (2005), single-planet Keplerian plus extra Gaussian noise M1s, conditioned on the Tinney et al. (2003) data only. Preserve the original priors and modified Jeffreys noise prior; separately distinguish the M1 fixed-noise model.",
+    "verified": "Normalizes the three rounded M1s evidences in Table 5 (1.2, 1.1, 26 in common units), keeping this model separate from M1 model averaging.",
+    "limitations": "This recomputes normalization, not the evidence integrals or a new orbital fit. Mass is conditional on three reported modes and historical data. The sensitivity envelope is not a credible interval; evidence covariance is unavailable.",
+    "source_locator": "Gregory (2005), Table 5 on manuscript page 40 and equation 28 on page 41.",
+    "sources": [
+      {
+        "label": "Primary evidence paper",
+        "url": "https://doi.org/10.1086/432594"
+      },
+      {
+        "label": "Original velocity observations",
+        "url": "https://doi.org/10.1086/368068"
+      },
+      {
+        "label": "Public historical manuscript with tables",
+        "url": "https://www2.stat.duke.edu/courses/Fall05/sta395/floyd2.pdf"
+      },
+      {
+        "label": "Original 18-point machine-readable data",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/data/ExoData/0042/0042282/data/UID_0042282_RVC_001.tbl"
+      }
+    ],
+    "expected_summary": "Conditional alias masses: 0.04240283, 0.03886926, 0.91872792.",
+    "expected": {
+      "conditional_mass": [
+        0.04240282685512367,
+        0.03886925795053004,
+        0.9187279151943463
+      ],
+      "sensitivity_lower": [
+        0.03740409207161125,
+        0.03480204342273308,
+        0.9076558800315705
+      ],
+      "sensitivity_upper": [
+        0.0485781990521327,
+        0.04390822784810127,
+        0.9277031349968011
+      ]
+    },
+    "expected_origin": "Previously published figure values and independent mathematical identities; not regenerated when checks run.",
+    "command": "python -m generator.reference_checks --case hd73526-m1s",
+    "dependencies": "Python 3.11 or newer; install the pinned requirements.txt from the repository. Validated on Python 3.14.",
+    "seed": null
+  }
+}

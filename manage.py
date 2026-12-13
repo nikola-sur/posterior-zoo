@@ -11,6 +11,11 @@ def check(folder, public=False):
   key=r['id']
   files.append(f'plots/{key}.webp')
   if r['alt']:files.append(f'plots/{key}-alt.webp')
+  if r.get('reference_audit'):
+   files.append(f'reference-checks/{key}.json')
+   audit=json.loads((folder/f'reference-checks/{key}.json').read_text())
+   assert audit['id']==key and audit['expected'] and audit['limitations']
+   assert {k:v for k,v in audit.items() if k not in ('id','expected','sources')}==r['reference_audit']
   if r.get('figure_data'):
    files.append(f'figure-data/{key}.json')
    receipt=json.loads((folder/f'figure-data/{key}.json').read_text())
@@ -55,6 +60,8 @@ if __name__=='__main__':
     subprocess.run([sys.executable,script],cwd=tmp,env=dict(os.environ,ZOO_OUTPUT=str(out),OPENBLAS_NUM_THREADS='1',PYTHONUTF8='1'),check=True)
   subprocess.run([sys.executable,str(root/'generator/improve_figures.py'),'--output',str(out)],check=True)
   subprocess.run([sys.executable,str(root/'generator/enrich_figures.py'),'--output',str(out)],check=True)
+  from generator.audit_entries import build as audit_entries
+  audit_entries(out)
   from generator.benchmarks import build
   build(out)
   from generator.publication import inventory

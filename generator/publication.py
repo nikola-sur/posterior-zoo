@@ -97,7 +97,7 @@ def stage(destination):
     for name in ['index.html','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','style.css','.nojekyll','rights.html']:
         target=destination/'dist'/name;target.parent.mkdir(exist_ok=True)
         shutil.copyfile(ROOT/'dist'/name,target)
-    for directory in ['plots','figure-data']:
+    for directory in ['plots','figure-data','reference-checks']:
         shutil.copytree(ROOT/'dist'/directory,destination/'dist'/directory)
     for r in rows:
         review=decision(r)

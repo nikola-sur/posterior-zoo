@@ -1,0 +1,58 @@
+{
+  "id": "lattice-triangulations",
+  "reviewed": "2026-12-13",
+  "scope": "Finite reference calculation and interpretation; not a certification of every implementation or archived sampler result.",
+  "reference_type": "Exact weighted finite sum",
+  "target": "Full triangulations of all lattice vertices of [0,m]×[0,n] with probability proportional to lambda to the sum of Manhattan edge lengths. Hard phase lambda>1. A finite starter, explicitly zoo-selected, is a skinny 1×12 rectangle at lambda=2.",
+  "verified": "Uses integer dynamic programming over paths with 12 up and 12 down steps, weighting each by 2 raised to the sum of absolute heights. The constant part of edge length cancels on normalization.",
+  "limitations": "The 1×12 rectangle at lambda=2 is catalogue-selected. The small-path enumeration test checks the calculation; finite-run mixing failure for this rectangle remains unmeasured. This remains a literature lead.",
+  "source_locator": "Caputo et al., §5.3 path representation and Theorem 1.4; arXiv:1211.1784v2.",
+  "sources": [
+    {
+      "label": "Caputo et al., Theorem 1.4",
+      "url": "https://doi.org/10.1214/14-AAP1033"
+    },
+    {
+      "label": "Open paper",
+      "url": "https://arxiv.org/abs/1211.1784"
+    }
+  ],
+  "expected_summary": "P(midpoint height > 0) = 0.5; a symmetric, strongly separated height marginal.",
+  "expected": {
+    "midpoint_height": [
+      -12,
+      -10,
+      -8,
+      -6,
+      -4,
+      -2,
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+    ],
+    "midpoint_mass": [
+      0.34426865911922677,
+      0.15300843886199253,
+      0.002720160401974303,
+      2.7414481558238107e-06,
+      1.686499591570474e-10,
+      6.447673057630999e-16,
+      6.167593998390139e-22,
+      6.447673057630999e-16,
+      1.686499591570474e-10,
+      2.7414481558238107e-06,
+      0.002720160401974303,
+      0.15300843886199253,
+      0.34426865911922677
+    ],
+    "positive_midpoint": 0.5
+  },
+  "expected_origin": "Previously published figure values and independent mathematical identities; not regenerated when checks run.",
+  "command": "python -m generator.reference_checks --case lattice-triangulations",
+  "dependencies": "Python 3.11 or newer; install the pinned requirements.txt from the repository. Validated on Python 3.14.",
+  "seed": null
+}

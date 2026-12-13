@@ -1,0 +1,33 @@
+{
+  "id": "quadrangulation-orientations",
+  "reviewed": "2026-12-13",
+  "scope": "Finite reference calculation and interpretation; not a certification of every implementation or archived sampler result.",
+  "reference_type": "Exact finite enumeration",
+  "target": "Uniform 2-orientations of the Q_n plane quadrangulation in Fig. 3 on 5n+1 vertices. Outer distinguished vertices and prescribed degrees follow §3. Zoo-selected n=6 yields 31 vertices.",
+  "verified": "Checks the cycle-reversal enumeration against a separate degree-constraint enumerator on the reconstructed Q6 graph: s,t have outdegree zero and all other vertices have outdegree two.",
+  "limitations": "The 31-vertex target is catalogue-selected. State enumeration does not reproduce the paper’s transition probabilities or measure finite-run mixing. This remains a literature lead.",
+  "source_locator": "Felsner & Heldt, §3.1, Figure 3 and Theorem 1; arXiv:1602.02941v3.",
+  "sources": [
+    {
+      "label": "Felsner & Heldt, Theorem 1",
+      "url": "https://doi.org/10.46298/dmtcs.1376"
+    },
+    {
+      "label": "Open paper and Fig. 3",
+      "url": "https://arxiv.org/abs/1602.02941"
+    }
+  ],
+  "expected_summary": "243 states: left 121, central 1, right 121.",
+  "expected": {
+    "sector_counts": [
+      121,
+      1,
+      121
+    ],
+    "states": 243
+  },
+  "expected_origin": "Previously published figure values and independent mathematical identities; not regenerated when checks run.",
+  "command": "python -m generator.reference_checks --case quadrangulation-orientations",
+  "dependencies": "Python 3.11 or newer; install the pinned requirements.txt from the repository. Validated on Python 3.14.",
+  "seed": null
+}
