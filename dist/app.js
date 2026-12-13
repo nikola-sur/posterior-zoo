@@ -177,7 +177,7 @@ document.addEventListener('keydown',e=>{
  }
 })
 history.scrollRestoration='manual'
-fetch('catalog.json').then(r=>r.json()).then(data=>{
+fetch('catalog.json?v=20261213-audit').then(r=>r.json()).then(data=>{
  items=data
  for(const r of items)r.search=[r.title,r.name,r.id,r.domain,r.areas.join(' '),r.tags.join(' '),r.paper,r.doi,r.year,r.kind,r.instance,r.code,r.overview,r.evidence,r.dim>=100?'high dimensional high-dimensional':'',r.fig[0],r.view].join(' ').toLowerCase()
  updateSaved();window.addEventListener('hashchange',route);route()
