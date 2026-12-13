@@ -544,7 +544,7 @@
   "drton-sur-profile-eight": {
     "parameters": "\\beta=(\\beta_1,\\beta_2)\\in\\mathbb R^2",
     "notation": "E is the 8×2 residual matrix; \\(\\Sigma\\) is a nuisance covariance profiled out.",
-    "data": "Eight fixed simulated pairs with one covariate per response.",
+    "data": "Eight fixed simulated pairs with one covariate per response. The code uses their Gram sufficient statistics, with column order y1, x1, y2, x2.",
     "model": [
       "E_{ij}=y_{ij}-x_{ij}\\beta_j",
       "\\widehat\\Sigma(\\beta)=E(\\beta)^TE(\\beta)/8"
@@ -553,7 +553,7 @@
     "target": [
       "\\widetilde\\pi(\\beta)\\propto\\det[E(\\beta)^TE(\\beta)]^{-4}"
     ],
-    "scope": "This is the source’s profile-likelihood target relative to Lebesgue measure. A complete Bayesian prior on \\(\\Sigma\\) is not being integrated out; no proper prior or posterior normalizer is asserted."
+    "scope": "This is the source’s profile-likelihood target relative to Lebesgue measure, not a covariance-marginalized Bayesian posterior. For the fixed inputs \\(G\\succ0.2I\\), the determinant is at least \\(0.04(1+\\beta_1^2)(1+\\beta_2^2)\\). Its inverse fourth power is integrable, so this is a proper distribution without an added prior."
   },
   "physics-hardspheres-swap": {
     "parameters": "r_1,\\ldots,r_{1000}\\in[0,L)^3,\\quad V=L^3>0",
@@ -1069,18 +1069,22 @@
   "eprv3-rv4-one": {
     "parameters": "\\theta=(P,e,\\omega,\\varphi,K,v_0,s)",
     "notation": "P is period, e eccentricity, \\(\\omega\\) argument of periapsis, \\(\\phi\\) orbital phase, K velocity amplitude, \\(v_{0}\\) offset and s jitter. \\(\\nu\\)(t) is true anomaly from Kepler’s equation.",
-    "data": "The exact radial-velocity series and measurement uncertainties identified below.",
+    "data": "All 200 synthetic observations and measurement standard deviations from EPRV3 dataset 4; times in days and velocities in m/s.",
     "model": [
       "m(t)=v_0+K[\\cos(\\nu(t;P,e,\\varphi)+\\omega)+e\\cos\\omega]",
-      "y\\mid\\theta\\sim\\mathcal N(m(\\theta),C_{\\rm source}(\\theta))"
+      "y\\mid\\theta\\sim\\mathcal N(m(\\theta),C)",
+      "C_{ij}=3\\exp\\!\\left[-\\frac12\\left(\\frac{(t_i-t_j)^2}{50^2}+\\frac{\\sin^2(\\pi(t_i-t_j)/20)}{0.5^2}\\right)\\right]+\\mathbf1_{i=j}(\\sigma_i^2+s^2)"
     ],
     "prior": [
-      "p(\\theta)=p_{\\rm selected\\ study}(\\theta)"
+      "p(P)\\propto P^{-1}\\mathbf1_{[1.25,10000]}(P)",
+      "p(K)\\propto(1+K)^{-1}\\mathbf1_{[0,999]}(K),\\quad p(s)\\propto(1+s)^{-1}\\mathbf1_{[0,99]}(s)",
+      "p(e)\\propto e\\exp[-e^2/(2\\cdot0.2^2)]\\mathbf1_{[0,1]}(e)",
+      "\\omega,\\varphi\\overset{\\rm iid}{\\sim}\\operatorname{Uniform}(0,2\\pi),\\quad v_0\\sim\\operatorname{Uniform}(-1000,1000)"
     ],
     "target": [
       "\\pi(\\theta\\mid y)\\propto|C|^{-1/2}\\exp[-\\tfrac12(y-m)^TC^{-1}(y-m)]p(\\theta)"
     ],
-    "scope": "Keplerian likelihood structure only. C includes the fixed activity GP plus measurement noise/jitter. The broad period support is 1.25–10000 days; the source’s density within that support and other priors must be retained."
+    "scope": "These are the primary broad priors for the one-planet challenge model. The implementations map prior-CDF coordinates to physical parameters explicitly. Mean phase is measured at the first observation; its uniform prior makes this equivalent to any fixed reference epoch. The activity covariance is fixed, while measurement noise and jitter are retained."
   },
   "ecology-hermann-tortoise": {
     "parameters": "\\mu>0,\\quad\\kappa>0,\\quad0<p<1",
@@ -1750,7 +1754,7 @@
     "target": [
       "\\Pr(n\\mid An=y)\\propto\\mathbf1_{\\mathcal F_y}(n)\\prod_{h=1}^{15}\\frac1{n_h!}"
     ],
-    "scope": "The capture parameters cancel after conditioning in model Mt. A, history ordering and any varying-total multiplicity must be checked against the source; the retained implementation uses a continuous cell augmentation and is not ordinary smooth discrete NUTS."
+    "scope": "The capture parameters cancel after conditioning in model Mt. The code uses seven free integer counts and reconstructs all fifteen capture-history counts by a one-to-one affine map. Negative counts are excluded. Constraint-aware block moves may be needed to connect the feasible tables."
   },
   "grid-balanced-partitions": {
     "parameters": "\\xi:V_{40\\times40}\\to\\{1,2\\}",

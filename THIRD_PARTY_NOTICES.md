@@ -53,3 +53,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ## Radiata pine sufficient statistics
 
 The seven numerical sufficient statistics for the 42-specimen Radiata example were independently recomputed from the [pinned RcppSMC CSV](https://github.com/eddelbuettel/rcppsmc/blob/c4770cdd20eadd88fef3d4796c1bcd46930d2aa8/inst/rawdata/radiata-data.csv). The raw dataset and upstream code are not redistributed. The model and prior attribution is Carlin and Chib (1995), *Bayesian Model Choice via Markov Chain Monte Carlo Methods*, [doi:10.1111/j.2517-6161.1995.tb02042.x](https://doi.org/10.1111/j.2517-6161.1995.tb02042.x).
+
+## EPRV3 synthetic radial velocities
+
+The 200 synthetic radial-velocity observations for dataset 4 come from the EPRV3 Evidence Challenge, under the MIT License. Copyright (c) 2017 EPRV3EvidenceChallenge. The MIT permission notice and warranty disclaimer reproduced above also apply to this component. The definitions independently implement the challenge’s primary priors and fixed Gaussian-process kernel; inputs are reformatted. The exact source revision is retained in the model/data comments.
+
+## SUR profile-likelihood sufficient statistics
+
+The SUR model uses ten independently recomputed cross-product statistics of the eight simulated observations printed in the ALPS v0.3-5 vignette, [Zenodo 23136961](https://doi.org/10.5281/zenodo.23136961), attributed to Drton and Richardson (2004), [doi:10.1093/biomet/91.2.383](https://doi.org/10.1093/biomet/91.2.383). The original GPL-2.0-or-later ALPS implementation and vignette are not redistributed. The new definitions implement the stated profile-likelihood density directly.
+
+## Ballnus benchmark observations
+
+Ballnus, Hug, Hatz, Görlitz, Hasenauer and Theis (2017), [doi:10.1186/s12918-017-0433-1](https://doi.org/10.1186/s12918-017-0433-1). The original supplementary data files `M1a_data.mat` and `M5_data.mat` were converted to arrays/JSON without changing their numerical values. The article's data are released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The model definitions are independently written; the authors’ software is not redistributed.

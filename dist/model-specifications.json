@@ -688,7 +688,7 @@
   "drton-sur-profile-eight": {
     "parameters": "\\beta=(\\beta_1,\\beta_2)\\in\\mathbb R^2",
     "notation": "E is the 8×2 residual matrix; \\(\\Sigma\\) is a nuisance covariance profiled out.",
-    "data": "Eight fixed simulated pairs with one covariate per response.",
+    "data": "Eight fixed simulated pairs with one covariate per response. The code uses their Gram sufficient statistics, with column order y1, x1, y2, x2.",
     "model": [
       "E_{ij}=y_{ij}-x_{ij}\\beta_j",
       "\\widehat\\Sigma(\\beta)=E(\\beta)^TE(\\beta)/8"
@@ -697,7 +697,7 @@
     "target": [
       "\\widetilde\\pi(\\beta)\\propto\\det[E(\\beta)^TE(\\beta)]^{-4}"
     ],
-    "scope": "This is the source’s profile-likelihood target relative to Lebesgue measure. A complete Bayesian prior on \\(\\Sigma\\) is not being integrated out; no proper prior or posterior normalizer is asserted.",
+    "scope": "This is the source’s profile-likelihood target relative to Lebesgue measure, not a covariance-marginalized Bayesian posterior. For the fixed inputs \\(G\\succ0.2I\\), the determinant is at least \\(0.04(1+\\beta_1^2)(1+\\beta_2^2)\\). Its inverse fourth power is integrable, so this is a proper distribution without an added prior.",
     "introduction": "Two regressions describe paired responses whose errors can be correlated. The error covariance is optimized separately for each coefficient pair, leaving a profile likelihood with competing peaks. This entry studies that profile target; it is not a fully specified Bayesian posterior over all regression and covariance parameters.",
     "figure_guide": "The nuisance covariance is profiled out of the regression likelihood. Contours describe a profile objective. Darker contours indicate higher log density.",
     "instance": "Drton and Richardson (2004); Tawn et al. §7.2.1, Figs. 4–5. Two coefficients, two responses, one covariate each, eight simulated observations. At unit inverse temperature the actual sampler targets the Gaussian profile likelihood with respect to Lebesgue measure on the two coefficients: density proportional to det(EᵀE)^−4 for the 8×2 residual matrix E. Neither proper priors nor observed economic data are specified for this instance.",
@@ -2127,7 +2127,7 @@
     "target": [
       "\\Pr(n\\mid An=y)\\propto\\mathbf1_{\\mathcal F_y}(n)\\prod_{h=1}^{15}\\frac1{n_h!}"
     ],
-    "scope": "The capture parameters cancel after conditioning in model Mt. A, history ordering and any varying-total multiplicity must be checked against the source; the retained implementation uses a continuous cell augmentation and is not ordinary smooth discrete NUTS.",
+    "scope": "The capture parameters cancel after conditioning in model Mt. The code uses seven free integer counts and reconstructs all fifteen capture-history counts by a one-to-one affine map. Negative counts are excluded. Constraint-aware block moves may be needed to connect the feasible tables.",
     "introduction": "Several health registers contain overlapping records of patients, but the full pattern of overlap is not observed. The task is to infer feasible counts for all capture histories while preserving known totals. A move set that cannot connect those feasible tables can give misleadingly stable estimates.",
     "figure_guide": "Per-run estimates for P(x1000>=260), the posterior probability that at least 260 patients appear only in the general practitioners list. The dashed line is the benchmark reference. These points measure sampler behavior, not posterior shape.",
     "instance": "Four South Auckland male diabetes registers G/P/O/D; 15 latent encounter-history counts. Observed statistic y=(6030,1312,161,4,629,622,6279,1623,8680), as ordered in §4. Under model M_t the conditional distribution of latent counts given these sufficient statistics is free of capture parameters.",
@@ -2322,18 +2322,22 @@
   "eprv3-rv4-one": {
     "parameters": "\\theta=(P,e,\\omega,\\varphi,K,v_0,s)",
     "notation": "P is period, e eccentricity, \\(\\omega\\) argument of periapsis, \\(\\phi\\) orbital phase, K velocity amplitude, \\(v_{0}\\) offset and s jitter. \\(\\nu\\)(t) is true anomaly from Kepler’s equation.",
-    "data": "The exact radial-velocity series and measurement uncertainties identified below.",
+    "data": "All 200 synthetic observations and measurement standard deviations from EPRV3 dataset 4; times in days and velocities in m/s.",
     "model": [
       "m(t)=v_0+K[\\cos(\\nu(t;P,e,\\varphi)+\\omega)+e\\cos\\omega]",
-      "y\\mid\\theta\\sim\\mathcal N(m(\\theta),C_{\\rm source}(\\theta))"
+      "y\\mid\\theta\\sim\\mathcal N(m(\\theta),C)",
+      "C_{ij}=3\\exp\\!\\left[-\\frac12\\left(\\frac{(t_i-t_j)^2}{50^2}+\\frac{\\sin^2(\\pi(t_i-t_j)/20)}{0.5^2}\\right)\\right]+\\mathbf1_{i=j}(\\sigma_i^2+s^2)"
     ],
     "prior": [
-      "p(\\theta)=p_{\\rm selected\\ study}(\\theta)"
+      "p(P)\\propto P^{-1}\\mathbf1_{[1.25,10000]}(P)",
+      "p(K)\\propto(1+K)^{-1}\\mathbf1_{[0,999]}(K),\\quad p(s)\\propto(1+s)^{-1}\\mathbf1_{[0,99]}(s)",
+      "p(e)\\propto e\\exp[-e^2/(2\\cdot0.2^2)]\\mathbf1_{[0,1]}(e)",
+      "\\omega,\\varphi\\overset{\\rm iid}{\\sim}\\operatorname{Uniform}(0,2\\pi),\\quad v_0\\sim\\operatorname{Uniform}(-1000,1000)"
     ],
     "target": [
       "\\pi(\\theta\\mid y)\\propto|C|^{-1/2}\\exp[-\\tfrac12(y-m)^TC^{-1}(y-m)]p(\\theta)"
     ],
-    "scope": "Keplerian likelihood structure only. C includes the fixed activity GP plus measurement noise/jitter. The broad period support is 1.25–10000 days; the source’s density within that support and other priors must be retained.",
+    "scope": "These are the primary broad priors for the one-planet challenge model. The implementations map prior-CDF coordinates to physical parameters explicitly. Mean phase is measured at the first observation; its uniform prior makes this equivalent to any fixed reference epoch. The activity covariance is fixed, while measurement noise and jitter are retained.",
     "introduction": "A synthetic radial-velocity dataset is analyzed with a one-planet model over a wide range of periods. Irregular observation times can create aliases, while correlated stellar activity complicates the fit. Comparisons are meaningful only when the activity model and orbital priors are held fixed.",
     "figure_guide": "Per-run estimates for Under the primary broad prior, P(138.038 <= period <= 204.174 days). These points measure sampler behavior, not posterior shape.",
     "instance": "One-planet Keplerian posterior on public synthetic rvs_0004.txt with broad independent period prior 1.25–10,000 days. Seven parameters (five orbit parameters, offset and jitter); fixed stellar-activity GP kernel and irregular observing times. Compare normalized evidence only under the matched primary prior.",
