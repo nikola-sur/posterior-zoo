@@ -105,7 +105,7 @@ def stage(destination):
         r['reference'] = r['reference'].replace(' Recomputed by the reference recipe below.', '')
         review=decision(r)
         # Legacy single-file Stan downloads include expectation-only calculators
-        # and incomplete build inputs. Only validated standalone programs are offered.
+        # and incomplete build inputs. The separate manifest supplies reviewed model/data tabs.
         r['code']=''
         r['data']=False
         r['support']=False
@@ -143,6 +143,9 @@ def stage(destination):
     ]
     for name in private_files:
         (destination/name).unlink(missing_ok=True)
+    # Validation receipts are internal, including newly added expansion batches.
+    for receipt in (destination/"generator/inputs").glob("model-code-*-validation.json"):
+        receipt.unlink()
     # Keep numerical regression fixtures, excluding editorial audit fields.
     fixture_path=destination/'generator/inputs/entry-audits.json'
     fixtures=json.loads(fixture_path.read_text())
@@ -162,6 +165,8 @@ Run `python3 manage.py check --public`, then
 ## Model code and data
 
 Each model page provides language tabs for the available implementations, with model definitions and fixed inputs shown separately. Copy the code and data directly into your preferred framework. These tabs do not include sampling drivers or CSV-export scripts. Implementations are still being added; unavailable definitions are explicitly identified.
+
+The current definitions were checked with CmdStan 2.40, Turing 0.49 (Julia 1.13) and PyMC 6.5. These checks verify model construction and target calculations, not convergence of a particular sampler.
 
 ## Reproducible calculations
 

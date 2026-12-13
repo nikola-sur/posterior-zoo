@@ -207,7 +207,7 @@ document.addEventListener('keydown',e=>{
  }
 })
 history.scrollRestoration='manual'
-Promise.all([fetch('catalog.json?v=20261213-math-reports').then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json()}),fetch('model-specifications.json?v=20261213-math-reports').then(r=>{if(!r.ok)throw Error('Specifications unavailable');return r.json()}),fetch('model-code.json?v=20261213-definitions').then(r=>{if(!r.ok)throw Error('Model code unavailable');return r.json()})]).then(([data,specs,samplers])=>{
+Promise.all([fetch('catalog.json?v=20261213-math-reports').then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json()}),fetch('model-specifications.json?v=20261213-expanded').then(r=>{if(!r.ok)throw Error('Specifications unavailable');return r.json()}),fetch('model-code.json?v=20261213-expanded').then(r=>{if(!r.ok)throw Error('Model code unavailable');return r.json()})]).then(([data,specs,samplers])=>{
  data.forEach(r=>{r.mathematics=specs[r.id];r.implementations=samplers[r.id]?.implementations||[]})
  items=data
  for(const r of items)r.search=[r.title,r.name,r.id,r.domain,r.areas.join(' '),r.tags.join(' '),r.paper,r.doi,r.year,r.kind,r.instance,r.implementations.map(p=>p.framework).join(' '),r.overview,r.evidence,r.dim>=100?'high dimensional high-dimensional':'',r.fig[0],r.view].join(' ').toLowerCase()

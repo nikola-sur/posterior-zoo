@@ -589,7 +589,7 @@
   },
   "echard-four-branch-failure": {
     "parameters": "x\\in\\mathbb R^2",
-    "notation": "\\(x=(x_1,x_2)\\) denotes the original inputs. \\(U\\) and \\(V\\) are rotated coordinates; \\(F\\) is the failure event. The Stan implementation samples the rotated coordinates directly: \\(z=(U,V)\\).",
+    "notation": "\\(x=(x_1,x_2)\\) denotes the original inputs. \\(U\\) and \\(V\\) are rotated coordinates; \\(F\\) is the failure event. The model code uses the original inputs and computes the rotated coordinates explicitly.",
     "data": "No measured observations; condition a Gaussian input law on failure.",
     "model": [
       "U=(x_1+x_2)/\\sqrt2,\\quad V=(x_1-x_2)/\\sqrt2",
@@ -599,10 +599,9 @@
       "x\\sim\\mathcal N_2(0,I_2)"
     ],
     "target": [
-      "\\pi(x\\mid F)=\\frac{\\mathcal N_2(x;0,I_2)\\mathbf1_F(x)}{\\Pr(F)}",
-      "\\pi_z(z\\mid F)\\propto\\exp\\!\\left[-\\tfrac12(z_1^2+z_2^2)\\right]\\mathbf1\\!\\left\\{|z_2|\\ge3\\;\\text{or}\\;|z_1|\\ge3+0.2z_2^2\\right\\}"
+      "\\pi(x\\mid F)=\\frac{\\mathcal N_2(x;0,I_2)\\mathbf1_F(x)}{\\Pr(F)}"
     ],
-    "scope": "The code uses z[1] = U and z[2] = V, not the original inputs. This orthogonal transformation has absolute Jacobian determinant one and preserves the squared norm, so the standard Gaussian log density has the same form in either coordinate system. Recover the original inputs using \\(x_1=(U+V)/\\sqrt2\\) and \\(x_2=(U-V)/\\sqrt2\\). The figure also uses rotated coordinates. This instance has D = 2; hard support can make ordinary HMC exploration difficult.",
+    "scope": "The model code defines u=(x[1]+x[2])/√2 and v=(x[1]−x[2])/√2 (zero-based indices in Python). This orthogonal transformation has absolute Jacobian determinant one and preserves the squared norm. The figure uses rotated coordinates. All three implementations describe the same failure-conditional distribution; hard support can make local sampling difficult.",
     "introduction": "Two uncertain inputs feed a simplified engineering failure model. We condition on the system having failed and ask which input combinations could have caused it. Several disconnected or weakly connected failure regions make this harder than sampling the original Gaussian inputs.",
     "figure_guide": "Standard Gaussian conditioned on the four-branch failure event. Only points beyond the failure boundaries are allowed. Darker contours indicate higher log density.",
     "instance": "Condition two independent standard normals on failure of the published four-branch system (curved offset 3, linear offset 6/√2). Equivalently in orthogonal standard normals U=(X₁+X₂)/√2, V=(X₁−X₂)/√2, failure means |V|≥3 or |U|≥3+0.2V².",

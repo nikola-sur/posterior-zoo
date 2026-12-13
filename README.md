@@ -13,6 +13,8 @@ Run `python3 manage.py check --public`, then
 
 Each model page provides language tabs for the available implementations, with model definitions and fixed inputs shown separately. Copy the code and data directly into your preferred framework. These tabs do not include sampling drivers or CSV-export scripts. Implementations are still being added; unavailable definitions are explicitly identified.
 
+The current definitions were checked with CmdStan 2.40, Turing 0.49 (Julia 1.13) and PyMC 6.5. These checks verify model construction and target calculations, not convergence of a particular sampler.
+
 ## Reproducible calculations
 
 Install `requirements.txt`, then run `python -m unittest discover -s tests`
