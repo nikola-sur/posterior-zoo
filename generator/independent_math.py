@@ -51,13 +51,9 @@ def calculate():
     if data_path.exists():
         observations=json.loads(data_path.read_text())['dat']
     else:
-        # Public downloads embed their inputs. Read the literal without importing
-        # CmdStanPy or executing the sampler, keeping this reference check lightweight.
-        program=ROOT/'dist/sampling/yao-cauchy-location-100/sample_stan.py'
-        tree=ast.parse(program.read_text())
-        assignment=next(node for node in tree.body if isinstance(node,ast.Assign)
-                        and any(isinstance(t,ast.Name) and t.id=='DATA' for t in node.targets))
-        observations=ast.literal_eval(assignment.value)['dat']
+        models=json.loads((ROOT/'dist/model-code.json').read_text())
+        stan=next(tab for tab in models['yao-cauchy-location-100']['implementations'] if tab['framework']=='Stan')
+        observations=json.loads(stan['data'])['dat']
     y=np.array(observations)
     shift=-np.log1p((y-10)**2).sum()
     density=lambda mu:np.exp(-np.log1p((y-mu)**2).sum()-shift)

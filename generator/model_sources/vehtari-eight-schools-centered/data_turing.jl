@@ -1,0 +1,3 @@
+# Fixed inputs for Eight schools.
+const Y = [28, 8, -3, 7, -1, 1, 18, 12]
+const SIGMA = [15, 10, 16, 11, 9, 11, 10, 18]

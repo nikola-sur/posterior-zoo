@@ -1,0 +1,3 @@
+# Fixed inputs for Two-storey stiffness.
+const D = 2
+const DAT = [0.5102367348338778, 0.4978679246209648, 0.16957768617312424, 0.6266747461700798]

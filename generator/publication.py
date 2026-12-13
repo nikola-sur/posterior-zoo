@@ -94,10 +94,10 @@ def stage(destination):
         raise SystemExit('Staging must not replace the workspace or an ancestor.')
     destination.mkdir(parents=True)
     rows=json.loads((ROOT/'dist/catalog.json').read_text())
-    for name in ['citations.js','sampling.json','reporting.js','model-specifications.json','index.html','favicon.svg','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','style.css','.nojekyll','rights.html']:
+    for name in ['citations.js','model-code.json','reporting.js','model-specifications.json','index.html','favicon.svg','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','style.css','.nojekyll','rights.html']:
         target=destination/'dist'/name;target.parent.mkdir(exist_ok=True)
         shutil.copyfile(ROOT/'dist'/name,target)
-    for directory in ['sampling','plots','figure-data','vendor']:
+    for directory in ['plots','figure-data','vendor']:
         shutil.copytree(ROOT/'dist'/directory,destination/'dist'/directory)
     for r in rows:
         r.pop('catalogue_audit', None)
@@ -114,7 +114,14 @@ def stage(destination):
     for name in ['CITATION.cff','README.md','AGENTS.md','manage.py','requirements.txt','RIGHTS.md','THIRD_PARTY_NOTICES.md']:
         shutil.copyfile(ROOT/name,destination/name)
     for directory in ['generator','docs','.github','tests']:
-        shutil.copytree(ROOT/directory,destination/directory,ignore=shutil.ignore_patterns('__pycache__', 'sampling_sources'))
+        shutil.copytree(ROOT/directory,destination/directory,ignore=shutil.ignore_patterns('__pycache__', 'sampling_sources', 'model_sources'))
+    models=json.loads((ROOT/'dist/model-code.json').read_text())
+    for key,entry in models.items():
+        for tab in entry['implementations']:
+            folder=destination/'generator/model_sources'/key
+            folder.mkdir(parents=True,exist_ok=True)
+            (folder/tab['model_name']).write_text(tab['code'])
+            (folder/tab['data_name']).write_text(tab['data'])
     (destination/'.gitignore').write_text('.venv/\n__pycache__/\nregenerated/\npublic-release/\nresearch/\n.DS_Store\n')
     # Internal editorial records never enter the public snapshot.
     private_files = [
@@ -124,7 +131,11 @@ def stage(destination):
         'docs/syed-coverage.md', 'docs/sampling-gap-audit.json', 'docs/sampling-coverage.json', 'docs/sampling-validation.json',
         'generator/catalogue_audit.py', 'generator/audit_entries.py',
         'generator/inputs/catalogue-review-notes.json',
-        'generator/inputs/citation-audit.json', 'generator/inputs/sampling-validation.json',
+        'generator/inputs/citation-audit.json', 'generator/inputs/sampling-validation.json', 'generator/inputs/model-code-validation.json',
+        'generator/inputs/model-code-pymc-validation.json',
+        'generator/inputs/model-code-turing-validation.json',
+        'generator/inputs/model-code-discrete-validation.json',
+        'tests/test_sampling_catalogue.py', 'tests/test_discrete_sampling.py', 'tests/test_sampling_pymc.py',
         'generator/inputs/sampling-stan-validation.json',
         'generator/inputs/sampling-pymc-validation.json',
         'generator/inputs/sampling-turing-validation.json',
@@ -148,11 +159,9 @@ Website: https://nikola-sur.github.io/posterior-zoo/
 Run `python3 manage.py check --public`, then
 `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`.
 
-## Generate samples
+## Model code and data
 
-Each model page offers the tested frameworks available for that exact target. Download a standalone program from **Generate samples**, install its listed dependencies and run the displayed command. Model inputs are embedded and output is a CSV of full states/parameters. MCMC output may mix poorly; these targets are deliberately difficult. Direct samplers are labeled separately.
-
-Some entries still lack complete runnable implementations. Source links remain available; a reference expectation calculator is not offered as a sampler.
+Each model page provides language tabs for the available implementations, with model definitions and fixed inputs shown separately. Copy the code and data directly into your preferred framework. These tabs do not include sampling drivers or CSV-export scripts. Implementations are still being added; unavailable definitions are explicitly identified.
 
 ## Reproducible calculations
 
@@ -192,8 +201,8 @@ See CITATION.cff for machine-readable metadata. For reproducibility, also record
     (destination/'docs/release-files.json').write_text(json.dumps(receipts,indent=2)+'\n')
     assert not list(destination.rglob('*.zip'))
     assert not (destination/'research').exists()
-    programs=json.loads((destination/'dist/sampling.json').read_text())
-    print(f'Public snapshot: {len(rows)} records, {sum(len(x["implementations"]) for x in programs.values())} standalone sampling programs, no legacy calculator downloads or support bundles.')
+    programs=json.loads((destination/'dist/model-code.json').read_text())
+    print(f'Public snapshot: {len(rows)} records, {sum(len(x["implementations"]) for x in programs.values())} model definitions with data, no sampling runners or support bundles.')
 
 
 if __name__ == '__main__':

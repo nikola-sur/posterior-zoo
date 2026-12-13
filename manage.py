@@ -8,7 +8,9 @@ def check(folder, public=False):
  assert len(rows)==len(set(r['id'] for r in rows))==160
  files=['citations.js','reporting.js','model-specifications.json','index.html','favicon.svg','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','style.css']
  from generator.sampling import validate as validate_sampling
- files.extend(validate_sampling(folder, rows))
+ if (folder/'sampling.json').exists():files.extend(validate_sampling(folder, rows))
+ from generator.model_code import validate as validate_model_code
+ files.extend(validate_model_code(folder, rows))
  from generator.model_specifications import fingerprint as spec_fingerprint
  specs=json.loads((folder/'model-specifications.json').read_text())
  assert set(specs)=={r['id'] for r in rows}
@@ -89,6 +91,8 @@ if __name__=='__main__':
   shutil.copytree(d/'vendor',out/'vendor')
   from generator.sampling import build as build_sampling
   build_sampling(out)
+  from generator.model_code import build as build_model_code
+  build_model_code(out)
   from generator.benchmarks import build
   build(out)
   from generator.publication import inventory
