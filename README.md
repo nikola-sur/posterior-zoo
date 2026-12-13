@@ -24,6 +24,6 @@ The original private preview remains separate. The local handoff baseline and ar
 
 ## Worked examples and benchmark evidence
 
-The Start here page selects ten examples with explicit probability views and provenance. The benchmark explorer exposes all 71 archived NUTS comparison configurations, actual CPU ratios and individual seeds. See docs/benchmark-methods.md for timing conventions, unscored references and interpretation limits. No new sampler runs were performed for this release.
+The Start here and benchmark pages are temporarily hidden from the website; their code and data are retained for later restoration. Old page links return to the catalogue. The preserved Start here page selects ten examples with explicit probability views and provenance. The benchmark explorer exposes all 71 archived NUTS comparison configurations, actual CPU ratios and individual seeds. See docs/benchmark-methods.md for timing conventions, unscored references and interpretation limits. No new sampler runs were performed for this release.
 
 For DS1, `python generator/ds1_reference.py --workdir /tmp/zoo-ds1` optionally fetches upstream reference trees and recomputes the split frequencies. Network access and upstream availability are required; the reference is empirical. Do not add `--mrbayes` unless you intend to run the separate sampling experiment. Raw tree files stay outside the public repository.
