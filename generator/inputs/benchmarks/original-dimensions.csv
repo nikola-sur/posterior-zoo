@@ -1,0 +1,23 @@
+catalog_id,parameterization,sampled_dimension,estimand,error_scale,pigeons_median_error_x100,stan_median_error_x100,pigeons_median_cpu_seconds,stan_median_cpu_seconds,long_native_pigeons_median_error_x100,long_stan_median_error_x100
+pavliotis-square-difference-42297,,2,P(theta2 > theta1),absolute error in percentage points,1.7578125,30.032539343023835,0.07001550000000001,0.053163999999999996,,
+yao-cauchy-location-100,,1,P(mu < 0),absolute error in percentage points,0.000170652414878024,0.000170652414878024,0.229093,0.139257,,
+neal-funnel-ten,centered,10,P(v < -5),absolute error in percentage points,2.24609375,4.7790352272814705,0.3280975,0.21801399999999999,,
+neal-funnel-ten,noncentered,10,P(v < -5),absolute error in percentage points,0.5859375,0.0712452162905542,0.31342000000000003,0.31416849999999996,,
+vehtari-eight-schools-centered,centered,10,P(tau < 1),absolute error in percentage points,4.326321350000001,10.514819388666634,0.5303895000000001,0.342877,,
+vehtari-eight-schools-centered,noncentered,10,P(tau < 1),absolute error in percentage points,1.4942901000000008,0.22119472255449357,0.5760655,0.556356,,
+multinest-two-shells-10d,,10,P(x1 > 0),absolute error in percentage points,2.24609375,50.0,1.2930615,0.8932374999999999,1.13525390625,50.0
+polychord-rastrigin,,2,P(max |x| < 0.5),absolute error in percentage points,1.7578125,31.655334602189527,0.1699675,0.111436,,
+multinest-eggbox,,2,18 peak masses,total variation times 100,23.703125,92.0,0.1875645,0.14535949999999997,,
+dnest-spike-slab-20,,20,narrow-component mass,absolute error in percentage points,99.00991223017522,99.00991223017522,3.2439995,2.0249995,99.00991223017522,99.00991223017522
+polychord-rosenbrock-4,,4,P(x1 < 0),absolute error in percentage points,0.6001559822,0.8913856160717288,0.3666305,0.28302,,
+kou-mixture20,,2,20 component masses,total variation times 100,42.40234375,85.00000000000001,0.2915355,0.24831950000000003,11.823730468749998,85.00000000000009
+yao-flower-six,,2,six petal masses,total variation times 100,5.078125,22.56605798002744,0.088896,0.07512749999999999,,
+fab-manywell-32,,32,mean negative-well fraction,absolute error in percentage points,0.7270963398640001,5.321377108218131,1.34473,3.0191155,,
+dabg-gmm16-a525,,16,negative-component mass,absolute error in percentage points,46.77734375,50.0,0.8874975,0.8497299999999999,,
+ballnus-mrna-m1a,,5,P(beta > delta),absolute error in percentage points,12.6953125,50.0,3.935181,4.298396,8.5693359375,50.0
+sbibm-slcp-01,,5,four quadrant masses,total variation times 100,4.78515625,75.0,0.469835,0.38901949999999996,,
+beck-au-shear-2dof,,2,high first-storey stiffness branch,absolute error in percentage points,3.80859375,50.0,0.08371,0.060274999999999995,1.40380859375,50.0
+noe-mueller-2d,,2,P(x1 > 0),absolute error in percentage points,0.21826471051700005,2.366702210517,0.1087725,0.087988,,
+carlin-chib-radiata42,model indicator marginalized,3,posterior probability of resin-adjusted model,absolute error in percentage points,0.9156746697776108,0.1735308134116098,0.152251,0.145443,,
+drton-sur-profile-eight,,2,P(beta1 < 1.62),absolute error in percentage points,1.7529009055849976,1.0444898125610946,0.07870650000000001,0.06494649999999999,,
+herbst-stylized-dsge-200,,2,P(theta1 < 1/sqrt(2)),absolute error in percentage points,2.1484375,15.282878720000003,1.242814,1.3175655000000002,,

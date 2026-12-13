@@ -1,6 +1,6 @@
 {
   "records": 160,
-  "views": 181,
+  "views": 182,
   "baseline_leads": {
     "Density & draws": 27,
     "Structure & inputs": 41,
@@ -9,20 +9,23 @@
     "Diagnostics": 54
   },
   "current_leads": {
-    "Density & draws": 27,
-    "Mass & marginals": 32,
+    "Density & draws": 26,
+    "Mass & marginals": 33,
     "Structure & inputs": 40,
     "Published summaries": 14,
     "Diagnostics": 47
   },
   "priorities": {
-    "Review": 37,
-    "Medium": 28,
-    "Completed": 8,
+    "Review": 35,
+    "Medium": 27,
+    "Completed": 11,
     "High": 87
   },
   "improved": [
     "phylo-ds1",
+    "physics-potts-cw4",
+    "physics-layden-10",
+    "hd73526-m1s",
     "aoki-forbidden-diagonal",
     "crafts-inpainting-highnoise-0",
     "hexagon-matchings",

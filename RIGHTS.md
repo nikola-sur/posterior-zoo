@@ -11,3 +11,7 @@ New exact figures are independently calculated from cited mathematical specifica
 Captions and machine-readable provenance distinguish exact distributions, analytic marginals, empirical summaries, diagnostics and conditional slices. Scientific citation does not itself grant redistribution permission. No blanket license is assigned to third-party works or to this repository in this release.
 
 The public repository starts from a reviewed snapshot. The local handoff commit and its research archive remain in a separate local history and must not be pushed to the public remote.
+
+## Additional reviewed component
+
+The ten-spin Ising implementation and transformed numerical input are now included with the verified CC BY 4.0 coefficient attribution in THIRD_PARTY_NOTICES.md. Other previously withheld implementations remain withheld. Frozen benchmark exports contain this project's aggregate and per-seed numeric results, not posterior draw archives or upstream raw observations.

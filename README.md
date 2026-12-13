@@ -12,7 +12,7 @@ Run `python3 manage.py check`, then `python3 -m http.server 8000 --bind 127.0.0.
 
 ## Reproduce the new figures
 
-Create a virtual environment and install `requirements.txt`. Run `python generator/improve_figures.py`, then `python generator/publication.py --inventory`. Run `python -m unittest discover -s tests`. The figures use exact finite enumeration, analytic Gaussian conditioning and a clearly labeled archived empirical split summary. Values and provenance are in `dist/figure-data/`.
+Create a virtual environment and install `requirements.txt`. Run `python generator/improve_figures.py`, `python generator/enrich_figures.py`, `python generator/benchmarks.py`, then `python generator/publication.py --inventory`. Run `python -m unittest discover -s tests`. The figures use exact finite enumeration, analytic Gaussian conditioning and a clearly labeled archived empirical split summary. Values and provenance are in `dist/figure-data/`.
 
 The original full rebuild requires the separately retained local `pigeons-stan-reproducibility.zip`. With that archive available, `python manage.py rebuild` writes `regenerated/` for review. The research archive, raw inputs and support bundles are absent from the public repository. No sampler runs are needed for the new views.
 
@@ -21,3 +21,9 @@ The original full rebuild requires the separately retained local `pigeons-stan-r
 The Pages workflow validates the public snapshot and deploys only `dist/` from `main`. The intended address is https://nikola-sur.github.io/posterior-zoo/. Choose GitHub Actions as the Pages source.
 
 The original private preview remains separate. The local handoff baseline and archive stay in local Git history. `python generator/publication.py --stage public-release` creates a reviewed snapshot in a fresh directory; never push the full local handoff history to the public remote. The public snapshot includes reviewed downloads and source links for withheld implementations.
+
+## Worked examples and benchmark evidence
+
+The Start here page selects ten examples with explicit probability views and provenance. The benchmark explorer exposes all 71 archived NUTS comparison configurations, actual CPU ratios and individual seeds. See docs/benchmark-methods.md for timing conventions, unscored references and interpretation limits. No new sampler runs were performed for this release.
+
+For DS1, `python generator/ds1_reference.py --workdir /tmp/zoo-ds1` optionally fetches upstream reference trees and recomputes the split frequencies. Network access and upstream availability are required; the reference is empirical. Do not add `--mrbayes` unless you intend to run the separate sampling experiment. Raw tree files stay outside the public repository.

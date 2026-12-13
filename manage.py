@@ -6,12 +6,16 @@ archive=root/'pigeons-stan-reproducibility.zip'
 def check(folder, public=False):
  rows=json.loads((folder/'catalog.json').read_text(encoding='utf8'))
  assert len(rows)==len(set(r['id'] for r in rows))==160
- files=['index.html','app.js','style.css']
+ files=['index.html','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','style.css']
  for r in rows:
   key=r['id']
   files.append(f'plots/{key}.webp')
   if r['alt']:files.append(f'plots/{key}-alt.webp')
-  if r.get('figure_data'):files.append(f'figure-data/{key}.json')
+  if r.get('figure_data'):
+   files.append(f'figure-data/{key}.json')
+   receipt=json.loads((folder/f'figure-data/{key}.json').read_text())
+   assert receipt['id']==key and receipt['method']==r['figure_provenance']['method']
+   assert receipt['uncertainty'] and receipt['source_urls']
   for field,directory,suffix in [('code','stan','stan'),('data','data','json'),('support','support','zip')]:
    if r.get(field):files.append(f'{directory}/{key}.{suffix}')
  for name in files:
@@ -19,13 +23,20 @@ def check(folder, public=False):
   assert path.stat().st_size>0,name
   if name.endswith('.zip'):
    with zipfile.ZipFile(path) as z:assert z.testzip() is None
+ benchmarks=json.loads((folder/'benchmarks.json').read_text())
+ assert len(benchmarks['comparisons'])==71
+ for result in benchmarks['comparisons']:
+  assert result['id'] in {r['id'] for r in rows}
+  assert len(result['seeds'])==8
+  assert abs(result['nuts_cpu']/result['pigeons_cpu']-result['cpu_ratio'])<1e-10
+  if result['reference'] is None:assert result['pigeons_error'] is None and result['nuts_error'] is None
  if archive.exists():
   with zipfile.ZipFile(archive) as z:assert z.testzip() is None
  if public:
-  from generator.publication import INDEPENDENT
+  from generator.publication import INDEPENDENT, LICENSED
   assert not archive.exists(), 'Research archive must stay local'
   assert not list(folder.rglob('*.zip')), 'Support archives not cleared'
-  assert all(not r['code'] or r['id'] in INDEPENDENT for r in rows)
+  assert all(not r['code'] or r['id'] in (INDEPENDENT | LICENSED) for r in rows)
   allowed=set(files)|{'catalog.json','.nojekyll','rights.html','figure-inventory.csv','figure-review.json','publication-review.json'}
   actual={str(p.relative_to(folder)) for p in folder.rglob('*') if p.is_file()}
   assert actual==allowed, (actual-allowed,allowed-actual)
@@ -36,12 +47,17 @@ if __name__=='__main__':
   out=root/'regenerated'
   if out.exists():sys.exit('Move the previous regenerated folder before rebuilding.')
   out.mkdir()
-  for name in ['index.html','app.js','style.css','rights.html','.nojekyll']:shutil.copy(d/name,out)
+  for name in ['index.html','app.js','benchmarks.js','style.css','rights.html','.nojekyll']:shutil.copy(d/name,out)
   with tempfile.TemporaryDirectory() as tmp:
    with zipfile.ZipFile(archive) as z:z.extractall(tmp)
    for p in (root/'generator').glob('*.py'):shutil.copy(p,tmp)
    for script in (root/'generator/rebuild.sh').read_text().split('for file in ')[1].splitlines()[0].split():
     subprocess.run([sys.executable,script],cwd=tmp,env=dict(os.environ,ZOO_OUTPUT=str(out),OPENBLAS_NUM_THREADS='1',PYTHONUTF8='1'),check=True)
   subprocess.run([sys.executable,str(root/'generator/improve_figures.py'),'--output',str(out)],check=True)
+  subprocess.run([sys.executable,str(root/'generator/enrich_figures.py'),'--output',str(out)],check=True)
+  from generator.benchmarks import build
+  build(out)
+  from generator.publication import inventory
+  inventory(json.loads((out/'catalog.json').read_text()),out)
   check(out)
  else:sys.exit('Use python manage.py check or python manage.py rebuild')

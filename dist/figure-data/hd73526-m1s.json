@@ -1,0 +1,51 @@
+{
+  "id": "hd73526-m1s",
+  "values": {
+    "period_days": [
+      128,
+      190,
+      376
+    ],
+    "evidence_units_1e_minus39": [
+      1.2,
+      1.1,
+      26
+    ],
+    "reported_plus_minus": [
+      0.03,
+      0.01,
+      3
+    ],
+    "conditional_mass": [
+      0.04240282685512367,
+      0.03886925795053004,
+      0.9187279151943463
+    ],
+    "sensitivity_lower": [
+      0.03740409207161125,
+      0.03480204342273308,
+      0.9076558800315705
+    ],
+    "sensitivity_upper": [
+      0.0485781990521327,
+      0.04390822784810127,
+      0.9277031349968011
+    ]
+  },
+  "method": "Normalize published rounded evidence estimates; for each lower bound decrease that evidence and increase both others, and reverse for the upper bound.",
+  "parameters": {
+    "paper_table": 5,
+    "model": "M1s",
+    "observations": "Tinney et al. (2003) only",
+    "sources_of_variation": "reported evidence \u00b1 values, not a joint uncertainty model"
+  },
+  "seed": null,
+  "command": "python generator/enrich_figures.py --output dist",
+  "source_urls": [
+    "https://doi.org/10.1086/432594",
+    "https://doi.org/10.1086/368068",
+    "https://www2.stat.duke.edu/courses/Fall05/sta395/floyd2.pdf",
+    "https://exoplanetarchive.ipac.caltech.edu/data/ExoData/0042/0042282/data/UID_0042282_RVC_001.tbl"
+  ],
+  "uncertainty": "Published Monte Carlo evidence approximations; their covariance is unavailable. Sensitivity whiskers have no coverage interpretation and do not cover unreported modes."
+}

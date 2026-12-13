@@ -98,11 +98,11 @@
     "original_rights_note": "MultiNest uses a noncommercial license. PyMultiNest example GPL-3.0-or-later. An independent formula avoids redistributing either codebase."
   },
   "physics-layden-10": {
-    "code": false,
-    "data": false,
+    "code": true,
+    "data": true,
     "support": false,
-    "basis": "Source links only in the public release. Implementation, input or dependency redistribution has not been cleared for this snapshot.",
-    "original_rights_note": "Zenodo v1 lists CC BY 4.0. Credit Layden and identify the coefficient transcription."
+    "basis": "Independent implementation; numeric coefficients attributed to David Layden, Zenodo v1, CC BY 4.0. See THIRD_PARTY_NOTICES.md.",
+    "original_rights_note": "Zenodo v1 lists CC BY 4.0. Credit Layden and identify the coefficient transcription. Public numeric transcription and auxiliary transformation: see THIRD_PARTY_NOTICES.md; source license rechecked 2026-12-13."
   },
   "polychord-rosenbrock-4": {
     "code": true,

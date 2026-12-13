@@ -31,17 +31,19 @@ quadrangulation-orientations lattice-triangulations latin-square-order-three
 schofield-band-errors-three'''.split())
 
 
+LICENSED = {'physics-layden-10'}
+
 def decision(row):
-    allowed = row['id'] in INDEPENDENT and bool(row.get('code'))
+    allowed = row['id'] in (INDEPENDENT | LICENSED) and bool(row.get('code'))
     return dict(code=allowed, data=allowed and bool(row.get('data')), support=False,
-                basis=('Independent mathematical implementation; inputs are synthetic or printed finite specifications. Original source software is not redistributed.' if allowed else
+                basis=('Independent implementation; numeric coefficients attributed to David Layden, Zenodo v1, CC BY 4.0. See THIRD_PARTY_NOTICES.md.' if row['id'] in LICENSED else 'Independent mathematical implementation; inputs are synthetic or printed finite specifications. Original source software is not redistributed.' if allowed else
                        'Source links only in the public release. Implementation, input or dependency redistribution has not been cleared for this snapshot.'),
                 original_rights_note=row['rights'])
 
 
 def figure_followup(row):
     if row.get('figure_upgrade'):
-        return 'Completed', 'Probability view with machine-readable values and uncertainty labels; prior diagnostic or starting tree retained as alternate.'
+        return 'Completed', 'Reviewed probability view with machine-readable values and uncertainty labels; useful earlier views retained where applicable.'
     kind = row['fig'][0]
     if row['view'] == 'Diagnostics':
         domain = row['areas'][0]
@@ -71,7 +73,7 @@ def inventory(rows, destination):
             next_action=action,reference=r['reference'],limitations=r['caveat'],
             paper=r['paper'],doi=r['doi'],public_stan=decision(r)['code'],rights=r['rights']))
     with (destination/'figure-inventory.csv').open('w',newline='') as f:
-        writer=csv.DictWriter(f,fieldnames=entries[0]);writer.writeheader();writer.writerows(entries)
+        writer=csv.DictWriter(f,fieldnames=entries[0],lineterminator='\n');writer.writeheader();writer.writerows(entries)
     report=dict(records=len(rows),views=sum(1+bool(r['alt']) for r in rows),
                 baseline_leads=dict(Counter(v['view'] for v in baseline.values())),
                 current_leads=dict(Counter(r['view'] for r in rows)),
@@ -92,7 +94,7 @@ def stage(destination):
         raise SystemExit('Staging must not replace the workspace or an ancestor.')
     destination.mkdir(parents=True)
     rows=json.loads((ROOT/'dist/catalog.json').read_text())
-    for name in ['index.html','app.js','style.css','.nojekyll','rights.html']:
+    for name in ['index.html','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','style.css','.nojekyll','rights.html']:
         target=destination/'dist'/name;target.parent.mkdir(exist_ok=True)
         shutil.copyfile(ROOT/'dist'/name,target)
     for directory in ['plots','figure-data']:
@@ -112,7 +114,7 @@ def stage(destination):
             r['upstream_implementation']=original_code
             r['publication_note']='This public release links to the original implementation and data sources. Local benchmark files are withheld pending component-level redistribution review.'
     (destination/'dist/catalog.json').write_text(json.dumps(rows,ensure_ascii=False,separators=(',',':')))
-    for name in ['README.md','AGENTS.md','manage.py','requirements.txt','RIGHTS.md']:
+    for name in ['README.md','AGENTS.md','manage.py','requirements.txt','RIGHTS.md','THIRD_PARTY_NOTICES.md']:
         shutil.copyfile(ROOT/name,destination/name)
     for directory in ['generator','docs','.github','tests']:
         shutil.copytree(ROOT/directory,destination/directory,ignore=shutil.ignore_patterns('__pycache__'))

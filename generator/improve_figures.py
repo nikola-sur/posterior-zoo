@@ -270,6 +270,7 @@ def main(out):
     # Replace the older split bar chart, preserving the starting tree as context.
     # These are archived empirical summaries, not newly certified probabilities.
     key='phylo-ds1'
+    records[key]['reference_recipe']='generator/ds1_reference.py'
     if not records[key].get('figure_upgrade'): records[key]['alt']=None
     fig, ax=plt.subplots(figsize=(6.2,3.7),layout='constrained')
     p=np.array([.7901,.2099]);lo=np.array([.7719,1-.8208]);hi=np.array([.8208,1-.7719])
