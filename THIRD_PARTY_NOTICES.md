@@ -12,4 +12,8 @@ Changes: this catalogue independently enumerates the classical state probabiliti
 
 The HD 73526 evidence numbers are factual Table 5 summaries from P. C. Gregory (2005), *A Bayesian Analysis of Extrasolar Planet Data for HD 73526*, doi:10.1086/432594. The new plot is independently drawn; the original paper figure and velocity dataset are not redistributed. The sensitivity envelope is a catalogue calculation, not a published confidence interval.
 
-The DS1 split summaries and their empirical limitations are attributed on the entry page. Optional verification scripts fetch upstream files from their cited locations; this repository does not redistribute alignments or trees. Other component decisions remain in RIGHTS.md and docs/publication-review.json.
+The DS1 split summaries and their empirical limitations are attributed on the entry page. Optional verification scripts fetch upstream files from their cited locations; this repository does not redistribute alignments or trees. Other component decisions remain in RIGHTS.md.
+
+## Mathematical typesetting
+
+KaTeX 0.19.1 is vendored from the official npm package (https://registry.npmjs.org/katex/-/katex-0.19.1.tgz). Copyright Khan Academy and other contributors, MIT license. The bundled license is retained in `dist/vendor/katex/LICENSE`. The JavaScript, stylesheet and fonts are served locally; no external typesetting service receives page content.

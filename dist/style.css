@@ -32,3 +32,31 @@ nav{gap:32px}nav a{font-size:.94rem;letter-spacing:.01em}
 @media(max-width:760px){.frame{width:91%}.bar{height:68px;gap:12px}.brand{font-size:1.4rem}.brand svg{width:33px}nav{gap:18px}nav a{font-size:.87rem}.intro{padding:30px 0 20px;gap:22px;align-items:stretch}.catalogue-heading h1{font-size:2.5rem}.catalogue-heading .kicker{font-size:.65rem;letter-spacing:.11em}.catalogue-heading>p:last-child{font-size:.94rem;max-width:48ch}.search{width:100%;height:48px}.collection-meta{gap:9px 17px;flex-wrap:wrap;font-size:.76rem;margin-bottom:14px;padding-bottom:20px}.collection-meta a{margin-left:0;flex-basis:100%}.layout{display:block}.filters summary{font-size:.97rem;min-height:30px}.filters label{font-size:.96rem;min-height:30px}.filters .close{width:44px;height:44px;flex-shrink:0}.filterhead{height:55px}.tools{gap:9px;margin-bottom:14px}.count{font-size:.86rem}.mobile{min-height:40px}.detail>.row{flex-wrap:wrap}.detail h1{font-size:2.25rem}.detail-controls{margin-top:2px}.detail>.pills{margin:18px 0 24px}.section{padding:24px 0}.audit-panel{padding:20px;margin-bottom:20px}.section .row{gap:12px}.footer-links{gap:18px}footer .frame{align-items:flex-start;flex-direction:column;padding:26px 0}.list .plot{width:125px}}
 @media(max-width:420px){.brand{font-size:1.18rem}.brand svg{width:27px}.bar{gap:10px}nav{gap:12px}nav a{font-size:.79rem}.catalogue-heading h1{font-size:2.25rem}.body{padding:17px}.card h2{font-size:1.45rem}.detail-controls .text-button{font-size:.81rem}.collection-meta{gap:8px 14px}.audit-facts{display:block}.audit-facts>div+div{margin-top:12px}}
 @media print{header,.filters,.tools,.search,.save,.detail-controls,.back,.views,footer,.skip-link{display:none!important}body{background:white;color:black}.frame,.detail{width:100%;max-width:none}.spread{display:block}.figurebox{max-width:650px}.prose{font-size:11pt}.section{break-inside:avoid}.section pre{max-height:none;white-space:pre-wrap;background:#f4f4f4;color:black}.audit-panel{background:white}a{color:inherit;text-decoration:underline}}
+
+/* Mathematical specifications: readable equations and contained overflow. */
+.math-spec{border-top:1px solid var(--line,#dce2e1);padding-top:2rem;margin-top:2rem}
+.math-spec .prose{max-width:920px}.math-spec h3{margin-top:1.6rem}
+.math-equation{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.45rem .25rem;font-size:1.04rem;scrollbar-width:thin}
+.math-equation .katex-display{margin:.5em 0;text-align:left}.math-equation .katex-display>.katex{text-align:left}
+.math-equation:focus-visible{outline:2px solid #326366;outline-offset:2px}
+.notation-note{font-size:.9rem;color:#53616b;line-height:1.65}
+.specification-scope{border-left:3px solid #9ab5b1;padding:.2rem 1rem;margin:1.5rem 0;background:#f3f7f6}
+.specification-scope h3{margin-top:.5rem}.instance-details{margin-top:1.5rem}
+.math-error{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:600px){.math-equation{font-size:.92rem}.math-spec{padding-top:1.3rem}.math-spec .prose{min-width:0}}
+@media print{.math-equation{overflow:visible;font-size:.85rem}.math-spec{break-before:auto}.math-equation{break-inside:avoid}}
+
+@media(max-width:760px){.spread>.prose{order:-1}}
+
+.math-inline .katex{font-size:1.08em}.math-inline{white-space:normal}
+.report-row{margin-top:1.8rem}.report-trigger{border:0;background:none;padding:0;color:#5f7375;font-size:.84rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#report-dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 40px);box-sizing:border-box;padding:28px;border:1px solid #ccd7d5;border-radius:12px;overflow:auto;color:#243840;background:#fff}
+#report-dialog::backdrop{background:#172b3a66}#report-dialog h2{margin:0 28px 8px 0}#report-model{color:#53616b;font-size:.95rem;margin:0 0 20px}
+#report-close{position:absolute;right:12px;top:10px;background:none;border:0;font-size:24px;cursor:pointer;color:#53616b}
+#report-dialog label{display:block;margin:16px 0 6px;font-weight:600;font-size:.9rem}#report-dialog label span{font-weight:400;color:#637479}
+#report-dialog select,#report-dialog textarea,#report-dialog input{display:block;width:100%;box-sizing:border-box;padding:10px;border:1px solid #c8d3d1;border-radius:5px;font:inherit;background:white;color:inherit}#report-dialog textarea{resize:vertical}
+#report-privacy{font-size:.83rem;line-height:1.5;color:#5c6c72;margin:20px 0 16px}
+#report-continue{display:inline-block;padding:10px 14px;border-radius:5px;background:#326366;color:white;text-decoration:none;font-size:.9rem}.existing-reports{display:block;margin-top:14px;font-size:.83rem}
+@media print{.report-row,#report-dialog{display:none}}
+
+.math-inline{display:inline;vertical-align:baseline}.math-inline .katex-display{margin:0}

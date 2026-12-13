@@ -6,8 +6,12 @@ archive=root/'pigeons-stan-reproducibility.zip'
 def check(folder, public=False):
  rows=json.loads((folder/'catalog.json').read_text(encoding='utf8'))
  assert len(rows)==len(set(r['id'] for r in rows))==160
- files=['index.html','favicon.svg','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','style.css']
+ files=['reporting.js','model-specifications.json','index.html','favicon.svg','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','style.css']
+ from generator.model_specifications import fingerprint as spec_fingerprint
+ specs=json.loads((folder/'model-specifications.json').read_text())
+ assert set(specs)=={r['id'] for r in rows}
  for r in rows:
+  assert specs[r['id']]['source_fingerprint']==spec_fingerprint(r), r['id']
   key=r['id']
   files.append(f'plots/{key}.webp')
   if r['alt']:files.append(f'plots/{key}-alt.webp')
@@ -53,6 +57,7 @@ def check(folder, public=False):
   assert all('catalogue_audit' not in r and 'reference_audit' not in r for r in rows), 'Internal reviews must not be published'
   for name in ['catalogue-audit.json','catalogue-audit.csv','figure-inventory.csv','figure-review.json','publication-review.json','reference-checks']:
    assert not (folder/name).exists(), f'Internal review export: {name}'
+  files.extend(str(p.relative_to(folder)) for p in (folder/'vendor').rglob('*') if p.is_file())
   allowed=set(files)|{'catalog.json','.nojekyll','rights.html'}
   actual={str(p.relative_to(folder)) for p in folder.rglob('*') if p.is_file()}
   assert actual==allowed, (actual-allowed,allowed-actual)
@@ -63,7 +68,7 @@ if __name__=='__main__':
   out=root/'regenerated'
   if out.exists():sys.exit('Move the previous regenerated folder before rebuilding.')
   out.mkdir()
-  for name in ['index.html','favicon.svg','app.js','benchmarks.js','style.css','rights.html','.nojekyll']:shutil.copy(d/name,out)
+  for name in ['reporting.js','index.html','favicon.svg','app.js','benchmarks.js','style.css','rights.html','.nojekyll']:shutil.copy(d/name,out)
   with tempfile.TemporaryDirectory() as tmp:
    with zipfile.ZipFile(archive) as z:z.extractall(tmp)
    for p in (root/'generator').glob('*.py'):shutil.copy(p,tmp)
@@ -75,6 +80,11 @@ if __name__=='__main__':
   audit_entries(out)
   from generator.catalogue_audit import build as catalogue_audit
   catalogue_audit(out)
+  from generator.model_specifications import build as model_specifications
+  model_specifications(out)
+  for source in (root/'generator/stan-overrides').glob('*.stan'):
+   shutil.copy(source,out/'stan'/source.name)
+  shutil.copytree(d/'vendor',out/'vendor')
   from generator.benchmarks import build
   build(out)
   from generator.publication import inventory

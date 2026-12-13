@@ -94,10 +94,10 @@ def stage(destination):
         raise SystemExit('Staging must not replace the workspace or an ancestor.')
     destination.mkdir(parents=True)
     rows=json.loads((ROOT/'dist/catalog.json').read_text())
-    for name in ['index.html','favicon.svg','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','style.css','.nojekyll','rights.html']:
+    for name in ['reporting.js','model-specifications.json','index.html','favicon.svg','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','style.css','.nojekyll','rights.html']:
         target=destination/'dist'/name;target.parent.mkdir(exist_ok=True)
         shutil.copyfile(ROOT/'dist'/name,target)
-    for directory in ['plots','figure-data']:
+    for directory in ['plots','figure-data','vendor']:
         shutil.copytree(ROOT/'dist'/directory,destination/'dist'/directory)
     for r in rows:
         r.pop('catalogue_audit', None)
@@ -154,6 +154,10 @@ Run `python3 manage.py check --public`, then
 Install `requirements.txt`, then run `python -m unittest discover -s tests`
 and `python -m generator.reference_checks --all`.
 These finite reference calculations are not sampler benchmarks.
+
+## Model explanations
+
+Each model page includes an introduction and rendered equations. Some complex models retain explicitly identified source-defined ingredients. Run `python generator/model_specifications.py` to rebuild the explanations and `node tests/check_math.cjs` to validate every equation.
 
 ## Publication
 

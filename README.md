@@ -15,6 +15,10 @@ Install `requirements.txt`, then run `python -m unittest discover -s tests`
 and `python -m generator.reference_checks --all`.
 These finite reference calculations are not sampler benchmarks.
 
+## Model explanations
+
+Each model page includes an introduction and rendered equations. Some complex models retain explicitly identified source-defined ingredients. Run `python generator/model_specifications.py` to rebuild the explanations and `node tests/check_math.cjs` to validate every equation.
+
 ## Publication
 
 GitHub Actions validates this snapshot and deploys `dist/` to GitHub Pages.

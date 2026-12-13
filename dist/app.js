@@ -94,11 +94,35 @@ function setupFigure(r,second=false){
  for(const btn of all('[data-view]'))btn.onclick=()=>setupFigure(r,btn.dataset.view==='1')
  $('.figurebox').onclick=()=>{$('#zoom div').innerHTML='<figure>'+fig(current)+caption(current)+'</figure>';$('#zoom').showModal()}
 }
+function mathText(text){
+ const source=String(text??'');let result='',last=0;
+ for(const match of source.matchAll(/\\\(([\s\S]*?)\\\)/g)){
+  result+=esc(source.slice(last,match.index))+'<span class="math-inline" data-tex="'+esc(match[1])+'" data-inline="true">'+esc(match[1])+'</span>';last=match.index+match[0].length;
+ }
+ return result+esc(source.slice(last));
+}
+let reportModel=null;
+function updateReport(){if(reportModel)$('#report-continue').href=ZooReporting.issueURL(reportModel,$('#report-category').value,$('#report-details').value,$('#report-source').value)}
+function openReport(r){
+ reportModel=r;$('#report-model').textContent=r.title;$('#report-category').innerHTML=ZooReporting.categories.map(c=>'<option>'+esc(c)+'</option>').join('');$('#report-details').value='';$('#report-source').value='';updateReport();$('#report-dialog').showModal();$('#report-category').focus();
+}
+function mathBlock(tex){return '<div class="math-equation" tabindex="0" data-tex="'+esc(tex)+'">'+esc(tex)+'</div>'}
+function mathematicalSpecification(r){
+ const m=r.mathematics;if(!m)return ''
+ const equations=xs=>xs.map(mathBlock).join('')
+ return '<section class="section math-spec" aria-labelledby="math-heading"><div class="prose"><p class="kicker">Model specification</p><h2 id="math-heading">The mathematics</h2><p class="notation-note">Notation: '+mathText('\\(\\mathcal N(\\mu,\\sigma^2)\\) has mean \\(\\mu\\) and variance \\(\\sigma^2\\). The target is \\(\\pi\\); \\(Z\\) is its normalizing constant; \\(\\propto\\) means proportional to. An indicator \\(\\mathbf1_A\\) is one when condition \\(A\\) holds and zero otherwise. In log-density expressions, \\(C\\) denotes an additive constant independent of the unknowns.')+'</p><h3>Unknowns and notation</h3>'+mathBlock(m.parameters)+'<p>'+mathText(m.notation)+'</p><h3>Data and fixed inputs</h3><p>'+mathText(m.data)+'</p>'+(m.model.length?'<h3>Model</h3>'+equations(m.model):'')+(m.prior.length?'<h3>Prior and support</h3>'+equations(m.prior):'')+(m.target.length?'<h3>'+(r.kind==='likelihood'?'Likelihood':r.kind==='posterior'?'Posterior / target':'Target distribution')+'</h3>'+equations(m.target):'')+(m.scope?'<div class="specification-scope"><h3>How to interpret this specification</h3><p>'+mathText(m.scope)+'</p></div>':'')+(m.implementation?'<div class="implementation-map"><h3>How the code represents this model</h3><p>'+mathText(m.implementation)+'</p></div>':'')+'<details class="instance-details"><summary>Exact catalogue instance and source</summary><p>'+mathText(m.instance)+'</p><p>'+link(primarySource(r),r.paper)+'</p></details></div></section>'
+}
+function renderEquations(){
+ for(const el of all('[data-tex]')){
+  if(window.katex){try{katex.render(el.dataset.tex,el,{displayMode:el.dataset.inline!=='true',throwOnError:true,trust:false,strict:'error',output:'htmlAndMathml'});el.removeAttribute('tabindex');if(el.dataset.inline!=='true'&&el.scrollWidth>el.clientWidth)el.setAttribute('tabindex','0')}catch(error){el.classList.add('math-error');console.error('Equation rendering failed',error)}}
+ }
+}
 async function detail(r){
  document.title=r.title+' · Posterior Zoo'
  let url=primarySource(r)
- const intro='<div class="prose"><h2>Background</h2><p>'+esc(r.overview||r.instance)+'</p><h3>Exploration challenge</h3><p>'+esc(r.evidence)+'</p></div>'
- main.innerHTML='<a class="back" href="'+returnTo+'">‹ &nbsp; Back to '+(returnTo==='#/saved'?'saved':'collection')+'</a><article class="detail"><div class="meta">'+esc(r.domain)+(r.status==='lead'?' &nbsp; · &nbsp; Literature lead':'')+(dim(r)?' &nbsp; · &nbsp; '+dim(r):'')+'</div><div class="row"><h1>'+esc(r.title)+'</h1><div class="detail-controls"><button class="text-button" data-share="'+r.id+'">Copy link</button>'+bookmark(r)+'</div></div><div class="pills">'+r.tags.map(t=>'<button class="pill" data-filter="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div><p id="action-feedback" class="action-feedback" role="status"></p><div class="spread">'+(r.fig?'<figure><button class="figurebox" aria-label="Enlarge figure">'+fig(r)+icon('zoom',20)+'</button>'+caption(r)+'</figure>':'<div class="prose"><p class="kicker">Paper only</p><h2>'+esc(r.name)+'</h2><p>See the original study for the published figures and sampling evidence.</p><p>'+link(url,r.paper)+'</p></div>')+intro+'</div><div class="section prose"><h2>What to measure</h2><p>'+esc(r.estimand)+'</p><h3>Reference and limitations</h3><p>'+esc(r.reference)+'</p><p>'+esc(r.caveat)+'</p>'+(r.overview?'<details><summary>Full specification</summary>'+esc(r.instance)+'</details>':'')+'</div>'+provenance(r)+'<div class="section prose" id="code">'+section(r)+'</div><div class="section prose"><div class="row"><h2>Paper and resources</h2><button class="text-button" data-cite="'+r.id+'">Copy citation</button></div><p class="paperlink">'+link(url,r.paper)+'</p><p>'+esc([r.year,r.doi].filter(Boolean).join(' · '))+'</p>'+(r.citation_note?'<p>'+esc(r.citation_note)+'</p>':'')+'<div class="links">'+r.sources.filter(s=>s.url!==url||/Fig|§|Table/.test(s.label)).map(s=>link(s.url,s.label)).join('')+'</div><details><summary>Data access and reuse</summary>'+esc(r.rights)+'</details></div></article>'
+ const intro='<div class="prose"><h2>The problem</h2><p>'+mathText(r.mathematics?.introduction||r.overview||r.instance)+'</p><h3>Reading the figure</h3><p>'+mathText(r.mathematics?.figure_guide||r.fig[1])+'</p><h3>Exploration challenge</h3><p>'+esc(r.evidence)+'</p></div>'
+ main.innerHTML='<a class="back" href="'+returnTo+'">‹ &nbsp; Back to '+(returnTo==='#/saved'?'saved':'collection')+'</a><article class="detail"><div class="meta">'+esc(r.domain)+(r.status==='lead'?' &nbsp; · &nbsp; Literature lead':'')+(dim(r)?' &nbsp; · &nbsp; '+dim(r):'')+'</div><div class="row"><h1>'+esc(r.title)+'</h1><div class="detail-controls"><button class="text-button" data-share="'+r.id+'">Copy link</button>'+bookmark(r)+'</div></div><div class="pills">'+r.tags.map(t=>'<button class="pill" data-filter="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div><p id="action-feedback" class="action-feedback" role="status"></p><div class="spread">'+(r.fig?'<figure><button class="figurebox" aria-label="Enlarge figure">'+fig(r)+icon('zoom',20)+'</button>'+caption(r)+'</figure>':'<div class="prose"><p class="kicker">Paper only</p><h2>'+esc(r.name)+'</h2><p>See the original study for the published figures and sampling evidence.</p><p>'+link(url,r.paper)+'</p></div>')+intro+'</div>'+mathematicalSpecification(r)+'<div class="section prose"><h2>What to measure</h2><p>'+esc(r.estimand)+'</p><h3>Reference and limitations</h3><p>'+esc(r.reference)+'</p><p>'+esc(r.caveat)+'</p>'+'</div>'+provenance(r)+'<div class="section prose" id="code">'+section(r)+'</div><div class="section prose"><div class="row"><h2>Paper and resources</h2><button class="text-button" data-cite="'+r.id+'">Copy citation</button></div><p class="paperlink">'+link(url,r.paper)+'</p><p>'+esc([r.year,r.doi].filter(Boolean).join(' · '))+'</p>'+(r.citation_note?'<p>'+esc(r.citation_note)+'</p>':'')+'<div class="links">'+r.sources.filter(s=>s.url!==url||/Fig|§|Table/.test(s.label)).map(s=>link(s.url,s.label)).join('')+'</div><details><summary>Data access and reuse</summary>'+esc(r.rights)+'</details><p class="report-row"><button class="report-trigger" data-report="'+r.id+'">Report an issue</button></p></div></article>'
+ renderEquations()
  if(r.fig)setupFigure(r)
  if(r.code){
  const target=$('#code pre code'),copy=$('#copy')
@@ -136,7 +160,8 @@ function route(){
 main.addEventListener('click',e=>{
  let b=e.target.closest('button');if(!b)return
  const d=b.dataset
- if(d.share||d.cite){
+ if(d.report){openReport(items.find(r=>r.id===d.report))}
+ else if(d.share||d.cite){
   const r=items.find(x=>x.id===(d.share||d.cite));const url=new URL(location.href);url.search='';
   const text=d.cite?(r.citation_text||r.paper+(r.year?' ('+r.year+'). ':'. ')+primarySource(r)):url.href;
   const feedback=$('#action-feedback');navigator.clipboard.writeText(text).then(()=>{feedback.textContent=d.cite?'Citation copied.':'Link copied.'}).catch(()=>{feedback.textContent='Copy from the address bar or the paper link below.'});
@@ -155,6 +180,8 @@ main.addEventListener('click',e=>{
 })
 $('.skip-link').onclick=e=>{e.preventDefault();main.focus()}
 $('#zoom .close').onclick=()=>$('#zoom').close()
+$('#report-close').onclick=()=>$('#report-dialog').close()
+for(const id of ['report-category','report-details','report-source'])$('#'+id).addEventListener('input',updateReport)
 document.addEventListener('keydown',e=>{
  const panelNode=$('.filters.show');if(!panelNode)return
  if(e.key==='Escape'){e.preventDefault();panel(false)}
@@ -166,7 +193,8 @@ document.addEventListener('keydown',e=>{
  }
 })
 history.scrollRestoration='manual'
-fetch('catalog.json?v=20261213-internal').then(r=>r.json()).then(data=>{
+Promise.all([fetch('catalog.json?v=20261213-math-reports').then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json()}),fetch('model-specifications.json?v=20261213-math-reports').then(r=>{if(!r.ok)throw Error('Specifications unavailable');return r.json()})]).then(([data,specs])=>{
+ data.forEach(r=>{r.mathematics=specs[r.id]})
  items=data
  for(const r of items)r.search=[r.title,r.name,r.id,r.domain,r.areas.join(' '),r.tags.join(' '),r.paper,r.doi,r.year,r.kind,r.instance,r.code,r.overview,r.evidence,r.dim>=100?'high dimensional high-dimensional':'',r.fig[0],r.view].join(' ').toLowerCase()
  updateSaved();window.addEventListener('hashchange',route);route()

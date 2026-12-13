@@ -1,0 +1,2398 @@
+{
+  "yao-flower-six": {
+    "parameters": "x=(x_1,x_2)\\in\\mathbb R^2",
+    "notation": "r is radius and \\(\\theta\\) is polar angle; density is with respect to Cartesian area.",
+    "data": "No observations; this is a constructed target.",
+    "model": [
+      "r=\\sqrt{x_1^2+x_2^2},\\quad\\theta=\\operatorname{atan2}(x_2,x_1)"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(x)\\propto\\exp\\!\\left[-\\frac{r-10-6\\cos(6\\theta)}2\\right]",
+      "p(r)=\\frac r4e^{-r/2},\\quad r\\ge0"
+    ],
+    "scope": "This is the linear-radius kernel in the pinned implementation. The factor r belongs to the polar-coordinate density, not the Cartesian density.",
+    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance."
+  },
+  "neal-funnel-ten": {
+    "parameters": "(v,x_1,\\ldots,x_9)\\in\\mathbb R^{10}",
+    "notation": "\\(v\\) controls the conditional log variance of \\(x_1,\\ldots,x_9\\). Normal distributions use variance as their second argument.",
+    "data": "No observations or likelihood; the target is the constructed joint law.",
+    "model": [
+      "v\\sim\\mathcal N(0,9)",
+      "x_i\\mid v\\overset{\\mathrm{ind}}\\sim\\mathcal N(0,e^v),\\quad i=1,\\ldots,9"
+    ],
+    "prior": [],
+    "target": [
+      "\\log\\pi(v,x)=-\\frac{v^2}{18}-\\frac{9v}{2}-\\frac{e^{-v}}2\\sum_{i=1}^9x_i^2+C",
+      "\\Pr(v<-5)=\\Phi(-5/3)\\approx0.04779035"
+    ],
+    "scope": "Independent draws use \\(v=3z_0\\) and \\(x_i=e^{v/2}z_i\\), where \\(z_0,\\ldots,z_9\\) are independent standard normals. The figure projects draws onto \\((v,x_1)\\); it is not a conditional slice.",
+    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance. Its first element is \\(v\\); elements 2–10 are the nine local coordinates."
+  },
+  "multinest-two-shells-10d": {
+    "parameters": "x\\in[-6,6]^{10}",
+    "notation": "c₋ and c₊ are shell centers, R is radius and w is radial width.",
+    "data": "No observations; a constructed likelihood under a uniform box prior.",
+    "model": [
+      "c_\\pm=(\\pm3.5,0,\\ldots,0),\\quad R=2,\\quad w=0.1",
+      "L(x)=\\sum_{s\\in\\{-,+\\}}\\frac{\\exp[-(\\|x-c_s\\|-R)^2/(2w^2)]}{\\sqrt{2\\pi}w}"
+    ],
+    "prior": [
+      "p(x)=12^{-10}\\mathbf1_{[-6,6]^{10}}(x)"
+    ],
+    "target": [
+      "\\pi(x)=Z^{-1}L(x)\\mathbf1_{[-6,6]^{10}}(x)"
+    ],
+    "scope": "The radial Gaussian prefactor does not normalize the ten-dimensional shell. Radial integration includes the \\(r^{9}\\) volume factor.",
+    "implementation": "The Stan parameter is an unconstrained vector \\(z\\). The code maps it to the physical coordinates using \\(x_i=\\ell_i+(h_i-\\ell_i)\\operatorname{logit}^{-1}(z_i)\\), with the box limits in the data file, and adds the log absolute Jacobian. The equations above describe the density in physical coordinates, before this transformation."
+  },
+  "sbibm-two-moons-01": {
+    "parameters": "\\theta\\in[-1,1]^2",
+    "notation": "u and v are transformed observation residuals.",
+    "data": "Fixed observation y=(-0.6396706, 0.1623466), seed 1000011.",
+    "model": [
+      "u=y_1+|\\theta_1+\\theta_2|/\\sqrt2-0.25",
+      "v=y_2-(\\theta_2-\\theta_1)/\\sqrt2",
+      "\\widetilde L(\\theta)=\\mathbf1_{\\{u\\ge0\\}}\\exp\\!\\left[-\\frac{(\\sqrt{u^2+v^2}-0.1)^2}{2(0.01)^2}\\right]"
+    ],
+    "prior": [
+      "\\theta\\sim\\operatorname{Unif}([-1,1]^2)"
+    ],
+    "target": [
+      "\\pi_{\\rm implementation}(\\theta)\\propto\\widetilde L(\\theta)p(\\theta)"
+    ],
+    "scope": "This explicitly describes the archived sbibm potential. It differs from the simulator-derived likelihood by a radial Jacobian; the two must not be conflated."
+  },
+  "noe-mueller-2d": {
+    "parameters": "(x,y)\\in\\mathbb R^2",
+    "notation": "\\(A_{j}\\),\\(a_{j}\\),\\(b_{j}\\),\\(c_{j}\\) and centers (\\(u_{j}\\),\\(v_{j}\\)) are the four Müller–Brown coefficients.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "U(x,y)=0.1\\sum_{j=1}^4 A_j\\exp[a_j(x-u_j)^2+b_j(x-u_j)(y-v_j)+c_j(y-v_j)^2]",
+      "A=(-200,-100,-170,15)",
+      "(u,v)=((1,0),(0,0.5),(-0.5,1.5),(-1,1))",
+      "a=(-1,-1,-6.5,0.7),\\quad b=(0,0,11,0.6)",
+      "c=(-10,-10,-6.5,0.7)"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(x,y)=Z^{-1}e^{-U(x,y)}"
+    ],
+    "scope": "Reference temperature is one. These coefficients match the archived potential, including \\(c_{3}\\)=-6.5."
+  },
+  "phylo-ds1": {
+    "parameters": "T\\in\\mathcal T_{27},\\quad b_e>0",
+    "notation": "T is an unrooted labeled tree; \\(b_{e}\\) is branch length in expected substitutions per site. Tip states are observed; internal states are summed out.",
+    "data": "Alignment with 27 taxa and 1949 sites. See the instance below for the exact alignment or simulation.",
+    "model": [
+      "L(T,b;Y)=\\prod_{s=1}^{S}\\sum_{a_{\\rm internal}}\\rho_{a_{\\rm root}}\\prod_{(u,v)\\in E(T)}P_{a_u a_v}(b_{uv})",
+      "P_{ij}(t)=\\frac14+\\left(\\mathbf1_{\\{i=j\\}}-\\frac14\\right)e^{-4t/3}"
+    ],
+    "prior": [
+      "p(T)=1/|\\mathcal T|,\\quad b_e\\overset{\\mathrm{iid}}\\sim\\operatorname{Exp}(10)"
+    ],
+    "target": [
+      "\\pi(T,b\\mid Y)\\propto L(T,b;Y)p(T,b)"
+    ],
+    "scope": "The exponential branch priors and uniform topology law are the explicitly selected benchmark settings."
+  },
+  "phylo-ds6": {
+    "parameters": "T\\in\\mathcal T_{50},\\quad b_e>0",
+    "notation": "T is an unrooted labeled tree; \\(b_{e}\\) is branch length in expected substitutions per site. Tip states are observed; internal states are summed out.",
+    "data": "Alignment with 50 taxa and 1133 sites. See the instance below for the exact alignment or simulation.",
+    "model": [
+      "L(T,b;Y)=\\prod_{s=1}^{S}\\sum_{a_{\\rm internal}}\\rho_{a_{\\rm root}}\\prod_{(u,v)\\in E(T)}P_{a_u a_v}(b_{uv})",
+      "P_{ij}(t)=\\frac14+\\left(\\mathbf1_{\\{i=j\\}}-\\frac14\\right)e^{-4t/3}"
+    ],
+    "prior": [
+      "p(T,b)=p_{\\rm source}(T,b)"
+    ],
+    "target": [
+      "\\pi(T,b\\mid Y)\\propto L(T,b;Y)p(T,b)"
+    ],
+    "scope": "JC69 transition convention shown; topology and branch-prior settings must be recovered from the selected source run before this is a fully fixed posterior."
+  },
+  "phylo-five-taxon-mixture": {
+    "parameters": "T\\in\\mathcal T_{5},\\quad b_e>0",
+    "notation": "T is an unrooted labeled tree; \\(b_{e}\\) is branch length in expected substitutions per site. Tip states are observed; internal states are summed out.",
+    "data": "Alignment with 5 taxa and 1000 sites. See the instance below for the exact alignment or simulation.",
+    "model": [
+      "L(T,b;Y)=\\prod_{s=1}^{S}\\sum_{a_{\\rm internal}}\\rho_{a_{\\rm root}}\\prod_{(u,v)\\in E(T)}P_{a_u a_v}(b_{uv})",
+      "P_{ij}(t)=\\frac12+\\left(\\mathbf1_{\\{i=j\\}}-\\frac12\\right)e^{-2t}"
+    ],
+    "prior": [
+      "p(T)=1/|\\mathcal T|,\\quad b_e\\overset{\\mathrm{iid}}\\sim\\operatorname{Exp}(10)"
+    ],
+    "target": [
+      "\\pi(T,b\\mid Y)\\propto L(T,b;Y)p(T,b)"
+    ],
+    "scope": "Inference fits one CFN tree to data generated from a two-tree mixture; it does not fit a mixture model."
+  },
+  "kou-mixture20": {
+    "parameters": "x\\in\\mathbb R^2",
+    "notation": "\\(\\mu_{k}\\) are the twenty fixed centers; \\(I_{2}\\) is the identity matrix.",
+    "data": "No observations. Centers, in order: [(2.18, 5.76), (8.67, 9.59), (4.24, 8.48), (8.41, 1.68), (3.93, 8.82), (3.25, 3.47), (1.7, 0.5), (4.59, 5.6), (6.91, 5.81), (6.87, 5.4), (5.41, 2.65), (2.7, 7.88), (4.98, 3.7), (1.14, 2.39), (8.33, 9.5), (4.93, 1.5), (1.83, 0.09), (2.26, 0.31), (5.54, 6.86), (1.69, 8.11)].",
+    "model": [
+      "\\pi(x)=\\frac1{20}\\sum_{k=1}^{20}\\mathcal N_2(x;\\mu_k,0.01I_2)"
+    ],
+    "prior": [],
+    "target": [
+      "\\log\\pi(x)=\\operatorname{logsumexp}_k[-50\\|x-\\mu_k\\|^2]+C"
+    ],
+    "scope": "",
+    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance."
+  },
+  "pavliotis-square-difference-42297": {
+    "parameters": "\\theta=(\\theta_1,\\theta_2)\\in\\mathbb R^2",
+    "notation": "G is the forward observation map.",
+    "data": "One scalar observation y=4.2297; this is case A.",
+    "model": [
+      "G(\\theta)=(\\theta_1-\\theta_2)^2",
+      "y\\mid\\theta\\sim\\mathcal N(G(\\theta),1)"
+    ],
+    "prior": [
+      "\\theta_1,\\theta_2\\overset{\\mathrm{iid}}\\sim\\mathcal N(0,1)"
+    ],
+    "target": [
+      "\\log\\pi(\\theta\\mid y)=-\\tfrac12(\\theta_1^2+\\theta_2^2)-\\tfrac12[y-(\\theta_1-\\theta_2)^2]^2+C"
+    ],
+    "scope": "",
+    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance."
+  },
+  "physics-potts-cw4": {
+    "parameters": "k\\in\\mathbb Z_{\\ge0}^4,\\quad\\sum_{r=1}^4 k_r=576",
+    "notation": "\\(k_{r}\\) counts sites of color r; the multinomial coefficient counts labeled configurations.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "w(k)=\\frac{576!}{\\prod_r k_r!}\\exp\\!\\left[\\frac{1.64}{575}\\sum_r k_r(k_r-1)\\right]"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(k)=\\frac{w(k)}{\\sum_{j:\\sum j_r=576}w(j)}"
+    ],
+    "scope": "This is the exact count marginal of the complete-graph Potts law, not its continuous auxiliary-field representation.",
+    "implementation": "The Stan vector \\(z\\in\\mathbb R^3\\) is an auxiliary field, not the four color counts. Write \\(a=\\sqrt{2\\beta/(N-1)}Qz\\). Its log density is \\(-\\|z\\|^2/2+N\\log(\\sum_r e^{a_r}/4)\\). Conditional on the field, \\(k\\sim\\operatorname{Multinomial}(N,\\operatorname{softmax}(a))\\). The supplied matrix obeys \\(QQ^T=I_4-\\mathbf1\\mathbf1^T/4\\); Gaussian integration gives the count law above, up to a constant independent of counts."
+  },
+  "archaeology-turin-linen": {
+    "parameters": "t\\in\\{1,\\ldots,1950\\}",
+    "notation": "m(t) and s(t) are the calibration-curve mean and standard deviation. t is calendar AD year for Turin and cal BP age for Stonehenge.",
+    "data": "Conventional radiocarbon age 691±31 years BP; frozen IntCal20 calibration curve.",
+    "model": [
+      "y\\mid t\\sim\\mathcal N(m(t),\\sigma_y^2+s(t)^2)"
+    ],
+    "prior": [
+      "p(t)=1/|\\mathcal T|,\\quad t\\in\\mathcal T"
+    ],
+    "target": [
+      "\\Pr(t\\mid y)=\\frac{L(t)}{\\sum_{u\\in\\mathcal T}L(u)}"
+    ],
+    "scope": "This is the explicitly reconstructed single-date catalogue target, not the paper’s complete multi-date chronology."
+  },
+  "ramsey-stonehenge-ub3788": {
+    "parameters": "t\\in\\{0,\\ldots,9999\\}",
+    "notation": "m(t) and s(t) are the calibration-curve mean and standard deviation. t is calendar AD year for Turin and cal BP age for Stonehenge.",
+    "data": "Conventional radiocarbon age 4381±18 years BP; frozen IntCal04 calibration curve.",
+    "model": [
+      "y\\mid t\\sim\\mathcal N(m(t),\\sigma_y^2+s(t)^2)"
+    ],
+    "prior": [
+      "p(t)=1/|\\mathcal T|,\\quad t\\in\\mathcal T"
+    ],
+    "target": [
+      "\\Pr(t\\mid y)=\\frac{L(t)}{\\sum_{u\\in\\mathcal T}L(u)}"
+    ],
+    "scope": "This is the explicitly reconstructed single-date catalogue target, not the paper’s complete multi-date chronology."
+  },
+  "vehtari-eight-schools-centered": {
+    "parameters": "\\mu\\in\\mathbb R,\\quad\\tau>0,\\quad\\theta\\in\\mathbb R^8",
+    "notation": "\\(\\theta_{j}\\) is the effect for school j; \\(\\mu\\) and \\(\\tau\\) are the population mean and standard deviation. All normal second arguments are variances.",
+    "data": "Observed effects are \\(y=(28,8,-3,7,-1,1,18,12)\\); known standard errors are \\(\\sigma=(15,10,16,11,9,11,10,18)\\).",
+    "model": [
+      "y_j\\mid\\theta_j\\sim\\mathcal N(\\theta_j,\\sigma_j^2),\\quad j=1,\\ldots,8"
+    ],
+    "prior": [
+      "\\theta_j\\mid\\mu,\\tau\\overset{\\mathrm{ind}}\\sim\\mathcal N(\\mu,\\tau^2)",
+      "\\mu\\sim\\mathcal N(0,25),\\quad\\tau\\sim\\operatorname{HalfCauchy}(0,5)"
+    ],
+    "target": [
+      "\\pi(\\mu,\\tau,\\theta\\mid y)\\propto\\prod_{j=1}^8\\mathcal N(y_j;\\theta_j,\\sigma_j^2)\\mathcal N(\\theta_j;\\mu,\\tau^2)\\,p(\\mu)p(\\tau)"
+    ],
+    "scope": "The displayed target uses physical \\(\\tau>0\\). An implementation sampling \\(u=\\log\\tau\\) must include the Jacobian \\(d\\tau/du=e^u\\).",
+    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance. Here the code vector is \\((\\mu,\\log\\tau,\\theta_1,\\ldots,\\theta_8)\\). The added x[2] term is the log-scale Jacobian; the −8*x[2] term comes from the eight Gaussian group effects."
+  },
+  "fab-manywell-32": {
+    "parameters": "(x_1,y_1,\\ldots,x_{16},y_{16})\\in\\mathbb R^{32}",
+    "notation": "Sixteen independent coordinate pairs.",
+    "data": "No observations; constructed product target.",
+    "model": [
+      "\\log\\pi(x,y)=\\sum_{j=1}^{16}\\left(-x_j^4+6x_j^2+0.5x_j-\\tfrac12y_j^2\\right)+C"
+    ],
+    "prior": [],
+    "target": [
+      "Z=\\left[\\sqrt{2\\pi}\\int_{-\\infty}^{\\infty}e^{-u^4+6u^2+0.5u}\\,du\\right]^{16}"
+    ],
+    "scope": "",
+    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance. The vector interleaves the pairs: \\(z_{2j-1}=x_j\\) and \\(z_{2j}=y_j\\)."
+  },
+  "ardizzone-red-conditional": {
+    "parameters": "x\\in\\mathbb R^2",
+    "notation": "c denotes the observed color label; \\(\\mu_{k}\\) are the four red-component centers.",
+    "data": "Condition on the red class. Centers (-2.4142,1), (-1,2.4142), (1,2.4142), (2.4142,1).",
+    "model": [
+      "p(x\\mid c=\\mathrm{red})=\\frac14\\sum_{k=1}^4\\mathcal N_2(x;\\mu_k,0.04I_2)"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(x)=p(x\\mid c=\\mathrm{red})"
+    ],
+    "scope": "This is the explicit conditional Gaussian mixture; no additional observation likelihood is multiplied into it.",
+    "implementation": "The Stan vector \\(z=x\\) is the two-dimensional position. Equal mixture weights and common Gaussian normalizers are constant in position and are omitted from target."
+  },
+  "multinest-eggbox": {
+    "parameters": "\\theta\\in[0,10\\pi]^2",
+    "notation": "L is the constructed likelihood.",
+    "data": "No measured observations.",
+    "model": [
+      "\\log L(\\theta)=\\left[2+\\cos(\\theta_1/2)\\cos(\\theta_2/2)\\right]^5"
+    ],
+    "prior": [
+      "p(\\theta)=(10\\pi)^{-2}\\mathbf1_{[0,10\\pi]^2}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta)\\propto e^{[2+\\cos(\\theta_1/2)\\cos(\\theta_2/2)]^5}\\mathbf1_{[0,10\\pi]^2}(\\theta)"
+    ],
+    "scope": "The fifth power is the log likelihood, not the likelihood itself.",
+    "implementation": "The Stan parameter is an unconstrained vector \\(z\\). The code maps it to the physical coordinates using \\(x_i=\\ell_i+(h_i-\\ell_i)\\operatorname{logit}^{-1}(z_i)\\), with the box limits in the data file, and adds the log absolute Jacobian. The equations above describe the density in physical coordinates, before this transformation."
+  },
+  "physics-layden-10": {
+    "parameters": "s\\in\\{-1,+1\\}^{10}",
+    "notation": "h contains ten fields and strictly upper-triangular J contains nine open-chain bonds.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "E(s)=s^TJs+h^Ts,\\quad T=0.1"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(s)=\\frac{e^{-E(s)/0.1}}{\\sum_{u\\in\\{-1,+1\\}^{10}}e^{-E(u)/0.1}}"
+    ],
+    "scope": "The frozen coefficients are supplied in the figure-value download. Bit 0 denotes spin +1; reversing energy signs changes the target.",
+    "implementation": "The Stan vector \\(z\\in\\mathbb R^{10}\\) is an auxiliary Gaussian field, not ten spins. Its log density is \\(-\\|z\\|^2/2+\\sum_i\\log[2\\cosh(b_i+(Lz)_i)]\\). Given a field draw, spins are independent with \\(\\Pr(s_i=+1\\mid z)=\\operatorname{logit}^{-1}(2[b_i+(Lz)_i])\\). Integrating out the field gives spin weights proportional to \\(\\exp(b^Ts+\\|L^Ts\\|^2/2)\\); the supplied coefficients encode the stated energy, up to a constant diagonal shift."
+  },
+  "polychord-rosenbrock-4": {
+    "parameters": "x\\in[-5,5]^4",
+    "notation": "Adjacent coordinates define Rosenbrock residuals.",
+    "data": "No measured observations.",
+    "model": [
+      "\\log L(x)=-\\sum_{i=1}^3[(1-x_i)^2+100(x_{i+1}-x_i^2)^2]"
+    ],
+    "prior": [
+      "x\\sim\\operatorname{Unif}([-5,5]^4)"
+    ],
+    "target": [
+      "\\pi(x)\\propto L(x)\\mathbf1_{[-5,5]^4}(x)"
+    ],
+    "scope": "",
+    "implementation": "The Stan parameter is an unconstrained vector \\(z\\). The code maps it to the physical coordinates using \\(x_i=\\ell_i+(h_i-\\ell_i)\\operatorname{logit}^{-1}(z_i)\\), with the box limits in the data file, and adds the log absolute Jacobian. The equations above describe the density in physical coordinates, before this transformation."
+  },
+  "tak-q0957-usno": {
+    "parameters": "\\theta=(\\Delta,\\beta,\\mu,\\sigma^2,\\tau),\\quad\\sigma^2,\\tau>0",
+    "notation": "\\(\\Delta\\) is delay, \\(\\beta\\) is magnitude offset, and X(t) is an OU light curve with mean \\(\\mu\\), diffusion variance \\(\\sigma^{2}\\) and timescale \\(\\tau\\).",
+    "data": "57 paired USNO observations with reported measurement errors.",
+    "model": [
+      "dX(t)=-[X(t)-\\mu]dt/\\tau+\\sigma\\,dW(t)",
+      "y_{Ai}\\sim\\mathcal N(X(t_i),s_{Ai}^2),\\quad y_{Bi}\\sim\\mathcal N(X(t_i-\\Delta)+\\beta,s_{Bi}^2)"
+    ],
+    "prior": [
+      "\\Delta\\sim\\operatorname{Unif}(-1178.939,1178.939)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid y)\\propto\\left[\\int p(y\\mid X,\\Delta,\\beta)p(X\\mid\\mu,\\sigma^2,\\tau)\\,dX\\right]p(\\theta)"
+    ],
+    "scope": "Model structure shown. Remaining priors and the source’s offset/delay conventions must be read from its fixed script; the displayed delay prior alone does not specify the full posterior."
+  },
+  "polychord-rastrigin": {
+    "parameters": "x\\in[-5.12,5.12]^2",
+    "notation": "Periodic cosine terms create competing wells.",
+    "data": "No measured observations.",
+    "model": [
+      "\\log L(x)=-\\sum_{i=1}^2[x_i^2-10\\cos(2\\pi x_i)]"
+    ],
+    "prior": [
+      "x\\sim\\operatorname{Unif}([-5.12,5.12]^2)"
+    ],
+    "target": [
+      "\\pi(x)\\propto L(x)\\mathbf1_{[-5.12,5.12]^2}(x)"
+    ],
+    "scope": "",
+    "implementation": "The Stan parameter is an unconstrained vector \\(z\\). The code maps it to the physical coordinates using \\(x_i=\\ell_i+(h_i-\\ell_i)\\operatorname{logit}^{-1}(z_i)\\), with the box limits in the data file, and adds the log absolute Jacobian. The equations above describe the density in physical coordinates, before this transformation."
+  },
+  "sbibm-slcp-01": {
+    "parameters": "\\theta\\in[-3,3]^5",
+    "notation": "\\(\\mu\\)=(\\(\\theta_{1}\\),\\(\\theta_{2}\\)); a=\\(\\theta_{3}^{2}\\) and b=\\(\\theta_{4}^{2}\\) are standard deviations before diagonal jitter; \\(\\rho\\)=tanh \\(\\theta_{5}\\).",
+    "data": "Four observed pairs: (2.3718784,.49947417), (9.931435,1.7136912), (-10.436423,-1.9067793), (-1.2343777,-.09735).",
+    "model": [
+      "\\Sigma=\\begin{pmatrix}a^2+10^{-6}&ab\\rho\\\\ab\\rho&b^2+10^{-6}\\end{pmatrix}",
+      "y_i\\mid\\theta\\overset{\\mathrm{ind}}\\sim\\mathcal N_2(\\mu,\\Sigma),\\quad i=1,\\ldots,4"
+    ],
+    "prior": [
+      "\\theta_j\\overset{\\mathrm{iid}}\\sim\\operatorname{Unif}(-3,3)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid y)\\propto\\prod_{i=1}^4\\mathcal N_2(y_i;\\mu,\\Sigma)\\mathbf1_{[-3,3]^5}(\\theta)"
+    ],
+    "scope": ""
+  },
+  "beck-au-shear-2dof": {
+    "parameters": "x_1,x_2>0",
+    "notation": "\\(x_{1}\\),\\(x_{2}\\) multiply nominal storey stiffness; eigenvalues \\(\\lambda_{1}\\)≤\\(\\lambda_{2}\\) are squared angular frequencies.",
+    "data": "Measured frequencies f=(3.13,9.83) Hz; \\(m_{1}\\)=16500, \\(m_{2}\\)=16100 kg and k=29.7×10⁶ N/m.",
+    "model": [
+      "K=k\\begin{pmatrix}x_1+x_2&-x_2\\\\-x_2&x_2\\end{pmatrix},\\quad M=\\operatorname{diag}(16500,16100)",
+      "\\det(K-\\lambda_jM)=0",
+      "\\log L(x)=-128\\sum_{j=1}^2\\left[\\frac{\\lambda_j(x)}{(2\\pi f_j)^2}-1\\right]^2"
+    ],
+    "prior": [
+      "\\log x_1\\sim\\mathcal N(0.510236735,0.497867925^2)",
+      "\\log x_2\\sim\\mathcal N(0.169577686,0.626674746^2)"
+    ],
+    "target": [
+      "\\pi(x\\mid f)\\propto L(x)p(x_1)p(x_2)"
+    ],
+    "scope": "The likelihood is the fixed squared-frequency-error criterion at level i=9. Priors have physical-space modes 1.3 and 0.8 and standard deviations one."
+  },
+  "latin-square-order-three": {
+    "parameters": "L\\in\\{0,1,2\\}^{3\\times3}",
+    "notation": "Every row and column contains each symbol exactly once.",
+    "data": "No observed data; row, column and symbol permutations remain distinct.",
+    "model": [
+      "\\mathcal L_3=\\{L:\\{L_{ij}:j=1,2,3\\}=\\{0,1,2\\}\\text{ for each }i,\\ \\{L_{ij}:i=1,2,3\\}=\\{0,1,2\\}\\text{ for each }j\\}"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(L)=\\frac1{12}\\mathbf1_{\\mathcal L_3}(L)"
+    ],
+    "scope": "",
+    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+  },
+  "richardson-green-galaxy82": {
+    "parameters": "K\\in\\mathbb N,\\quad w\\in\\Delta_{K-1},\\quad\\mu\\in\\mathbb R^K,\\quad\\sigma_j^2>0",
+    "notation": "K is mixture size; w, \\(\\mu\\) and \\(\\sigma^{2}\\) are weights, means and variances.",
+    "data": "82 galaxy velocities in the original galx.dat, in thousands of km/s.",
+    "model": [
+      "y_i\\mid K,w,\\mu,\\sigma^2\\sim\\sum_{j=1}^K w_j\\mathcal N(\\mu_j,\\sigma_j^2)"
+    ],
+    "prior": [
+      "p(K,w,\\mu,\\sigma^2,\\eta)=p_{\\rm RG}(K,w,\\mu,\\sigma^2,\\eta)"
+    ],
+    "target": [
+      "\\pi(K,w,\\mu,\\sigma^2,\\eta\\mid y)\\propto\\prod_{i=1}^{82}\\sum_{j=1}^K w_j\\mathcal N(y_i;\\mu_j,\\sigma_j^2)\\,p_{\\rm RG}(K,w,\\mu,\\sigma^2,\\eta)"
+    ],
+    "scope": "\\(\\eta\\) denotes hierarchical prior parameters. The full Richardson–Green galaxy-panel hyperparameters are source-defined and not transcribed here; generic mixture defaults would define a different posterior."
+  },
+  "physics-phi4-broken": {
+    "parameters": "\\phi\\in\\mathbb R^{16\\times8}",
+    "notation": "Periodic nearest neighbors; \\(\\mu\\) indexes the two positive lattice directions.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "S(\\phi)=\\sum_x\\left[(1-2\\lambda)\\phi_x^2+\\lambda\\phi_x^4-2\\kappa\\sum_{\\mu=1}^2\\phi_x\\phi_{x+\\hat\\mu}\\right]",
+      "\\lambda=0.022,\\quad\\kappa=0.5"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(\\phi)=Z^{-1}e^{-S(\\phi)}"
+    ],
+    "scope": "",
+    "implementation": "The Stan vector stores one real field value per site. The right and up arrays in the supplied data encode periodic neighbors; each positive-direction bond is counted once."
+  },
+  "gl229-kp": {
+    "parameters": "\\theta=(\\theta_{\\rm orbit},c,j_1,\\ldots,j_5)",
+    "notation": "\\(\\theta\\)orbit contains orbital elements, mass and parallax; c is contrast and \\(j_{e}\\) is epoch jitter.",
+    "data": "22 GRAVITY exposures in five epochs; observed kernel phases k and squared errors \\(s^{2}\\).",
+    "model": [
+      "k_{e\\ell}\\mid\\theta\\sim\\mathcal N(K_{e\\ell}(\\theta_{\\rm orbit},c),s_{e\\ell}^2+j_e^2)"
+    ],
+    "prior": [
+      "M_{\\rm total}\\sim\\mathcal N(71.4,0.5^2)\\ M_{\\rm Jup}"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid k)\\propto L(k\\mid\\theta)p_{\\rm source}(\\theta)"
+    ],
+    "scope": "K is the instrument-specific binary kernel-phase forward model. The remaining orbital, contrast, parallax and jitter priors and response arrays are defined by the selected notebook; this is a structural specification, not a replacement for that configuration."
+  },
+  "robot-landmark-mirror": {
+    "parameters": "X_0,X_1,X_2\\in SE(2),\\quad\\ell\\in\\mathbb R^2",
+    "notation": "X denotes robot position and orientation; ℓ is landmark position.",
+    "data": "Archived seed1, step-2 factor graph: odometry, pose information and ranges; 11 continuous coordinates.",
+    "model": [
+      "r_i\\mid X_i,\\ell\\sim\\mathcal N(\\|\\operatorname{pos}(X_i)-\\ell\\|,2^2)"
+    ],
+    "prior": [
+      "p(X,\\ell)=p_{\\rm pose}(X)p_{\\rm landmark}(\\ell)"
+    ],
+    "target": [
+      "\\pi(X,\\ell\\mid r,u)\\propto\\prod_i p(r_i\\mid X_i,\\ell)\\prod_i p(u_i\\mid X_{i-1},X_i)p(X,\\ell)"
+    ],
+    "scope": "The pose/odometry factors and landmark prior must use the archived factor graph. The later X3 observation is excluded."
+  },
+  "yao-cauchy-location-100": {
+    "parameters": "\\mu\\in\\mathbb R",
+    "notation": "\\(\\mu\\) is location; Cauchy scale is fixed at one.",
+    "data": "100 frozen observations from the paper-code realization: 50 Cauchy(-10,1) followed by 50 Cauchy(10,1), R seed 100.",
+    "model": [
+      "y_i\\mid\\mu\\overset{\\mathrm{iid}}\\sim\\operatorname{Cauchy}(\\mu,1)"
+    ],
+    "prior": [
+      "p(\\mu)\\propto1"
+    ],
+    "target": [
+      "\\pi(\\mu\\mid y)\\propto\\prod_{i=1}^{100}[1+(y_i-\\mu)^2]^{-1}"
+    ],
+    "scope": "The location prior is improper Lebesgue measure; the resulting posterior for these observations is proper. This is not inference on mixture membership.",
+    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance."
+  },
+  "green-coal-mining-changepoints": {
+    "parameters": "K\\ge0,\\quad0<t_1<\\cdots<t_K<T,\\quad\\lambda_j>0",
+    "notation": "\\(t_{0}\\)=0 and tK₊₁=T; \\(n_{j}\\) counts events in segment j.",
+    "data": "191 event times over T=40907 days.",
+    "model": [
+      "L(\\lambda,t)=\\prod_{j=0}^K\\lambda_j^{n_j}e^{-\\lambda_j(t_{j+1}-t_j)}"
+    ],
+    "prior": [
+      "K\\sim\\operatorname{Poisson}(3)\\text{ truncated at }K_{\\max}",
+      "p(t\\mid K)=\\frac{(2K+1)!}{T^{2K+1}}\\prod_{j=0}^K(t_{j+1}-t_j)",
+      "\\lambda_j\\overset{\\mathrm{iid}}\\sim\\operatorname{Gamma}(1,\\mathrm{rate}=200)"
+    ],
+    "target": [
+      "\\pi(K,t,\\lambda\\mid y)\\propto L(\\lambda,t)p(\\lambda\\mid K)p(t\\mid K)p(K)"
+    ],
+    "scope": "The implementation’s truncation Kmax and exact event dates must be supplied. The location prior is the even-order-statistic law, not uniform ordered changepoints."
+  },
+  "kou-hp20-square": {
+    "parameters": "r=(r_1,\\ldots,r_{20}),\\quad r_i\\in\\mathbb Z^2",
+    "notation": "r is a self-avoiding nearest-neighbor walk, with origin and first direction fixed. \\(H_{i}\\) indicates a hydrophobic monomer.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "C(r)=\\sum_{i<j-1}\\mathbf1_{\\{H_i=H_j=1\\}}\\mathbf1_{\\{\\|r_i-r_j\\|_1=1\\}}",
+      "E(r)=-C(r),\\quad T=0.5"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(r)\\propto e^{2C(r)}\\mathbf1_{\\{r\\text{ self-avoiding}\\}}"
+    ],
+    "scope": "Sequence HPHPPHHPHPPHPHHPPHPH. Reflections remain separate configurations.",
+    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+  },
+  "dabg-gmm16-a525": {
+    "parameters": "x\\in\\mathbb R^{16}",
+    "notation": "D₋ has diagonal entries linearly spaced from .01 to .20; D₊ reverses their order.",
+    "data": "No observations; a fixed Gaussian-mixture target.",
+    "model": [
+      "\\mu_\\pm=\\pm5.25\\,\\mathbf1_{16}"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(x)=\\tfrac23\\mathcal N_{16}(x;\\mu_-,D_-)+\\tfrac13\\mathcal N_{16}(x;\\mu_+,D_+)"
+    ],
+    "scope": "",
+    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance."
+  },
+  "echard-four-branch-failure": {
+    "parameters": "x\\in\\mathbb R^2",
+    "notation": "\\(x=(x_1,x_2)\\) denotes the original inputs. \\(U\\) and \\(V\\) are rotated coordinates; \\(F\\) is the failure event. The Stan implementation samples the rotated coordinates directly: \\(z=(U,V)\\).",
+    "data": "No measured observations; condition a Gaussian input law on failure.",
+    "model": [
+      "U=(x_1+x_2)/\\sqrt2,\\quad V=(x_1-x_2)/\\sqrt2",
+      "F=\\{|V|\\ge3\\}\\cup\\{|U|\\ge3+0.2V^2\\}"
+    ],
+    "prior": [
+      "x\\sim\\mathcal N_2(0,I_2)"
+    ],
+    "target": [
+      "\\pi(x\\mid F)=\\frac{\\mathcal N_2(x;0,I_2)\\mathbf1_F(x)}{\\Pr(F)}",
+      "\\pi_z(z\\mid F)\\propto\\exp\\!\\left[-\\tfrac12(z_1^2+z_2^2)\\right]\\mathbf1\\!\\left\\{|z_2|\\ge3\\;\\text{or}\\;|z_1|\\ge3+0.2z_2^2\\right\\}"
+    ],
+    "scope": "The code uses z[1] = U and z[2] = V, not the original inputs. This orthogonal transformation has absolute Jacobian determinant one and preserves the squared norm, so the standard Gaussian log density has the same form in either coordinate system. Recover the original inputs using \\(x_1=(U+V)/\\sqrt2\\) and \\(x_2=(U-V)/\\sqrt2\\). The figure also uses rotated coordinates. This instance has D = 2; hard support can make ordinary HMC exploration difficult.",
+    "implementation": "The Stan vector is \\(z=(U,V)\\). The downloadable code includes the forward and inverse coordinate maps and enforces D = 2."
+  },
+  "dnest-spike-slab-20": {
+    "parameters": "x\\in[-0.5,0.5]^{20}",
+    "notation": "The narrow component is weighted by 100 before conditioning on the box.",
+    "data": "No measured observations.",
+    "model": [
+      "L(x)=\\mathcal N_{20}(x;0,0.1^2I)+100\\mathcal N_{20}(x;0.031\\mathbf1,0.01^2I)"
+    ],
+    "prior": [
+      "x\\sim\\operatorname{Unif}([-0.5,0.5]^{20})"
+    ],
+    "target": [
+      "\\pi(x)\\propto L(x)\\mathbf1_{[-0.5,0.5]^{20}}(x)"
+    ],
+    "scope": "These are normalized Gaussian component densities; omitting their scale normalizers changes relative weights.",
+    "implementation": "The Stan parameter is an unconstrained vector \\(z\\). The code maps it to the physical coordinates using \\(x_i=\\ell_i+(h_i-\\ell_i)\\operatorname{logit}^{-1}(z_i)\\), with the box limits in the data file, and adds the log absolute Jacobian. The equations above describe the density in physical coordinates, before this transformation."
+  },
+  "brewer-galaxyfield47": {
+    "parameters": "0\\le N\\le100,\\quad\\theta_j\\in\\Theta_{\\rm galaxy},\\quad\\sigma>0",
+    "notation": "Each \\(\\theta_{j}\\) has eight galaxy profile/position parameters; \\(\\eta\\) denotes hierarchical flux/width parameters.",
+    "data": "Fixed 200×200 synthetic GalaxyField image on [-1,1]².",
+    "model": [
+      "I_p^{\\rm pred}=\\sum_{j=1}^N G_p(\\theta_j)",
+      "I_p\\mid N,\\theta,\\sigma\\sim\\mathcal N(I_p^{\\rm pred},\\sigma^2)"
+    ],
+    "prior": [
+      "p(\\sigma)\\propto\\sigma^{-1}\\text{ on the source bounds}"
+    ],
+    "target": [
+      "\\pi(N,\\theta,\\eta,\\sigma\\mid I)\\propto L(I\\mid N,\\theta,\\sigma)p(\\theta\\mid\\eta,N)p(N,\\eta)p(\\sigma)"
+    ],
+    "scope": "Galaxy profiles, PSF, count prior, hierarchical hyperpriors and noise bounds remain source-defined. The 47 injected galaxies are simulation truth, not a fixed inferred count."
+  },
+  "cityscapes-mask-flips": {
+    "parameters": "b\\in\\{0,1\\}^5",
+    "notation": "\\(b_{j}\\) indicates a whole-class label flip for sidewalk, person, car, vegetation or road.",
+    "data": "A fixed annotated Cityscapes image; classes absent from that image cannot create distinct output masks.",
+    "model": [
+      "p=(8,7,6,5,4)/17",
+      "b_j\\overset{\\mathrm{ind}}\\sim\\operatorname{Bernoulli}(p_j)"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(b)=\\prod_{j=1}^5p_j^{b_j}(1-p_j)^{1-b_j}",
+      "\\Pr(M=m\\mid I)=\\sum_{b:T_b(I)=m}\\Pr(b)"
+    ],
+    "scope": "Tᵦ applies the specified label flips. Distinct bit patterns can produce the same mask when a class is absent."
+  },
+  "drton-sur-profile-eight": {
+    "parameters": "\\beta=(\\beta_1,\\beta_2)\\in\\mathbb R^2",
+    "notation": "E is the 8×2 residual matrix; \\(\\Sigma\\) is a nuisance covariance profiled out.",
+    "data": "Eight fixed simulated pairs with one covariate per response.",
+    "model": [
+      "E_{ij}=y_{ij}-x_{ij}\\beta_j",
+      "\\widehat\\Sigma(\\beta)=E(\\beta)^TE(\\beta)/8"
+    ],
+    "prior": [],
+    "target": [
+      "\\widetilde\\pi(\\beta)\\propto\\det[E(\\beta)^TE(\\beta)]^{-4}"
+    ],
+    "scope": "This is the source’s profile-likelihood target relative to Lebesgue measure. A complete Bayesian prior on \\(\\Sigma\\) is not being integrated out; no proper prior or posterior normalizer is asserted."
+  },
+  "physics-hardspheres-swap": {
+    "parameters": "r_1,\\ldots,r_{1000}\\in[0,L)^3,\\quad V=L^3>0",
+    "notation": "Diameters \\(d_{i}\\) are fixed attributes; periodic distances enforce hard exclusion.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "\\chi(r,d)=\\prod_{i<j}\\mathbf1_{\\{d_{\\rm per}(r_i,r_j)\\ge(d_i+d_j)/2\\}}",
+      "p(d)\\propto d^{-3},\\quad d_{\\min}/d_{\\max}=0.4492"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(r,V\\mid d)\\propto e^{-\\beta PV}\\chi(r,d)"
+    ],
+    "scope": "Density shown relative to physical-position and volume measure; scaled coordinates introduce Vᴺ. The diameter realization and reduced-pressure convention for the P=60 protocol must come from the source."
+  },
+  "dag-alarm": {
+    "parameters": "G\\in\\mathrm{DAG}_{37}",
+    "notation": "G is an acyclic directed graph and paG(j) is the parent set for node j.",
+    "data": "The selected 1000-row simulation from the ALARM network; the generating graph alone is insufficient.",
+    "model": [
+      "p(D\\mid G)=\\prod_{j=1}^{37}\\int p(D_j\\mid D_{\\mathrm{pa}_G(j)},\\theta_j)\\,p(\\theta_j\\mid G)\\,d\\theta_j"
+    ],
+    "prior": [
+      "p(G)\\propto\\mathbf1_{\\mathrm{DAG}}(G)\\prod_j\\rho_j(\\mathrm{pa}_G(j))"
+    ],
+    "target": [
+      "\\Pr(G\\mid D)\\propto p(D\\mid G)p(G)"
+    ],
+    "scope": "The local score hyperparameters, parent constraints and structure-modular weights \\(\\rho_{j}\\) are source-defined. This factorization does not specify those choices."
+  },
+  "fisheries-flathead-2016": {
+    "parameters": "\\theta=(\\theta_{\\rm population},\\theta_{\\rm selectivity},\\theta_{\\rm observation})",
+    "notation": "\\(\\theta\\) comprises the split-sex age-structured assessment parameters.",
+    "data": "Bering Sea/Aleutian Islands assessment data for recommended model 14.1c, December 2016.",
+    "model": [
+      "L(\\theta;D)=L_{\\rm catch}(\\theta;D)L_{\\rm survey}(\\theta;D)L_{\\rm composition}(\\theta;D)"
+    ],
+    "prior": [
+      "p(\\theta)=p_{14.1c}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid D)\\propto L(\\theta;D)p_{14.1c}(\\theta)"
+    ],
+    "scope": "Structural factorization only. Exact population recursions, likelihood terms, penalties and priors must be transcribed from model 14.1c before this becomes a self-contained Bayesian specification; the figure currently reports selectivity modes."
+  },
+  "schofield-band-errors-three": {
+    "parameters": "n\\in\\mathbb Z_{\\ge0}^{21}",
+    "notation": "n counts latent encounter histories; A maps latent to seven observed nonempty histories and B enforces false-positive/negative balance.",
+    "data": "Three occasions; observed vector y=1₇.",
+    "model": [
+      "\\mathcal F=\\{n:An=\\mathbf1_7,\\ Bn=0\\}"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(n)=|\\mathcal F|^{-1}\\mathbf1_{\\mathcal F}(n)"
+    ],
+    "scope": "The latent-history ordering and constraint matrices must match the paper’s three-occasion construction. This is uniform on configurations, not a multinomial weighting of counts.",
+    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+  },
+  "chem-trypsin-benzamidine": {
+    "parameters": "q\\in\\mathcal C",
+    "notation": "q denotes molecular coordinates; C encodes bond constraints, chirality and the selected boundary conditions. UFF is the complete source Hamiltonian.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "\\beta=(k_{\\rm B}T)^{-1},\\quad T=T_{\\rm source}\\ \\mathrm K"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(q)\\propto\\exp[-\\beta(U_{\\rm FF}(q))]\\mathbf1_{\\mathcal C}(q)"
+    ],
+    "scope": "AMBER99SB protein, GAFF benzamidine, TIP3P water, PDB 3PTB. The source temperature and prepared topology are required. This ensemble law leaves the full force-field/topology coefficient files source-defined. It is written in physical coordinates; scaled or constrained coordinates require the appropriate measure/Jacobian."
+  },
+  "chem-nanogap-water": {
+    "parameters": "q\\in\\mathcal C",
+    "notation": "q denotes molecular coordinates; C encodes bond constraints, chirality and the selected boundary conditions. UFF is the complete source Hamiltonian.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "\\beta=(k_{\\rm B}T)^{-1},\\quad T=300\\ \\mathrm K"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(q)\\propto\\exp[-\\beta(U_{\\rm FF}(q))]\\mathbf1_{\\mathcal C}(q)"
+    ],
+    "scope": "SPC/E water with two fixed hydrophobic plates; surface–oxygen Lennard–Jones \\(\\sigma\\)=3.283 Å and \\(\\epsilon\\)=.121 kJ/mol. This ensemble law leaves the full force-field/topology coefficient files source-defined. It is written in physical coordinates; scaled or constrained coordinates require the appropriate measure/Jacobian."
+  },
+  "physics-cln025-340": {
+    "parameters": "q\\in\\mathcal C",
+    "notation": "q denotes molecular coordinates; C encodes bond constraints, chirality and the selected boundary conditions. UFF is the complete source Hamiltonian.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "\\beta=(k_{\\rm B}T)^{-1},\\quad T=340\\ \\mathrm K"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(q)\\propto\\exp[-\\beta(U_{\\rm FF}(q))]\\mathbf1_{\\mathcal C}(q)"
+    ],
+    "scope": "CLN025 GROMACS Hamiltonian from the selected input templates; no enhanced-sampling bias belongs to the target. This ensemble law leaves the full force-field/topology coefficient files source-defined. It is written in physical coordinates; scaled or constrained coordinates require the appropriate measure/Jacobian."
+  },
+  "chem-cb8-quinine": {
+    "parameters": "q\\in\\mathcal C,\\quad V>0",
+    "notation": "q denotes molecular coordinates; C encodes bond constraints, chirality and the selected boundary conditions. UFF is the complete source Hamiltonian.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "\\beta=(k_{\\rm B}T)^{-1},\\quad T=298.15\\ \\mathrm K"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(q,V)\\propto\\exp[-\\beta(U_{\\rm FF}(q;V)+pV)]\\mathbf1_{\\mathcal C}(q)"
+    ],
+    "scope": "GAFF/AM1-BCC solute and TIP3P water, nominal 150 mM salt, PME, p=1 atm; start 0 has 6656 particles. This ensemble law leaves the full force-field/topology coefficient files source-defined. It is written in physical coordinates; scaled or constrained coordinates require the appropriate measure/Jacobian."
+  },
+  "laio-nacl-ion-pair": {
+    "parameters": "q\\in\\mathcal C",
+    "notation": "q denotes molecular coordinates; C encodes bond constraints, chirality and the selected boundary conditions. UFF is the complete source Hamiltonian.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "\\beta=(k_{\\rm B}T)^{-1},\\quad T=300\\ \\mathrm K"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(q)\\propto\\exp[-\\beta(U_{\\rm FF}(q))]\\mathbf1_{\\mathcal C}(q)"
+    ],
+    "scope": "AMBER95 and 215 TIP3P waters around Na⁺/Cl⁻; periodic box and P3M electrostatics. This ensemble law leaves the full force-field/topology coefficient files source-defined. It is written in physical coordinates; scaled or constrained coordinates require the appropriate measure/Jacobian."
+  },
+  "chem-silicon-216": {
+    "parameters": "q\\in\\mathcal C,\\quad V>0",
+    "notation": "q denotes molecular coordinates; C encodes bond constraints, chirality and the selected boundary conditions. UFF is the complete source Hamiltonian.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "\\beta=(k_{\\rm B}T)^{-1},\\quad T=300\\ \\mathrm K"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(q,V)\\propto\\exp[-\\beta(U_{\\rm FF}(q;V)+pV)]\\mathbf1_{\\mathcal C}(q)"
+    ],
+    "scope": "Lenosky \\(\\Gamma\\)-point tight-binding Hamiltonian for 216 silicon atoms; p=16 GPa, variable cell. This ensemble law leaves the full force-field/topology coefficient files source-defined. It is written in physical coordinates; scaled or constrained coordinates require the appropriate measure/Jacobian."
+  },
+  "chem-rna-uucg": {
+    "parameters": "q\\in\\mathcal C",
+    "notation": "q denotes molecular coordinates; C encodes bond constraints, chirality and the selected boundary conditions. UFF is the complete source Hamiltonian.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "\\beta=(k_{\\rm B}T)^{-1},\\quad T=300.9\\ \\mathrm K"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(q)\\propto\\exp[-\\beta(U_{\\rm FF}(q))]\\mathbf1_{\\mathcal C}(q)"
+    ],
+    "scope": "Amber99+parmbsc0+\\(\\chi\\)OL3 RNA, 3915 TIP3P waters and neutralizing Na⁺. Archive README says 300.8 K; that discrepancy must be resolved before numerical replication. This ensemble law leaves the full force-field/topology coefficient files source-defined. It is written in physical coordinates; scaled or constrained coordinates require the appropriate measure/Jacobian."
+  },
+  "physics-st2-water": {
+    "parameters": "q\\in\\mathcal C,\\quad V>0",
+    "notation": "q denotes molecular coordinates; C encodes bond constraints, chirality and the selected boundary conditions. UFF is the complete source Hamiltonian.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "\\beta=(k_{\\rm B}T)^{-1},\\quad T=228.6\\ \\mathrm K"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(q,V)\\propto\\exp[-\\beta(U_{\\rm FF}(q;V)+pV)]\\mathbf1_{\\mathcal C}(q)"
+    ],
+    "scope": "192 rigid ST2 waters, Ewald/vacuum boundary convention, p=2.4 kbar. This ensemble law leaves the full force-field/topology coefficient files source-defined. It is written in physical coordinates; scaled or constrained coordinates require the appropriate measure/Jacobian."
+  },
+  "chem-urea-s2": {
+    "parameters": "q\\in\\mathcal C,\\quad V>0",
+    "notation": "q denotes molecular coordinates; C encodes bond constraints, chirality and the selected boundary conditions. UFF is the complete source Hamiltonian.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "\\beta=(k_{\\rm B}T)^{-1},\\quad T=300\\ \\mathrm K"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(q,V)\\propto\\exp[-\\beta(U_{\\rm FF}(q;V)+pV)]\\mathbf1_{\\mathcal C}(q)"
+    ],
+    "scope": "Finite S2 system: 300 urea molecules and 3173 water molecules at p=1 bar. Reservoir-corrected free energies are a different object. This ensemble law leaves the full force-field/topology coefficient files source-defined. It is written in physical coordinates; scaled or constrained coordinates require the appropriate measure/Jacobian."
+  },
+  "chem-glucose-pucker": {
+    "parameters": "q\\in\\mathcal C,\\quad V>0",
+    "notation": "q denotes molecular coordinates; C encodes bond constraints, chirality and the selected boundary conditions. UFF is the complete source Hamiltonian.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "\\beta=(k_{\\rm B}T)^{-1},\\quad T=300\\ \\mathrm K"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(q,V)\\propto\\exp[-\\beta(U_{\\rm FF}(q;V)+pV)]\\mathbf1_{\\mathcal C}(q)"
+    ],
+    "scope": "Original GROMOS 45a4 \\(\\beta\\)-D-glucopyranose with 504 SPC waters at p=1 atm; not the separate 512-sugar experiment. This ensemble law leaves the full force-field/topology coefficient files source-defined. It is written in physical coordinates; scaled or constrained coordinates require the appropriate measure/Jacobian."
+  },
+  "aldp-300k-implicit-ff96": {
+    "parameters": "q\\in\\mathcal C",
+    "notation": "q denotes molecular coordinates; C encodes bond constraints, chirality and the selected boundary conditions. UFF is the complete source Hamiltonian.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "\\beta=(k_{\\rm B}T)^{-1},\\quad T=300\\ \\mathrm K"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(q)\\propto\\exp[-\\beta(U_{\\rm FF}(q))]\\mathbf1_{\\mathcal C}(q)"
+    ],
+    "scope": "Amber ff96 with OBC1 implicit solvent, unconstrained bonds and L chirality; remove six rigid-body freedoms from 22-atom coordinates. This ensemble law leaves the full force-field/topology coefficient files source-defined. It is written in physical coordinates; scaled or constrained coordinates require the appropriate measure/Jacobian."
+  },
+  "noe-bpti-implicit": {
+    "parameters": "q\\in\\mathcal C",
+    "notation": "q denotes molecular coordinates; C encodes bond constraints, chirality and the selected boundary conditions. UFF is the complete source Hamiltonian.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "\\beta=(k_{\\rm B}T)^{-1},\\quad T=300\\ \\mathrm K"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(q)\\propto\\exp[-\\beta(U_{\\rm FF}(q))]\\mathbf1_{\\mathcal C}(q)"
+    ],
+    "scope": "PDB 5PTI prepared with AMBER99SB-ILDN and amber99_obc.xml; nonperiodic 1 nm cutoff, no bond constraints. This ensemble law leaves the full force-field/topology coefficient files source-defined. It is written in physical coordinates; scaled or constrained coordinates require the appropriate measure/Jacobian."
+  },
+  "partition-c1": {
+    "parameters": "z_i\\in\\{1,\\ldots,5\\},\\quad\\mu_k\\in\\mathbb R^2,\\quad\\Sigma_k\\succ0",
+    "notation": "z are allocations; weights w are a simplex; \\(\\eta\\) denotes Normal–inverse-Wishart hyperparameters.",
+    "data": "Synthetic bivariate C1 cloud with the paper’s fixed 10% holdout.",
+    "model": [
+      "x_i\\mid z_i=k\\sim\\mathcal N_2(\\mu_k,\\Sigma_k)",
+      "z_i\\mid w\\sim\\operatorname{Categorical}(w)"
+    ],
+    "prior": [
+      "w\\sim\\operatorname{Dirichlet}(\\alpha\\mathbf1_5)",
+      "(\\mu_k,\\Sigma_k)\\sim\\operatorname{NIW}(\\eta)"
+    ],
+    "target": [
+      "\\pi(z\\mid X)\\propto\\int p(X\\mid z,\\mu,\\Sigma)p(z\\mid w)p(w)\\prod_kp(\\mu_k,\\Sigma_k)\\,d(w,\\mu,\\Sigma)"
+    ],
+    "scope": "The source values of \\(\\alpha\\) and \\(\\eta\\), exact point cloud and holdout split are required; \\(k_{0}\\)=5 alone does not determine this posterior."
+  },
+  "fasiolo-ricker-zero-process": {
+    "parameters": "a=\\log r\\in[2.2,4.2]",
+    "notation": "\\(N_{t}\\) is deterministic population size; observation scale \\(\\phi\\)=10; process noise is zero.",
+    "data": "50 frozen Poisson counts; initialization \\(N_{0}\\)=1 in the reconstruction.",
+    "model": [
+      "N_t=N_{t-1}\\exp(a-N_{t-1}),\\quad N_0=1",
+      "y_t\\mid a\\sim\\operatorname{Poisson}(10N_t(a))"
+    ],
+    "prior": [
+      "a\\sim\\operatorname{Unif}(2.2,4.2)"
+    ],
+    "target": [
+      "\\log\\pi(a\\mid y)=\\sum_{t=1}^{50}[y_t\\log(10N_t(a))-10N_t(a)]+C"
+    ],
+    "scope": "The bounded uniform prior is a catalogue choice, not a prior stated in the source paper. Observation noise remains despite zero process noise."
+  },
+  "arcusa-columbine-lake-moim": {
+    "parameters": "a(z),\\quad\\xi_{\\rm layers},\\quad\\eta",
+    "notation": "a(z) is age at depth; \\(\\xi\\) denotes latent layer assignments and \\(\\eta\\) observer/model parameters.",
+    "data": "COL17-3 core: multiple observers’ annual-layer delineations and radiometric ages.",
+    "model": [
+      "L(D\\mid a,\\xi,\\eta)=L_{\\rm layers}(D\\mid a,\\xi,\\eta)L_{\\rm radiometric}(D\\mid a,\\eta)"
+    ],
+    "prior": [
+      "p(a,\\xi,\\eta)=p_{\\rm MOIM}(a,\\xi,\\eta)"
+    ],
+    "target": [
+      "\\pi(a,\\xi,\\eta\\mid D)\\propto L(D\\mid a,\\xi,\\eta)p_{\\rm MOIM}(a,\\xi,\\eta)"
+    ],
+    "scope": "Structural factorization only: the integrated multiple-observer chronology requires the published layer-count process, age constraints and priors; these are not fully transcribed here."
+  },
+  "peixoto-football-sbm": {
+    "parameters": "b\\in\\{1,\\ldots,B\\}^{115},\\quad B\\ge1",
+    "notation": "b assigns vertices to blocks; e is the block-edge count matrix and k the degree sequence.",
+    "data": "NCAA football graph with 115 vertices and 613 unique undirected edges.",
+    "model": [
+      "p(A,b,e,k)=p(A\\mid b,e,k)p(e,k\\mid b)p(b)"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(b\\mid A)\\propto\\sum_{e,k}p(A\\mid b,e,k)p(e,k\\mid b)p(b)"
+    ],
+    "scope": "Degree-corrected block-model factorization, not a fully instantiated score. The flat-model source likelihood and partition/hyperprior choices must be fixed; hierarchical alternatives define different targets."
+  },
+  "physics-u1-16": {
+    "parameters": "\\theta_\\ell\\in(-\\pi,\\pi],\\quad\\ell=1,\\ldots,512",
+    "notation": "\\(\\theta\\)ℓ is an oriented link angle on the periodic 16×16 lattice; \\(\\theta\\)p is the oriented sum around plaquette p.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "\\theta_p=\\sum_{\\ell\\in\\partial p}\\epsilon_{p\\ell}\\theta_\\ell,\\quad\\beta=7",
+      "Q=\\frac1{2\\pi}\\sum_p\\operatorname{wrap}_{(-\\pi,\\pi]}(\\theta_p)"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(\\theta)\\propto\\exp\\!\\left[7\\sum_p\\cos\\theta_p\\right]"
+    ],
+    "scope": "Density is relative to product angular Haar measure; the displayed two-link slice does not integrate the other links."
+  },
+  "warner-flat-plate-crack": {
+    "parameters": "\\theta=(x_c,y_c)",
+    "notation": "\\(\\theta\\) is the center of a horizontal crack of fixed size a=1; F is the elastic-strain forward solver.",
+    "data": "15 virtual strain sensors on a 6×12 plate; imposed displacement .5 and source 5% noise convention.",
+    "model": [
+      "y\\mid\\theta\\sim\\mathcal N(F(\\theta),\\Sigma_{\\rm noise})"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm source}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid y)\\propto\\exp[-\\tfrac12(y-F(\\theta))^T\\Sigma_{\\rm noise}^{-1}(y-F(\\theta))]p_{\\rm source}(\\theta)"
+    ],
+    "scope": "The exact sensor coordinates, noise scaling, admissible crack-center region and prior from Eq. 11 are required; a 5% label alone does not define \\(\\Sigma\\)noise."
+  },
+  "chem-xfel-crambin": {
+    "parameters": "c_1,\\ldots,c_{184}\\in\\mathbb R^3",
+    "notation": "\\(c_{j}\\) are equal-width/equal-height Gaussian density centers; R is an unobserved image orientation.",
+    "data": "Crambin noise-free synthetic scattering; final selected set of 634032 photon images.",
+    "model": [
+      "\\rho(x)=\\sum_{j=1}^{184}a\\exp[-\\|x-c_j\\|^2/(2s^2)]",
+      "I_R(k)=|\\widehat\\rho(Rk)|^2",
+      "L(D\\mid c)=\\prod_n\\int p(D_n\\mid I_R(c))p(R)\\,dR"
+    ],
+    "prior": [
+      "p(c)=p_{\\rm source}(c)"
+    ],
+    "target": [
+      "\\pi(c\\mid D)\\propto L(D\\mid c)p(c)"
+    ],
+    "scope": "This is the orientation-marginalized model structure. Detector geometry, photon-count normalization, center priors/constraints and selection treatment remain source-defined."
+  },
+  "partition-jain-neal": {
+    "parameters": "z\\text{ a partition of }\\{1,\\ldots,100\\}",
+    "notation": "\\(X_{ij}\\) are binary features; \\(n_{k}\\) counts members of cluster k and \\(s_{kj}\\) counts ones.",
+    "data": "100 binary records, 15 attributes; the fixed Example 2 realization.",
+    "model": [
+      "X_{ij}\\mid z_i=k,\\theta\\sim\\operatorname{Bernoulli}(\\theta_{kj})"
+    ],
+    "prior": [
+      "z\\sim\\operatorname{CRP}(\\alpha=1)",
+      "\\theta_{kj}\\overset{\\mathrm{iid}}\\sim\\operatorname{Beta}(1,1)"
+    ],
+    "target": [
+      "\\Pr(z\\mid X)\\propto\\prod_k\\Gamma(n_k)\\prod_{j=1}^{15}B(1+s_{kj},1+n_k-s_{kj})"
+    ],
+    "scope": "Expression is for unlabeled set partitions; label multiplicities must not be counted again."
+  },
+  "deford-grid100": {
+    "parameters": "\\xi:V_{100\\times100}\\to\\{1,\\ldots,10\\}",
+    "notation": "\\(\\xi\\) assigns grid cells to ten connected districts.",
+    "data": "Top 40 rows vote A, remaining rows B; these votes define an observable, not a likelihood.",
+    "model": [
+      "\\mathcal F=\\{\\xi:\\text{each district is connected and satisfies the source population constraints}\\}"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(\\xi)\\propto w_{\\rm source}(\\xi)\\mathbf1_{\\mathcal F}(\\xi)"
+    ],
+    "scope": "The geometry and two starting stripe plans do not determine the stationary law. Source population tolerance, plan weights and district-label convention must be fixed; uniformity is not assumed."
+  },
+  "herbst-sgu-news-tilted": {
+    "parameters": "\\theta\\in\\Theta\\subset\\mathbb R^{35},\\quad x_t\\in\\mathbb R^{98}",
+    "notation": "\\(x_{t}\\) is the solved DSGE state, \\(\\theta\\) the free structural/shock parameters.",
+    "data": "207 growth observations for seven U.S. series, 1955Q1–2006Q4.",
+    "model": [
+      "x_t=A(\\theta)x_{t-1}+B(\\theta)\\epsilon_t,\\quad y_t=C(\\theta)x_t+d(\\theta)",
+      "L(\\theta;y)=\\int p(y,x\\mid\\theta)\\,dx"
+    ],
+    "prior": [
+      "\\gamma\\sim\\operatorname{Beta}(2,1),\\quad p(\\theta_{-\\gamma})=p_{\\rm base}(\\theta_{-\\gamma})"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid y)\\propto L(\\theta;y)p(\\theta)"
+    ],
+    "scope": "The matrices, shock law, state initialization and other priors are determined by the archived SGU solver. This is its state-space factorization, not a complete equation-by-equation DSGE transcription."
+  },
+  "edge-triangle-seven": {
+    "parameters": "G\\text{ a simple labeled graph on 7 vertices}",
+    "notation": "E(G) counts edges; T(G) counts unordered triangles.",
+    "data": "No observations; a catalogue-selected finite ERGM.",
+    "model": [
+      "E(G)=\\sum_{i<j}A_{ij},\\quad T(G)=\\sum_{i<j<k}A_{ij}A_{ik}A_{jk}"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(G)=Z^{-1}\\exp\\!\\left[\\frac{-40E(G)+24T(G)}7\\right]",
+      "Z=\\sum_{G\\in\\mathcal G_7}\\exp[(-40E(G)+24T(G))/7]"
+    ],
+    "scope": "All 2²¹ adjacency configurations are in the support. Empty and complete graphs have equal unnormalized weight one.",
+    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+  },
+  "physics-dipolar-spin-ice": {
+    "parameters": "s\\in\\{-1,+1\\}^{1024}",
+    "notation": "\\(s_{i}\\) multiplies the local pyrochlore easy axis; \\(J_{ij}\\) combines exchange and Ewald-summed dipolar interactions.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "H(s)=\\sum_{i<j}J_{ij}^{\\rm exchange+dipole}s_is_j"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(s)\\propto e^{-H(s)/(k_{\\rm B}T)}"
+    ],
+    "scope": "Source couplings Jnn=-1.24 K and Dnn=2.35 K, L=4. A precise temperature near .18 K and the Ewald/boundary convention are still required; no unique numerical target is specified by “near Tc”."
+  },
+  "physics-hard-sphere-fcc-hcp": {
+    "parameters": "(\\alpha,u),\\quad\\alpha\\in\\{\\mathrm{fcc},\\mathrm{hcp}\\}",
+    "notation": "\\(r_{i}\\)=\\(R_{i}\\)\\(\\alpha\\)+\\(u_{i}\\); \\(\\alpha\\) selects the lattice and u are particle displacements, with center of mass fixed.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "\\chi_\\alpha(u)=\\prod_{i<j}\\mathbf1_{\\{d_{\\rm per}(R_i^\\alpha+u_i,R_j^\\alpha+u_j)\\ge d\\}}"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(u\\mid\\alpha)\\propto\\chi_\\alpha(u)"
+    ],
+    "scope": "216 spheres at \\(\\rho\\)/\\(\\rho\\)cp=.7778. Each constrained displacement ensemble is uniform on its allowed region; the joint switch weights, displacement domain and lattice-switch map follow source Eqs. 1–7."
+  },
+  "connecticut-multiscale": {
+    "parameters": "\\xi:V_{739}\\to\\{1,\\ldots,5\\}",
+    "notation": "\\(P_{j}\\) is district population; P* is one fifth of total population.",
+    "data": "Connecticut precinct graph and populations; 2020 presidential votes are an observable.",
+    "model": [
+      "\\mathcal F=\\{\\xi:\\text{districts connected},\\ |P_j/P_* -1|\\le0.02\\ \\forall j\\}"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(\\xi)\\propto w_{\\rm source}(\\xi;0.8)\\mathbf1_{\\mathcal F}(\\xi)"
+    ],
+    "scope": "The source’s compactness statistic and weight convention at coefficient .8, plus multiscale representation corrections, must be specified. A generic exp(-.8×perimeter) law is not asserted."
+  },
+  "ballnus-forced-vdp-m5": {
+    "parameters": "\\theta=(a,d,\\omega,q_{10},q_{20},q_{30},\\sigma_1,\\sigma_2,\\sigma_3)",
+    "notation": "\\(q_{1}\\) is position, \\(q_{2}\\) velocity and \\(q_{3}\\) forcing phase in cycles.",
+    "data": "Three noisy state components at t=0,2,…,200.",
+    "model": [
+      "\\dot q_1=q_2,\\quad\\dot q_2=-d(q_1^2-1)q_2-q_1+a\\cos(2\\pi q_3)",
+      "\\dot q_3=\\omega/(2\\pi),\\quad y_{tj}\\mid\\theta\\sim\\mathcal N(q_j(t;\\theta),\\sigma_j^2)"
+    ],
+    "prior": [
+      "a,d,\\omega\\overset{\\mathrm{ind}}\\sim\\operatorname{Unif}(2,8)",
+      "q_{j0}\\overset{\\mathrm{iid}}\\sim\\operatorname{Unif}(-1,3),\\quad\\sigma_j\\overset{\\mathrm{iid}}\\sim\\operatorname{Unif}(0.01,2)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid y)\\propto\\prod_{t,j}\\mathcal N(y_{tj};q_j(t;\\theta),\\sigma_j^2)p(\\theta)"
+    ],
+    "scope": ""
+  },
+  "gw190521-xphm": {
+    "parameters": "\\theta\\in\\Theta_{\\rm XPHM}\\subset\\mathbb R^{13}",
+    "notation": "\\(\\theta\\) denotes source and extrinsic waveform parameters after the source’s phase/polarization marginalization.",
+    "data": "H1/L1/V1 GW190521 strain, 20–500 Hz, original 2020 waveform implementation.",
+    "model": [
+      "\\log L(d\\mid\\theta)=-\\tfrac12\\sum_I\\langle d_I-h_I(\\theta),d_I-h_I(\\theta)\\rangle_I+C",
+      "\\langle a,b\\rangle_I=4\\operatorname{Re}\\int_{20}^{500}\\frac{\\widetilde a(f)^*\\widetilde b(f)}{S_I(f)}\\,df"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm source\\ frame}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid d)\\propto L_{\\rm marginalized}(d\\mid\\theta)p_{\\rm source\\ frame}(\\theta)"
+    ],
+    "scope": "PSD, waveform settings, mass-frame transformation and all prior bounds remain source-defined. The prior is the stated source-frame reweighting, not the original broad uniform-q fit."
+  },
+  "desjardins-cd-mnist-rbm": {
+    "parameters": "v\\in\\{0,1\\}^{784},\\quad h\\in\\{0,1\\}^{500}",
+    "notation": "a and b are fixed visible/hidden biases; W is the trained weight matrix.",
+    "data": "Frozen trained MNIST weights; images are not conditioned-on observations when sampling this energy model.",
+    "model": [
+      "E(v,h)=-a^Tv-b^Th-v^TWh"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(v,h)=Z^{-1}e^{-E(v,h)}",
+      "\\log\\Pr(v)=a^Tv+\\sum_{j=1}^{500}\\log(1+e^{b_j+(W^Tv)_j})-\\log Z"
+    ],
+    "scope": "The Fig. 1 trained checkpoint is required; architecture alone does not specify the distribution."
+  },
+  "salakhutdinov-murray-mnist-cd25": {
+    "parameters": "v\\in\\{0,1\\}^{784},\\quad h\\in\\{0,1\\}^{500}",
+    "notation": "a and b are fixed visible/hidden biases; W is the trained weight matrix.",
+    "data": "Frozen trained MNIST weights; images are not conditioned-on observations when sampling this energy model.",
+    "model": [
+      "E(v,h)=-a^Tv-b^Th-v^TWh"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(v,h)=Z^{-1}e^{-E(v,h)}",
+      "\\log\\Pr(v)=a^Tv+\\sum_{j=1}^{500}\\log(1+e^{b_j+(W^Tv)_j})-\\log Z"
+    ],
+    "scope": "Use the original mnistvh_CD25.mat checkpoint. Hidden Bernoulli variables are summed out exactly."
+  },
+  "hd73526-m1s": {
+    "parameters": "\\theta=(P,e,\\omega,\\varphi,K,v_0,s)",
+    "notation": "P is period, e eccentricity, \\(\\omega\\) argument of periapsis, \\(\\phi\\) orbital phase, K velocity amplitude, \\(v_{0}\\) offset and s jitter. \\(\\nu\\)(t) is true anomaly from Kepler’s equation.",
+    "data": "The exact radial-velocity series and measurement uncertainties identified below.",
+    "model": [
+      "m(t)=v_0+K[\\cos(\\nu(t;P,e,\\varphi)+\\omega)+e\\cos\\omega]",
+      "y\\mid\\theta\\sim\\mathcal N(m(\\theta),C_{\\rm source}(\\theta))"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm selected\\ study}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid y)\\propto|C|^{-1/2}\\exp[-\\tfrac12(y-m)^TC^{-1}(y-m)]p(\\theta)"
+    ],
+    "scope": "Keplerian likelihood structure only. M1s uses independent errors with Cii=\\(\\sigma\\)\\(i^{2}\\)+\\(s^{2}\\) and the original modified-Jeffreys jitter prior; all original prior bounds must be retained."
+  },
+  "apogee-dr16-03443349": {
+    "parameters": "\\theta=(P,e,\\omega,\\varphi,K,v_0,s)",
+    "notation": "P is period, e eccentricity, \\(\\omega\\) argument of periapsis, \\(\\phi\\) orbital phase, K velocity amplitude, \\(v_{0}\\) offset and s jitter. \\(\\nu\\)(t) is true anomaly from Kepler’s equation.",
+    "data": "The exact radial-velocity series and measurement uncertainties identified below.",
+    "model": [
+      "m(t)=v_0+K[\\cos(\\nu(t;P,e,\\varphi)+\\omega)+e\\cos\\omega]",
+      "y\\mid\\theta\\sim\\mathcal N(m(\\theta),C_{\\rm source}(\\theta))"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm selected\\ study}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid y)\\propto|C|^{-1/2}\\exp[-\\tfrac12(y-m)^TC^{-1}(y-m)]p(\\theta)"
+    ],
+    "scope": "Keplerian likelihood structure only. Use DR16 VAC v1.1 and its period/eccentricity-dependent amplitude prior. The archived likelihood replay discrepancy remains unresolved."
+  },
+  "eprv3-rv4-one": {
+    "parameters": "\\theta=(P,e,\\omega,\\varphi,K,v_0,s)",
+    "notation": "P is period, e eccentricity, \\(\\omega\\) argument of periapsis, \\(\\phi\\) orbital phase, K velocity amplitude, \\(v_{0}\\) offset and s jitter. \\(\\nu\\)(t) is true anomaly from Kepler’s equation.",
+    "data": "The exact radial-velocity series and measurement uncertainties identified below.",
+    "model": [
+      "m(t)=v_0+K[\\cos(\\nu(t;P,e,\\varphi)+\\omega)+e\\cos\\omega]",
+      "y\\mid\\theta\\sim\\mathcal N(m(\\theta),C_{\\rm source}(\\theta))"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm selected\\ study}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid y)\\propto|C|^{-1/2}\\exp[-\\tfrac12(y-m)^TC^{-1}(y-m)]p(\\theta)"
+    ],
+    "scope": "Keplerian likelihood structure only. C includes the fixed activity GP plus measurement noise/jitter. The broad period support is 1.25–10000 days; the source’s density within that support and other priors must be retained."
+  },
+  "ecology-hermann-tortoise": {
+    "parameters": "\\mu>0,\\quad\\kappa>0,\\quad0<p<1",
+    "notation": "\\(N_{i}\\) is latent abundance; \\(\\kappa\\) is negative-binomial shape, \\(\\mu\\) mean, and p detection probability.",
+    "data": "118 sites, each visited three times.",
+    "model": [
+      "N_i\\sim\\operatorname{NegBin}(\\mathrm{mean}=\\mu,\\mathrm{shape}=\\kappa)",
+      "y_{ij}\\mid N_i,p\\sim\\operatorname{Binomial}(N_i,p)"
+    ],
+    "prior": [],
+    "target": [
+      "L(\\mu,\\kappa,p)=\\prod_{i=1}^{118}\\sum_{n=\\max_j y_{ij}}^\\infty p_{\\rm NB}(n;\\mu,\\kappa)\\prod_{j=1}^3\\binom n{y_{ij}}p^{y_{ij}}(1-p)^{n-y_{ij}}"
+    ],
+    "scope": "This is a likelihood study. No posterior is specified without priors and exact observations; the Poisson-abundance alternative is a different target."
+  },
+  "m2-sdss-crowded-star-counts": {
+    "parameters": "N\\ge0,\\quad\\theta_j=(x_j,y_j,f_j),\\quad f_j>0",
+    "notation": "\\(\\psi\\)p(x,y) is the known pixel-integrated PSF; bp is background.",
+    "data": "100×100 r-band SDSS count pixels from run 2583/camcol 2/field 136.",
+    "model": [
+      "\\lambda_p=b_p+\\sum_{j=1}^N f_j\\psi_p(x_j,y_j)",
+      "D_p\\mid\\theta,N\\sim\\operatorname{Poisson}(\\lambda_p)"
+    ],
+    "prior": [
+      "p(N)\\propto e^{-3N/2},\\quad p(f_j)\\propto f_j^{-2}\\text{ on source bounds}"
+    ],
+    "target": [
+      "\\pi(N,\\theta\\mid D)\\propto\\prod_p\\operatorname{Poisson}(D_p;\\lambda_p)\\,p(\\theta\\mid N)p(N)"
+    ],
+    "scope": "Position domain, flux cutoff, PSF, background and ordered-catalogue measure must match the source. These choices cannot be inferred from the displayed count prior alone."
+  },
+  "imaging-tracks-meeting": {
+    "parameters": "\\mathcal X=\\{x_{jt},a_{jt}\\}",
+    "notation": "\\(x_{jt}\\) are one-dimensional particle locations and \\(a_{jt}\\) presence indicators; identities persist through time.",
+    "data": "The synthetic image sequence with meetings near frames 14 and 22.",
+    "model": [
+      "x_{j,t+1}\\mid x_{jt}\\sim\\mathcal N(x_{jt},2D\\Delta t)",
+      "I_t^{\\rm pred}(u)=\\sum_j a_{jt}\\psi(u-x_{jt})"
+    ],
+    "prior": [
+      "p(\\mathcal X)=p_{\\rm birth/death}(a)\\,p_{\\rm Brownian}(x\\mid a)"
+    ],
+    "target": [
+      "\\pi(\\mathcal X\\mid I)\\propto p(I\\mid\\mathcal X)p(\\mathcal X)"
+    ],
+    "scope": "The source diffusion coefficient, appearance/disappearance process, PSF and image-noise likelihood remain to be transcribed; the Brownian factor alone is not a full posterior."
+  },
+  "imaging-3b-blinking": {
+    "parameters": "N\\ge0,\\quad r_j\\in\\mathbb R^2,\\quad s_{jt}\\in\\{\\mathrm{on},\\mathrm{off},\\mathrm{bleached}\\}",
+    "notation": "\\(r_{j}\\) are spot locations; \\(s_{jt}\\) are temporal emission states.",
+    "data": "300-frame simulated overlap sequence synthesized from sparse PALM frames.",
+    "model": [
+      "I_{pt}^{\\rm pred}=b_{pt}+\\sum_{j=1}^N a_j\\psi_p(r_j)\\mathbf1_{\\{s_{jt}=\\mathrm{on}\\}}",
+      "p(s_j)=p(s_{j1})\\prod_{t>1}P(s_{jt}\\mid s_{j,t-1})"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(N,r,a,s\\mid I)\\propto p(I\\mid N,r,a,s)\\prod_jp(s_j)\\,p(N,r,a)"
+    ],
+    "scope": "Source observation-noise law, PSF, transition probabilities and count/location/intensity priors are required. The displayed state-space structure does not supply them."
+  },
+  "physics-faul-ising": {
+    "parameters": "s\\in\\{-1,+1\\}^{64\\times64}",
+    "notation": "Each undirected nearest-neighbor bond is counted once on the periodic square lattice.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "H(s)=-\\sum_{\\langle i,j\\rangle}s_is_j,\\quad\\beta=1"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(s)=Z^{-1}\\exp\\!\\left[\\sum_{\\langle i,j\\rangle}s_is_j\\right]"
+    ],
+    "scope": "J=1 and h=0. The hot \\(\\beta\\)=3/11 run is a separate target, not another mode of this one."
+  },
+  "kepler51-ttv": {
+    "parameters": "\\theta=(\\theta_b,\\theta_c,\\theta_d,\\theta_e)",
+    "notation": "\\(\\theta\\) contains the coplanar four-planet dynamical parameters; F gives predicted transit times.",
+    "data": "Kepler-51 transit timings used by the source’s four-planet analysis.",
+    "model": [
+      "L(t\\mid\\theta)=L_{\\rm timing}(t\\mid F_{\\rm N-body}(\\theta))"
+    ],
+    "prior": [
+      "P_e\\sim\\operatorname{Unif}(250.35,260.35)\\quad\\text{or}\\quad\\operatorname{Unif}(260.35,270.35)"
+    ],
+    "target": [
+      "\\pi_j(\\theta\\mid t)\\propto L(t\\mid\\theta)p_j(\\theta),\\quad j=1,2"
+    ],
+    "scope": "These are separate conditional targets with source-defined remaining priors and timing likelihood. Joining them requires explicit prior weights; equal sample counts do not imply equal posterior mass."
+  },
+  "lisa-katz-binary2": {
+    "parameters": "\\theta\\in\\Theta_{\\rm binary}",
+    "notation": "\\(\\theta\\) includes masses, spins, sky direction, orientation, coalescence time and distance in the source conventions.",
+    "data": "Zero-noise LISA Binary 2 injection; source parameters from Table II.",
+    "model": [
+      "d=h(\\theta_{\\rm inj})",
+      "\\log L(d\\mid\\theta)=-\\tfrac12\\langle d-h(\\theta),d-h(\\theta)\\rangle_{S_n}+C"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm source}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid d)\\propto L(d\\mid\\theta)p(\\theta)"
+    ],
+    "scope": "The response, noise PSD, exact unrounded injection and prior ranges are required. Zero-noise means the data realization has no added noise, not a zero-variance likelihood."
+  },
+  "whiteley-us-uk-real-exchange-rate": {
+    "parameters": "\\ell_{1:T},u_{1:T},s_{1:T},\\theta,\\quad s_t\\in\\{1,2,3,4\\}",
+    "notation": "ℓ is random-walk level; u is stationary AR(2) transitory component; s controls innovation variances.",
+    "data": "1322 monthly CPI-adjusted US/UK log exchange rates.",
+    "model": [
+      "y_t=\\ell_t+u_t",
+      "\\ell_t=\\ell_{t-1}+\\eta_t,\\quad u_t=\\phi_1u_{t-1}+\\phi_2u_{t-2}+\\epsilon_t"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(\\ell,u,s,\\theta\\mid y)\\propto p(y\\mid\\ell,u)p(\\ell,u\\mid s,\\theta)p(s\\mid\\theta)p(\\theta)"
+    ],
+    "scope": "Innovation variances, regime transition law, initial-state distributions and parameter priors are those of the source. This is a structural decomposition, not a fully instantiated switching model."
+  },
+  "lucka-eeg-deep-mask": {
+    "parameters": "j\\in\\mathbb R^d,\\quad\\eta>0",
+    "notation": "j is discretized source current and L the finite-element lead field; \\(\\eta\\) denotes prior scales.",
+    "data": "Study 2 reduced-cap synthetic EEG, superficial plus deep source, 5% noise.",
+    "model": [
+      "y=Lj+\\epsilon,\\quad\\epsilon\\sim\\mathcal N(0,\\Sigma_\\epsilon)"
+    ],
+    "prior": [
+      "j\\mid\\eta\\sim p_{\\rm sparse}(j\\mid\\eta),\\quad\\eta\\sim p_{\\rm source}(\\eta)"
+    ],
+    "target": [
+      "\\pi(j,\\eta\\mid y)\\propto e^{-\\frac12(y-Lj)^T\\Sigma_\\epsilon^{-1}(y-Lj)}p_{\\rm sparse}(j\\mid\\eta)p_{\\rm source}(\\eta)"
+    ],
+    "scope": "Source discretization, scale-mixture prior and its hyperparameters, lead field and noise scaling are required. A generic Gaussian prior would not reproduce the sparse inverse problem."
+  },
+  "sorrentino-meg-median-50ms": {
+    "parameters": "N\\ge0,\\quad r_j\\in\\mathcal V,\\quad q_j\\in\\mathbb R^3",
+    "notation": "\\(r_{j}\\) and \\(q_{j}\\) are dipole locations and moments; L(\\(r_{j}\\)) is their lead field.",
+    "data": "Median-nerve MEG topography at 50 ms after stimulus.",
+    "model": [
+      "y=\\sum_{j=1}^N L(r_j)q_j+\\epsilon"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(N,r,q\\mid y)\\propto p_\\epsilon\\!\\left(y-\\sum_jL(r_j)q_j\\right)p(N,r,q)"
+    ],
+    "scope": "Variable-dipole likelihood structure. The source noise model and number/location/moment priors must be specified; static and temporally informed analyses are distinct targets."
+  },
+  "minerva-museum": {
+    "parameters": "x_t=(r_{xt},r_{yt},\\theta_t)\\in SE(2)",
+    "notation": "\\(x_{t}\\) is robot pose; \\(u_{t}\\) odometry, \\(z_{t}\\) range scans and m the map.",
+    "data": "Minerva Smithsonian odometry and two laser range-finders.",
+    "model": [
+      "p(x_t\\mid z_{1:t},u_{1:t},m)\\propto p(z_t\\mid x_t,m)\\int p(x_t\\mid x_{t-1},u_t)p(x_{t-1}\\mid z_{1:t-1},u_{1:t-1},m)\\,dx_{t-1}"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi_t(x_t)=p(x_t\\mid z_{1:t},u_{1:t},m)"
+    ],
+    "scope": "The motion and sensor likelihoods and a particular timestamp must be fixed to define one numerical target. The 1% per-metre position-loss protocol is an experimental intervention, not the filtering posterior."
+  },
+  "ecology-brown-thornbill-2001": {
+    "parameters": "\\beta=(\\beta_0,\\beta_1),\\quad\\alpha=(\\alpha_0,\\alpha_1),\\quad z_i\\in\\{0,1\\}",
+    "notation": "\\(z_{i}\\) is occupancy; \\(\\psi_{i}\\) occupancy probability; \\(p_{i}\\) detection probability; \\(x_{i}\\) years since planting.",
+    "data": "2001 survey: 55 sites in five cohorts, two visits per site.",
+    "model": [
+      "\\operatorname{logit}\\psi_i=\\beta_0+\\beta_1x_i,\\quad\\operatorname{logit}p_i=\\alpha_0+\\alpha_1x_i",
+      "z_i\\sim\\operatorname{Bernoulli}(\\psi_i),\\quad y_{ij}\\mid z_i\\sim\\operatorname{Bernoulli}(z_ip_i)"
+    ],
+    "prior": [],
+    "target": [
+      "L(\\alpha,\\beta)=\\prod_i\\left[(1-\\psi_i)\\mathbf1_{\\{y_{i1}=y_{i2}=0\\}}+\\psi_i\\prod_{j=1}^2p_i^{y_{ij}}(1-p_i)^{1-y_{ij}}\\right]"
+    ],
+    "scope": "Likelihood specification only; no parameter priors are supplied for a Bayesian posterior. The original covariate coding and observations are required."
+  },
+  "gss-growth-step21": {
+    "parameters": "x_{21}\\in\\mathbb R",
+    "notation": "\\(x_{t}\\) is latent state and \\(y_{t}\\) the scalar observation; \\(f_{t}\\) is the source nonlinear transition.",
+    "data": "The original first 21 observations from the 50-step simulation.",
+    "model": [
+      "x_t\\mid x_{t-1}\\sim\\mathcal N(f_t(x_{t-1}),10)",
+      "y_t\\mid x_t\\sim\\mathcal N(x_t^2/20,1)"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi_t(x)\\propto\\mathcal N(y_t;x^2/20,1)\\int\\mathcal N(x;f_t(u),10)\\pi_{t-1}(u)\\,du"
+    ],
+    "scope": "The selected target is \\(\\pi_{21}\\). Exact transition indexing, filtering initial law and original data must be fixed from the source. The simulation’s \\(x_{0}\\)=.1 does not by itself specify the inference initial distribution."
+  },
+  "ogle-2015-blg-1319": {
+    "parameters": "\\theta=(t_0,t_E,u_0,s,q,\\alpha)",
+    "notation": "\\(t_{0}\\) is closest-approach time, tE event timescale, \\(u_{0}\\) impact parameter; s and q are lens separation and mass ratio, \\(\\alpha\\) the trajectory angle.",
+    "data": "The event-specific flux/time/error observations identified below.",
+    "model": [
+      "F_i^{\\rm pred}=F_sA(t_i;\\theta)+F_b",
+      "\\log L(F\\mid\\theta,F_s,F_b)=-\\tfrac12\\sum_i[(F_i-F_i^{\\rm pred})/\\sigma_i]^2+C"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm event}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid F)\\propto L_{\\rm selected}(F\\mid\\theta)p_{\\rm event}(\\theta)"
+    ],
+    "scope": "A is the binary-lens magnification. The complete ground/satellite source model includes its specific parallax treatment and nuisance parameters; the displayed static parameter list is only the core model."
+  },
+  "ogle-2017-blg-0039": {
+    "parameters": "\\theta=(t_0,t_E,u_0,s,q,\\alpha)",
+    "notation": "\\(t_{0}\\) is closest-approach time, tE event timescale, \\(u_{0}\\) impact parameter; s and q are lens separation and mass ratio, \\(\\alpha\\) the trajectory angle.",
+    "data": "The event-specific flux/time/error observations identified below.",
+    "model": [
+      "F_i^{\\rm pred}=F_sA(t_i;\\theta)+F_b",
+      "\\log L(F\\mid\\theta,F_s,F_b)=-\\tfrac12\\sum_i[(F_i-F_i^{\\rm pred})/\\sigma_i]^2+C"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm event}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid F)\\propto L_{\\rm selected}(F\\mid\\theta)p_{\\rm event}(\\theta)"
+    ],
+    "scope": "A is the binary-lens magnification. Linear fluxes are profiled by weighted least squares, not integrated against a prior. The exact prior and parameter transformation are source-defined."
+  },
+  "ogle-2005-blg-086": {
+    "parameters": "\\theta=(t_0,t_E,u_0,\\pi_{E,N},\\pi_{E,E})",
+    "notation": "\\(t_{0}\\) is closest-approach time, tE event timescale, \\(u_{0}\\) impact parameter; \\(\\pi\\)E is the two-component microlensing parallax.",
+    "data": "The event-specific flux/time/error observations identified below.",
+    "model": [
+      "F_i^{\\rm pred}=F_sA(t_i;\\theta)+F_b",
+      "\\log L(F\\mid\\theta,F_s,F_b)=-\\tfrac12\\sum_i[(F_i-F_i^{\\rm pred})/\\sigma_i]^2+C"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm event}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid F)\\propto L_{\\rm selected}(F\\mid\\theta)p_{\\rm event}(\\theta)"
+    ],
+    "scope": "A is the Earth-motion point-lens magnification. Linear fluxes are profiled by weighted least squares, not integrated against a prior. The exact prior and parameter transformation are source-defined."
+  },
+  "imaging-bamf-emitter-count": {
+    "parameters": "N\\ge0,\\quad r_j\\in\\mathbb R^2,\\quad a_j>0",
+    "notation": "N is emitter count, r location, a brightness and \\(\\psi\\) the pixel-integrated PSF.",
+    "data": "100 frames of the dim overlapping synthetic series; PSF width 1.2 pixels, background 20 photons.",
+    "model": [
+      "\\lambda_{pt}=b_{pt}+\\sum_{j=1}^Na_j\\psi_p(r_j)",
+      "L(D\\mid N,r,a)=p_{\\rm imaging}(D\\mid\\lambda)"
+    ],
+    "prior": [
+      "p(a\\mid N)=p_{\\rm empirical}(a\\mid N)"
+    ],
+    "target": [
+      "\\pi(N,r,a\\mid D)\\propto L(D\\mid N,r,a)p_{\\rm empirical}(a\\mid N)p(N,r)"
+    ],
+    "scope": "The source detector-noise model and count/location priors must be retained; the intensity prior is empirical. Equal total flux does not identify the number of emitters."
+  },
+  "pg1634-chandra47": {
+    "parameters": "\\theta=(E_\\ell,A_\\ell,\\eta_{\\rm continuum},\\eta_{\\rm nuisance})",
+    "notation": "Eℓ and Aℓ are line energy and strength; \\(R_{j}\\) maps photon energies to detector channel j.",
+    "data": "Chandra ACIS-S ObsID 47 channel counts, instrument response and background.",
+    "model": [
+      "\\lambda_j=b_j+\\int R_j(E)C(E;\\eta_{\\rm continuum})\\,dE+A_\\ell R_j(E_\\ell)",
+      "D_j\\sim\\operatorname{Poisson}(\\lambda_j)"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm source}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid D)\\propto\\prod_j\\operatorname{Poisson}(D_j;\\lambda_j)p(\\theta)"
+    ],
+    "scope": "Response, absorption/exposure conventions, background uncertainty and all priors are source-defined. Combining six observations is a different model."
+  },
+  "planck-log-osc": {
+    "parameters": "\\theta=(A,\\omega,\\varphi,\\theta_{\\rm cosmo},\\theta_{\\rm nuisance})",
+    "notation": "A, \\(\\omega\\) and \\(\\phi\\) control amplitude, log-frequency and phase of the primordial modulation; k* is a pivot.",
+    "data": "Selected Planck 2018 TT, TE and EE data/likelihood configuration.",
+    "model": [
+      "\\mathcal P_{\\mathcal R}(k)=\\mathcal P_0(k;\\theta_{\\rm cosmo})\\{1+A\\cos[\\omega\\log(k/k_*)+\\varphi]\\}"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm Planck\\ configuration}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid D)\\propto L_{\\rm Planck}(D\\mid\\mathcal P_{\\mathcal R},\\theta_{\\rm nuisance})p(\\theta)"
+    ],
+    "scope": "Modulation structure shown. The paper’s amplitude/phase convention, frequency range, multipoles, transfer calculation and nuisance priors are essential to the exact target."
+  },
+  "j0030-stu": {
+    "parameters": "\\theta=(M,R,\\theta_{\\rm spots},\\theta_{\\rm viewing},\\theta_{\\rm nuisance})",
+    "notation": "M and R are neutron-star mass/radius; two temperature regions and viewing geometry determine the pulse profile.",
+    "data": "Selected joint archival NICER/XMM observations under ST-U.",
+    "model": [
+      "\\lambda_{pe}=\\mathcal F_{pe}(M,R,\\theta_{\\rm spots},\\theta_{\\rm viewing},\\theta_{\\rm nuisance})",
+      "L(D\\mid\\theta)=L_{\\rm NICER}(D\\mid\\lambda)L_{\\rm XMM}(D\\mid\\theta)"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm ST-U}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid D)\\propto L(D\\mid\\theta)p_{\\rm ST-U}(\\theta)"
+    ],
+    "scope": "The relativistic ray-tracing/atmosphere model, response, background treatment and complete ST-U priors are source-defined. Other emitting-region models are distinct targets."
+  },
+  "carlin-chib-radiata42": {
+    "parameters": "M\\in\\{1,2\\},\\quad\\alpha,\\beta\\in\\mathbb R,\\quad\\sigma^2>0",
+    "notation": "\\(x_{i1}\\) is centered raw density; \\(x_{i2}\\) centered resin-adjusted density; \\(y_{i}\\) compressive strength.",
+    "data": "The fixed 42-specimen radiata-pine data.",
+    "model": [
+      "y_i\\mid M,\\alpha,\\beta,\\sigma^2\\sim\\mathcal N(\\alpha+\\beta x_{iM},\\sigma^2)"
+    ],
+    "prior": [
+      "\\Pr(M=1)=0.9995,\\quad\\Pr(M=2)=0.0005",
+      "\\alpha\\sim\\mathcal N(3000,1000^2),\\quad\\beta\\sim\\mathcal N(185,100^2)",
+      "\\sigma^2\\sim\\operatorname{InvGamma}(3,180000)"
+    ],
+    "target": [
+      "\\pi(M,\\alpha,\\beta,\\sigma^2\\mid y)\\propto\\prod_i\\mathcal N(y_i;\\alpha+\\beta x_{iM},\\sigma^2)p(M)p(\\alpha)p(\\beta)p(\\sigma^2)"
+    ],
+    "scope": "Inverse-gamma convention: p(v)∝v⁻⁴exp(-180000/v). The Stan version sums the two model likelihoods before sampling its continuous parameters."
+  },
+  "chen-symmetric-vorticity-seed22": {
+    "parameters": "a\\in\\mathbb R^{128}",
+    "notation": "a are Gaussian expansion coefficients of initial vorticity; F evolves the Navier–Stokes model and takes mirrored differences.",
+    "data": "Seed-22 synthetic observations: 56 differences at each of t=.25 and .5.",
+    "model": [
+      "\\omega_0(x)=\\sum_{j=1}^{128}a_j\\psi_j(x)",
+      "y\\mid a\\sim\\mathcal N(F(a),0.1^2I)"
+    ],
+    "prior": [
+      "a_j\\overset{\\mathrm{iid}}\\sim\\mathcal N(0,2\\pi^2)"
+    ],
+    "target": [
+      "\\pi(a\\mid y)\\propto\\exp[-\\|y-F(a)\\|^2/(2\\cdot0.1^2)-\\|a\\|^2/(4\\pi^2)]"
+    ],
+    "scope": "The exact basis, flow discretization, observation locations and forcing are part of F; see the fixed instance. The prior is on coefficients, not independent grid-point values."
+  },
+  "imaging-rounded-square": {
+    "parameters": "u\\in\\mathcal U",
+    "notation": "u parameterizes the source deformation field; \\(\\Phi\\)u maps points on the unit circle to the target contour.",
+    "data": "1000 noiselessly generated points on a rounded square of side two; inference uses noise SD .01.",
+    "model": [
+      "y_i\\mid u\\sim\\mathcal N_2(\\Phi_u(c_i),0.01^2I_2)"
+    ],
+    "prior": [
+      "u\\sim p_{\\rm deformation}"
+    ],
+    "target": [
+      "\\pi(u\\mid y)\\propto\\exp[-\\sum_i\\|y_i-\\Phi_u(c_i)\\|^2/(2\\cdot0.01^2)]p_{\\rm deformation}(u)"
+    ],
+    "scope": "The source parameterization, correspondence treatment, covariance operator and prior are required. Rounded-corner radius .01 and the r=1 control define distinct instances."
+  },
+  "sdss-rm119-civ": {
+    "parameters": "\\theta=(\\tau,\\theta_{\\rm continuum},\\theta_{\\rm response})",
+    "notation": "\\(\\tau\\) is the continuum-to-line delay; \\(\\Psi\\) is the source transfer function.",
+    "data": "Four-year intercalibrated continuum and C IV observations for RMID 119.",
+    "model": [
+      "\\ell(t)=\\int\\Psi(u;\\tau,\\theta_{\\rm response})c(t-u)\\,du",
+      "L(D\\mid\\theta)=\\int p(D\\mid c,\\theta)p(c\\mid\\theta_{\\rm continuum})\\,dc"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm JAVELIN}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid D)\\propto L(D\\mid\\theta)p(\\theta)"
+    ],
+    "scope": "Exact continuum covariance, response parameterization, error model and priors are source-defined. This is the original unweighted posterior; alias-removal weights are not part of it."
+  },
+  "imaging-groel-top-view": {
+    "parameters": "R\\in SO(3),\\quad\\eta\\in\\mathcal H",
+    "notation": "R is particle orientation; \\(\\eta\\) collects translation, contrast and other image nuisance parameters.",
+    "data": "Selected normalized 170×170 GroEL top-view particle, with structural model fixed.",
+    "model": [
+      "I^{\\rm pred}=\\mathcal P(R,\\eta;\\rho_{\\rm fixed})"
+    ],
+    "prior": [
+      "p(R,\\eta)=p_{\\rm source}(R,\\eta)"
+    ],
+    "target": [
+      "\\pi(R,\\eta\\mid I)\\propto L(I\\mid\\mathcal P(R,\\eta;\\rho_{\\rm fixed}))p(R,\\eta)"
+    ],
+    "scope": "The image likelihood, nuisance treatment and orientation prior require the source. Sevenfold symmetry creates equivalent rotations only under the corresponding symmetry-invariant setup; the schematic assigns no fitted angular weights."
+  },
+  "ballnus-mrna-m1a": {
+    "parameters": "\\theta=(t_0,A,\\beta,\\delta,\\sigma)>0",
+    "notation": "\\(t_{0}\\) is onset, A=kTL \\(m_{0}\\), \\(\\beta\\) protein degradation and \\(\\delta\\) mRNA degradation.",
+    "data": "150 reporter-fluorescence observations from 1.75 to 26.5833 hours.",
+    "model": [
+      "f(t)=\\begin{cases}0&t<t_0\\\\A\\dfrac{e^{-\\delta(t-t_0)}-e^{-\\beta(t-t_0)}}{\\beta-\\delta}&t\\ge t_0,\\ \\beta\\ne\\delta\\end{cases}",
+      "f(t)=A(t-t_0)e^{-\\beta(t-t_0)}\\quad(t\\ge t_0,\\ \\beta=\\delta)",
+      "y_i\\mid\\theta\\sim\\mathcal N(f(t_i),\\sigma^2)"
+    ],
+    "prior": [
+      "\\log_{10}\\theta\\sim\\operatorname{Unif}([\\ell,u])",
+      "\\ell=(-2,-5,-5,-5,-2),\\quad u=(1,5,5,5,2)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid y)\\propto\\prod_i\\mathcal N(y_i;f(t_i),\\sigma^2)\\prod_{j=1}^5\\theta_j^{-1}\\mathbf1_{[10^{\\ell_j},10^{u_j}]}(\\theta_j)"
+    ],
+    "scope": "This is the zero-baseline onset model. Uniformity is in lo\\(g_{10}\\) coordinates, not physical rates; the exchange \\(\\beta\\)↔\\(\\delta\\) leaves the response unchanged."
+  },
+  "imaging-son-clave": {
+    "parameters": "d_{1:29}\\text{ discrete},\\quad v_{1:30}\\text{ continuous}",
+    "notation": "d are score durations and v tempo states; t are observed onset times.",
+    "data": "One fixed 30-onset sequence from six son-clave repeats; the study generated 100 sequences.",
+    "model": [
+      "p(t,d,v)=p(t\\mid d,v)p(v\\mid d)p_{\\lambda=1}(d)"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(d\\mid t)\\propto p_{\\lambda=1}(d)\\int p(t\\mid d,v)p(v\\mid d)\\,dv"
+    ],
+    "scope": "The duration alphabet, score-complexity penalty, tempo evolution and timing-noise parameters follow source Eq. 7. The exact simulated sequence is required."
+  },
+  "mosegaard-fault-gravity": {
+    "parameters": "K\\ge1,\\quad h_j>0,\\quad\\rho_j\\in\\mathbb R",
+    "notation": "\\(h_{j}\\) and \\(\\rho_{j}\\) describe thickness and density of subsurface layers; F computes gravity gradients.",
+    "data": "Twenty synthetic surface observations at 2,4,…,40 km.",
+    "model": [
+      "y_i=F_i(K,h,\\rho)+\\epsilon_i,\\quad\\epsilon_i\\sim p_{\\rm mixture}"
+    ],
+    "prior": [
+      "p(K,h,\\rho)=p_{\\rm layers}(K,h,\\rho)"
+    ],
+    "target": [
+      "\\pi(K,h,\\rho\\mid y)\\propto\\prod_i p_{\\rm mixture}(y_i-F_i(K,h,\\rho))p_{\\rm layers}(K,h,\\rho)"
+    ],
+    "scope": "Layer prior is from Fig. 4 and mixture error law from Fig. 7. Their numerical parameters and exact forward convention must be transcribed; Gaussian residuals are not substituted."
+  },
+  "toi2076-duotransit": {
+    "parameters": "\\theta=(P_c,P_d,\\theta_{\\rm transit},\\theta_{\\rm star})",
+    "notation": "P are orbital periods; missing transit cycles create distinct integer aliases.",
+    "data": "TESS sectors 16 and 23, pre-follow-up detrending and two nonconsecutive transits per outer planet.",
+    "model": [
+      "P_j\\approx\\frac{t_{j,2}-t_{j,1}}{n_j},\\quad n_j\\in\\mathbb N",
+      "L(D\\mid\\theta)=L_{\\rm photometry}(D\\mid F_{\\rm transit}(\\theta))"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm pre-followup}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid D)\\propto L(D\\mid\\theta)p(\\theta)"
+    ],
+    "scope": "The period relation explains aliases but is not a likelihood. Transit/noise models, stellar priors and observing-window constraints remain source-defined; later CHEOPS data are excluded."
+  },
+  "weak-lens-ten-halos": {
+    "parameters": "\\theta=(x_c,y_c,M,c,\\ldots)",
+    "notation": "\\(\\theta\\) is a single spherical Navarro–Frenk–White halo template; M is mass and c concentration.",
+    "data": "Synthetic noisy shear field with ten injected halos across 2000×2000 arcsec.",
+    "model": [
+      "\\rho(r)=\\frac{\\rho_s}{(r/r_s)(1+r/r_s)^2}",
+      "L(D\\mid\\theta)=L_{\\rm shear}(D\\mid g_{\\rm NFW}(\\theta))"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm halo\\ template}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid D)\\propto L(D\\mid\\theta)p(\\theta)"
+    ],
+    "scope": "The source shear likelihood, source redshifts, halo bounds and priors must be supplied. Inference scans one halo template through data generated with ten halos; it is not a joint ten-halo posterior."
+  },
+  "physics-potts-square10": {
+    "parameters": "s\\in\\{1,\\ldots,10\\}^{20\\times20}",
+    "notation": "Nsame counts equal-color undirected nearest-neighbor bonds on the torus.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "N_{\\rm same}(s)=\\sum_{\\langle i,j\\rangle}\\mathbf1_{\\{s_i=s_j\\}}"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(s)=Z^{-1}e^{1.42N_{\\rm same}(s)}"
+    ],
+    "scope": "There are 800 bonds. The factor 1.42 corresponds to the source convention \\(\\beta\\)=.71; changing to exp(.71×Nsame) would halve the coupling."
+  },
+  "alps-13-skewnormal-20": {
+    "parameters": "x\\in\\mathbb R^{20}",
+    "notation": "\\(w_{k}\\) and \\(\\mu_{k}\\) are thirteen component weights and centers; \\(\\phi\\) and \\(\\Phi\\) are standard-normal density and CDF.",
+    "data": "No observations; all source centers and weights must be supplied.",
+    "model": [
+      "f_k(x)=\\prod_{j=1}^{20}\\frac2{\\sigma_k}\\phi\\!\\left(\\frac{x_j-\\mu_{kj}}{\\sigma_k}\\right)\\Phi\\!\\left(10\\frac{x_j-\\mu_{kj}}{\\sigma_k}\\right)",
+      "\\sigma_k=0.3\\ (k\\le8),\\quad\\sigma_k=0.2\\ (k>8)"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(x)=\\sum_{k=1}^{13}w_kf_k(x),\\quad w_k>0,\\quad\\sum_kw_k=1"
+    ],
+    "scope": "Locations and weights are not listed in the retained record. Without them this is a family, not a fully instantiated benchmark; the component-density figure cannot determine them."
+  },
+  "physics-lj-grandcanonical": {
+    "parameters": "N\\ge0,\\quad r\\in V^N",
+    "notation": "z is activity, including the thermal-wavelength convention; U is truncated, unshifted Lennard–Jones energy.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "U(r)=4\\epsilon\\sum_{i<j}\\left[(\\sigma/r_{ij})^{12}-(\\sigma/r_{ij})^6\\right]\\mathbf1_{\\{r_{ij}<2.5\\sigma\\}}"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(N,r)\\propto\\frac{z^N}{N!}e^{-\\beta U(r)}"
+    ],
+    "scope": "Periodic L=10\\(\\sigma\\) cube and T*=.9412. The coexistence activity/chemical potential and any source tail corrections are required. This is a variable-particle-number ensemble, with the 1/N! factor shown for labeled integration coordinates."
+  },
+  "herbst-stylized-dsge-200": {
+    "parameters": "\\theta=(\\theta_1,\\theta_2)\\in(0,1)^2",
+    "notation": "\\(x_{t}\\) is a two-dimensional latent state; \\(\\epsilon_{t}\\) is a scalar process innovation.",
+    "data": "First 200 observations in the source data.txt.",
+    "model": [
+      "A(\\theta)=\\begin{pmatrix}\\theta_1^2&0\\\\1-\\theta_1^2-\\theta_1\\theta_2&1-\\theta_1^2\\end{pmatrix}",
+      "x_t=A(\\theta)x_{t-1}+\\begin{pmatrix}1\\\\0\\end{pmatrix}\\epsilon_t,\\quad\\epsilon_t\\sim\\mathcal N(0,1)",
+      "y_t=(1,1)x_t"
+    ],
+    "prior": [
+      "\\theta_1,\\theta_2\\overset{\\mathrm{iid}}\\sim\\operatorname{Unif}(0,1)",
+      "x_0\\mid\\theta\\sim\\mathcal N(0,P_\\theta),\\quad P_\\theta=AP_\\theta A^T+\\operatorname{diag}(1,0)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid y)\\propto L_{\\rm Kalman}(y\\mid\\theta)\\mathbf1_{(0,1)^2}(\\theta)"
+    ],
+    "scope": "The observation is the exact state sum, with no added observation-noise variance."
+  },
+  "physics-blumecapel-3d": {
+    "parameters": "s\\in\\{-1,0,+1\\}^{24^3}",
+    "notation": "Zero denotes a vacancy; ±1 are spin states on a periodic cubic lattice.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "H(s)=-\\sum_{\\langle i,j\\rangle}s_is_j+\\Delta\\sum_i s_i^2,\\quad T=0.9"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(s)=Z^{-1}e^{-H(s)/0.9}"
+    ],
+    "scope": "The selected crystal field is \\(\\Delta\\)eqh(24,.9), defined by the source’s equal-height condition. Its numerical value must be obtained to instantiate this finite target."
+  },
+  "andrieu-weak-sinusoid-64": {
+    "parameters": "K\\ge0,\\quad\\{a_j,\\omega_j,\\varphi_j\\}_{j=1}^K,\\quad\\sigma>0",
+    "notation": "K is sinusoid count; a is amplitude, \\(\\omega\\) angular frequency, \\(\\phi\\) phase and \\(\\sigma\\) noise SD.",
+    "data": "64 observations in the weak-line experiment.",
+    "model": [
+      "y_i\\mid\\theta\\sim\\mathcal N\\!\\left(\\sum_{j=1}^K a_j\\cos(\\omega_jt_i+\\varphi_j),\\sigma^2\\right)"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm selected\\ experiment}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid y)\\propto\\prod_i p(y_i\\mid\\theta)p(\\theta)"
+    ],
+    "scope": "The generating frequencies/amplitudes below are not priors. The source’s model-count, frequency, amplitude and noise priors must be fixed."
+  },
+  "brewer-two-periods": {
+    "parameters": "K\\ge0,\\quad\\{a_j,\\omega_j,\\varphi_j\\}_{j=1}^K,\\quad\\sigma>0",
+    "notation": "K is sinusoid count; a is amplitude, \\(\\omega\\) angular frequency, \\(\\phi\\) phase and \\(\\sigma\\) noise SD.",
+    "data": "1001 equally spaced observations from t=0 to 100, seed 123.",
+    "model": [
+      "y_i\\mid\\theta\\sim\\mathcal N\\!\\left(\\sum_{j=1}^K a_j\\cos(\\omega_jt_i+\\varphi_j),\\sigma^2\\right)"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm selected\\ experiment}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid y)\\propto\\prod_i p(y_i\\mid\\theta)p(\\theta)"
+    ],
+    "scope": "The generating frequencies/amplitudes below are not priors. The source permits K=0,…,10, log-period uniform [-10,10], exponential amplitudes with shared scale and log-uniform \\(\\sigma\\)∈[10⁻³,10³]; phase, count and shared-scale hyperpriors must also be retained."
+  },
+  "whiteley-well-log-switches": {
+    "parameters": "x_{1:T},s_{1:T},\\theta,\\quad s_t\\in\\{1,2,3\\}",
+    "notation": "x carries local level/slope; s indicates continuation or reset regimes; \\(\\theta\\) includes variances and transition probabilities.",
+    "data": "3975 well-log observations after the source’s manual outlier removal; step .1.",
+    "model": [
+      "x_t\\mid x_{t-1},s_t,\\theta\\sim p_{s_t}(x_t\\mid x_{t-1},\\theta)",
+      "y_t\\mid x_t,\\theta\\sim p(y_t\\mid x_t,\\theta)"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(x,s,\\theta\\mid y)\\propto p(\\theta)p(x_1,s_1\\mid\\theta)\\prod_{t>1}p(x_t,s_t\\mid x_{t-1},s_{t-1},\\theta)\\prod_tp(y_t\\mid x_t,\\theta)"
+    ],
+    "scope": "The three regime matrices, reset laws, variance priors and cleaned observation vector are source-defined. A generic switching Kalman model is not interchangeable with this instance."
+  },
+  "ppseq-zebra-finch-hvc": {
+    "parameters": "\\mathcal E=\\{(t_k,r_k,a_k)\\}_{k=1}^K",
+    "notation": "Each event has time \\(t_{k}\\), sequence type \\(r_{k}\\)∈{1,2} and amplitude \\(a_{k}\\); \\(\\lambda\\)n(t) is cell n’s spike intensity.",
+    "data": "Deconvolved HVC recording, 75 cells; spike times and cell identities.",
+    "model": [
+      "\\lambda_n(t)=\\lambda_{n0}+\\sum_{k=1}^K a_k f_{n,r_k}(t-t_k)",
+      "L(D\\mid\\mathcal E,\\eta)=\\exp[-\\sum_n\\int\\lambda_n(t)\\,dt]\\prod_{(n,t)\\in D}\\lambda_n(t)"
+    ],
+    "prior": [
+      "p(\\mathcal E,\\eta)=p_{\\rm PP-Seq}(\\mathcal E,\\eta)"
+    ],
+    "target": [
+      "\\pi(\\mathcal E,\\eta\\mid D)\\propto L(D\\mid\\mathcal E,\\eta)p_{\\rm PP-Seq}(\\mathcal E,\\eta)"
+    ],
+    "scope": "\\(\\eta\\) includes sequence-shape and background parameters. Source event-rate, mark and shape priors and recording preprocessing are required."
+  },
+  "jelescu-dmri-noddida-a": {
+    "parameters": "\\theta=(f,D_a,D_{e\\parallel},D_{e\\perp},c_2)",
+    "notation": "f is intra-axonal fraction; Da axial intra-axonal diffusivity; De are extra-axonal diffusivities; \\(c_{2}\\) describes orientation dispersion.",
+    "data": "Set A: (.38,.50,2.10,.74,.98), with the source diffusion acquisition protocol.",
+    "model": [
+      "S(b,g;\\theta)=fS_a(b,g;D_a,c_2)+(1-f)S_e(b,g;D_{e\\parallel},D_{e\\perp},c_2)"
+    ],
+    "prior": [],
+    "target": [
+      "L(\\theta;D)=p_{\\rm acquisition}(D\\mid S(\\theta))"
+    ],
+    "scope": "Signal decomposition only. Exact compartment/orientation integrals and the finite-noise acquisition law are source-defined. The fit study supplies no complete parameter prior; no posterior is asserted for the noiseless comparison."
+  },
+  "physics-faul-xy": {
+    "parameters": "\\theta\\in(-\\pi,\\pi]^{64\\times64}",
+    "notation": "\\(\\theta_{i}\\) is a planar spin angle; bonds are periodic nearest neighbors counted once.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "H(\\theta)=-\\sum_{\\langle i,j\\rangle}\\cos(\\theta_i-\\theta_j),\\quad T=0.84265"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(\\theta)=Z^{-1}\\exp\\!\\left[\\frac1{0.84265}\\sum_{\\langle i,j\\rangle}\\cos(\\theta_i-\\theta_j)\\right]"
+    ],
+    "scope": "Density is with respect to product angular Haar measure; J=1 and external field is zero."
+  },
+  "shestopaloff-absolute-poisson-path": {
+    "parameters": "x_t\\in\\mathbb R^{15},\\quad t=1,\\ldots,500",
+    "notation": "C is the equicorrelated innovation covariance, \\(\\phi\\)=.9 and observation scale .8.",
+    "data": "The fixed 15×500 nonnegative count array in the source abs_15_500.mat.",
+    "model": [
+      "C=0.3I_{15}+0.7\\mathbf1\\mathbf1^T",
+      "x_1\\sim\\mathcal N(0,C/(1-0.9^2))",
+      "x_t\\mid x_{t-1}\\sim\\mathcal N(0.9x_{t-1},C)",
+      "y_{jt}\\mid x_{jt}\\sim\\operatorname{Poisson}(0.8|x_{jt}|)"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(x\\mid y)\\propto\\mathcal N(x_1;0,C/0.19)\\prod_{t=2}^{500}\\mathcal N(x_t;0.9x_{t-1},C)\\prod_{j,t}\\operatorname{Poisson}(y_{jt};0.8|x_{jt}|)"
+    ],
+    "scope": "The global sign flip preserves the likelihood and Gaussian path law. The .8 is the Poisson scale, not an additional Gaussian innovation SD."
+  },
+  "wildlife-unknown-fisher": {
+    "parameters": "z_i\\in\\{0,1\\},\\quad s_i\\in\\mathcal S,\\quad c_k\\in\\{1,\\ldots,400\\}",
+    "notation": "z indicates membership in the population, s activity center and c the unknown identity of detection k.",
+    "data": "207 fisher detections at 64 cameras over 64 days; augmented population 400, spatial region buffered by 6 km.",
+    "model": [
+      "N=\\sum_{i=1}^{400}z_i",
+      "L(D\\mid z,s,c,\\eta)=L_{\\rm detector\\ marks}(D\\mid z,s,c,\\eta)"
+    ],
+    "prior": [
+      "z_i\\mid\\psi\\sim\\operatorname{Bernoulli}(\\psi),\\quad p(s,\\psi,\\eta)=p_{\\rm source}(s,\\psi,\\eta)"
+    ],
+    "target": [
+      "\\pi(z,s,c,\\psi,\\eta\\mid D)\\propto L(D\\mid z,s,c,\\eta)p(z\\mid\\psi)p(s,\\psi,\\eta)"
+    ],
+    "scope": "Source detector intensity, effort, mark likelihood and hyperpriors are required. Labels are latent identities, not directly observed individuals."
+  },
+  "physics-sixvertex-f": {
+    "parameters": "a\\text{ an arrow orientation on the }32\\times32\\text{ grid}",
+    "notation": "Allowed internal vertices have exactly two arrows entering and two leaving; nc counts the two c-type vertices.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "w_a=w_b=1,\\quad w_c=3"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(a)=Z^{-1}3^{n_c(a)}\\mathbf1_{\\{\\text{ice rule}\\}}(a)"
+    ],
+    "scope": "Free boundary and the source arrow/vertex convention are part of the state space; periodic boundary would define a different target."
+  },
+  "schofield-auckland-four-lists": {
+    "parameters": "n\\in\\mathbb Z_{\\ge0}^{15}",
+    "notation": "n counts nonempty latent capture histories; A maps these counts to sufficient statistics y.",
+    "data": "y=(6030,1312,161,4,629,622,6279,1623,8680) in the paper’s ordering.",
+    "model": [
+      "\\mathcal F_y=\\{n:An=y\\}"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(n\\mid An=y)\\propto\\mathbf1_{\\mathcal F_y}(n)\\prod_{h=1}^{15}\\frac1{n_h!}"
+    ],
+    "scope": "The capture parameters cancel after conditioning in model Mt. A, history ordering and any varying-total multiplicity must be checked against the source; the retained implementation uses a continuous cell augmentation and is not ordinary smooth discrete NUTS."
+  },
+  "grid-balanced-partitions": {
+    "parameters": "\\xi:V_{40\\times40}\\to\\{1,2\\}",
+    "notation": "\\(\\xi\\) partitions unit-population cells; c(\\(\\xi\\)) counts cut edges and B denotes the selected balance constraint.",
+    "data": "No observed dataset; a synthetic connected-district ensemble.",
+    "model": [
+      "\\mathcal F=\\{\\xi:\\text{both districts connected and }B(\\xi)\\};\\quad\\lambda\\approx0.189"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(\\xi)=Z^{-1}\\lambda^{c(\\xi)}\\mathbf1_{\\mathcal F}(\\xi)"
+    ],
+    "scope": "Use the source’s Fig. 5 10% balance convention and exact \\(\\lambda\\)=1/(2\\(\\mu\\)). Fig. 6 uses a different 5% constraint; the tolerance denominator must not be guessed."
+  },
+  "noe-dimer36-solvent": {
+    "parameters": "q\\in\\mathbb R^{38\\times2}",
+    "notation": "Two particles form the dimer; 36 are solvent. d is dimer separation.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "U(q)=U_{\\rm dimer}(d)+U_{\\rm repulsion}(q)+U_{\\rm confinement}(q),\\quad\\tau=1"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(q)=Z^{-1}e^{-U(q)/\\tau}"
+    ],
+    "scope": "The complete double-well, repulsion and confinement coefficients are defined by the source; \\(\\sigma\\)=1.1 and central distance 1.5 alone are insufficient. Particle permutation labels carry no extra energy."
+  },
+  "amaya-braided-aquifer-cm2": {
+    "parameters": "z\\in[-1,1]^{45}",
+    "notation": "G maps latent z into a three-facies velocity image; F maps the image to radar travel times.",
+    "data": "576 fixed CM2 cross-borehole travel times, measurement SD 1 ns.",
+    "model": [
+      "y\\mid z\\sim\\mathcal N(F(G(z)),1^2I_{576})"
+    ],
+    "prior": [
+      "z\\sim\\operatorname{Unif}([-1,1]^{45})"
+    ],
+    "target": [
+      "\\pi(z\\mid y)\\propto\\exp[-\\tfrac12\\|y-F(G(z))\\|^2]\\mathbf1_{[-1,1]^{45}}(z)"
+    ],
+    "scope": "Units of the residual are ns. Trained generator weights, facies velocities, acquisition geometry and solver are required; the Gaussian latent prior sometimes used in other generators is not appropriate here."
+  },
+  "chicken-population-structure": {
+    "parameters": "Q_i\\in\\Delta_{18},\\quad P_{k\\ell}\\in\\Delta_{A_\\ell-1}",
+    "notation": "\\(Q_{i}\\) are individual ancestry proportions; \\(P_{k}\\)ℓ are population-specific allele frequencies at locus ℓ.",
+    "data": "600 chickens, 27 diploid microsatellite loci, K=19.",
+    "model": [
+      "z_{i\\ell a}\\mid Q_i\\sim\\operatorname{Categorical}(Q_i)",
+      "g_{i\\ell a}\\mid z_{i\\ell a}=k\\sim\\operatorname{Categorical}(P_{k\\ell})"
+    ],
+    "prior": [
+      "p(Q,P,\\eta)=p_{\\rm STRUCTURE\\ 2001}(Q,P,\\eta)"
+    ],
+    "target": [
+      "\\pi(Q,P,\\eta\\mid g)\\propto\\prod_{i,\\ell,a}\\sum_kQ_{ik}P_{k\\ell,g_{i\\ell a}}\\,p(Q,P,\\eta)"
+    ],
+    "scope": "This is the admixture factorization; exact original ancestry, allele-frequency and hyperprior settings must match the selected analysis, not modern defaults."
+  },
+  "bognanni-us-regime-timing": {
+    "parameters": "\\theta,\\quad s_t\\in\\{1,2\\},\\quad v_t\\in\\{1,2,3\\}",
+    "notation": "s selects conditional-mean regime; v selects shock-variance regime.",
+    "data": "188 quarterly three-variable observations, 1959Q1–2005Q4.",
+    "model": [
+      "y_t\\mid y_{<t},s_t,v_t,\\theta\\sim\\mathcal N_3(m_{s_t}(y_{<t};\\theta),\\Sigma_{v_t}(\\theta))"
+    ],
+    "prior": [
+      "p(\\theta,s,v)=p(\\theta)p(s,v\\mid\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta,s,v\\mid y)\\propto\\prod_tp(y_t\\mid y_{<t},s_t,v_t,\\theta)p(\\theta,s,v)"
+    ],
+    "scope": "Lag order, transition structure, identification restrictions, covariance parameterization and priors are source-defined. The displayed law is a switching-VAR structure, not a full transcription."
+  },
+  "physics-nonadditive-2box": {
+    "parameters": "(b_i,r_i,t_i),\\quad b_i\\in\\{1,2\\},\\ t_i\\in\\{A,B\\}",
+    "notation": "b is box membership, r position, t fixed species; global counts NA=NB=1600.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "d_{AA}=d_{BB}=d,\\quad d_{AB}=3d",
+      "\\chi=\\prod_{i<j:b_i=b_j}\\mathbf1_{\\{d_{\\rm per}(r_i,r_j)\\ge d_{t_it_j}\\}}"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(b,r\\mid t)\\propto\\chi(b,r,t)"
+    ],
+    "scope": "Two equal periodic boxes, source scaled density \\(\\eta\\)=1.03. This is uniform in labeled physical configurations; a count-based representation needs combinatorial multiplicities."
+  },
+  "jylanki-conflicting-gp": {
+    "parameters": "f=(f(x_1),\\ldots,f(x_n))\\in\\mathbb R^n",
+    "notation": "f is a latent function, K the selected GP covariance; \\(\\nu\\) and s are Student-t degrees of freedom and scale.",
+    "data": "Fixed conflicting-observation Example 2, including the pair near x=2.",
+    "model": [
+      "y_i\\mid f_i\\sim t_\\nu(f_i,s)"
+    ],
+    "prior": [
+      "f\\sim\\mathcal N(0,K)"
+    ],
+    "target": [
+      "\\pi(f\\mid y)\\propto e^{-f^TK^{-1}f/2}\\prod_i\\left[1+\\frac{(y_i-f_i)^2}{\\nu s^2}\\right]^{-(\\nu+1)/2}"
+    ],
+    "scope": "The exact observations, kernel hyperparameters, \\(\\nu\\) and s are required; the entry concerns the fixed-hyperparameter case, not a new hyperparameter posterior."
+  },
+  "yao-mnist-tanh-40": {
+    "parameters": "W\\in\\mathbb R^{40\\times784},\\quad a,b,c,\\eta",
+    "notation": "W and b define 40 tanh hidden units; a,c are output parameters; \\(\\eta\\) contains prior scales.",
+    "data": "1000 training images for MNIST digits 1 versus 2; 2167 held-out images.",
+    "model": [
+      "h(x)=\\tanh(Wx+b)",
+      "\\Pr(y_i=1\\mid x_i,\\theta)=\\operatorname{logit}^{-1}(a^Th(x_i)+c)"
+    ],
+    "prior": [
+      "p(\\theta,\\eta)=p_{\\rm ordered,\\ hierarchical}(\\theta\\mid\\eta)p(\\eta)"
+    ],
+    "target": [
+      "\\pi(\\theta,\\eta\\mid X,y)\\propto\\prod_i\\operatorname{Bernoulli}(y_i;p_i(\\theta))p(\\theta,\\eta)"
+    ],
+    "scope": "Ordering constraints and shared hierarchical priors must match the source architecture and encoding. The held-out set is for prediction, not an additional likelihood factor."
+  },
+  "physics-ea-j8": {
+    "parameters": "s\\in\\{-1,+1\\}^{8^3}",
+    "notation": "\\(J_{ij}\\) are fixed Gaussian bonds from the named J8 realization; periodic cubic nearest neighbors.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "H(s)=-\\sum_{\\langle i,j\\rangle}J_{ij}s_is_j,\\quad T=0.2"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(s)=Z^{-1}\\exp\\!\\left[5\\sum_{\\langle i,j\\rangle}J_{ij}s_is_j\\right]"
+    ],
+    "scope": "The exact frozen bond array is essential. Redrawing standard-normal bonds produces a different disorder sample."
+  },
+  "wang-stg-individual-zero": {
+    "parameters": "\\theta=(g_1,\\ldots,g_8,\\tau_{\\rm Ca})\\in\\mathcal B",
+    "notation": "g are maximal conductances; \\(\\tau\\)Ca is calcium time constant; S extracts summary features from voltage V\\(\\theta\\).",
+    "data": "Synthetic reference voltage trace at zero injected current.",
+    "model": [
+      "V_\\theta=\\operatorname{Solve}_{\\rm neuron}(\\theta,I_{\\rm inj}=0)",
+      "\\mathcal L(\\theta)=\\ell(S(V_\\theta),S(V_{\\rm reference}))"
+    ],
+    "prior": [
+      "\\theta\\sim\\operatorname{Unif}(\\mathcal B)"
+    ],
+    "target": [
+      "\\pi(\\theta)\\propto L_{\\rm source}(\\mathcal L(\\theta))\\mathbf1_{\\mathcal B}(\\theta)"
+    ],
+    "scope": "The simulator equations, conductance bounds, loss and conversion from loss to probabilistic weight must be explicit. A reported low-loss band alone does not define a posterior or count distinct modes."
+  },
+  "dettmer-prosim97": {
+    "parameters": "K\\ge1,\\quad\\theta_K=(h,v,\\rho,\\ldots),\\quad\\eta",
+    "notation": "K is sediment-layer count; \\(\\theta\\)K contains layer properties; \\(\\eta\\) residual/noise parameters.",
+    "data": "PROSIM’97 Elba Island hydrophone array at nine frequencies.",
+    "model": [
+      "r=D-F_K(\\theta_K)",
+      "r_j=\\alpha r_{j-1}+\\epsilon_j"
+    ],
+    "prior": [
+      "p(K,\\theta_K,\\eta)=p_{\\rm source}(K,\\theta_K,\\eta)"
+    ],
+    "target": [
+      "\\pi(K,\\theta_K,\\eta\\mid D)\\propto p_{\\rm AR(1)}(D-F_K(\\theta_K)\\mid\\eta)p(K,\\theta_K,\\eta)"
+    ],
+    "scope": "Acoustic forward model, residual indexing, innovation distribution, layer-order constraints and all priors are source-defined."
+  },
+  "kou-exponential-mixture-regression": {
+    "parameters": "0<w<1,\\quad\\beta_1,\\beta_2\\in\\mathbb R^2",
+    "notation": "\\(x_{i}\\)=(1,\\(u_{i}\\)) and \\(\\mu_{ij}\\)=exp(\\(x_{i}\\)ᵀ\\(\\beta_{j}\\)) is the exponential mean.",
+    "data": "200 fixed simulated rows; generating w=.3 and coefficients (1,2), (4,5).",
+    "model": [
+      "p(y_i\\mid\\theta)=w\\mu_{i1}^{-1}e^{-y_i/\\mu_{i1}}+(1-w)\\mu_{i2}^{-1}e^{-y_i/\\mu_{i2}},\\quad y_i\\ge0"
+    ],
+    "prior": [
+      "w\\sim\\operatorname{Beta}(1,1)",
+      "\\beta_1,\\beta_2\\overset{\\mathrm{iid}}\\sim\\mathcal N_2(0,100I_2)"
+    ],
+    "target": [
+      "\\pi(w,\\beta_1,\\beta_2\\mid y,X)\\propto\\prod_i p(y_i\\mid\\theta)p(w)p(\\beta_1)p(\\beta_2)"
+    ],
+    "scope": "The fixed simulated data are part of the instance; generating parameters are not the inference prior means. Component exchange preserves the posterior."
+  },
+  "jasra-expression-clusters": {
+    "parameters": "K\\in\\{1,\\ldots,20\\},\\quad w\\in\\Delta_{K-1},\\quad\\mu_k\\in\\mathbb R^6,\\quad\\Sigma_k\\succ0",
+    "notation": "K is expression-cluster count and w,\\(\\mu\\),\\(\\Sigma\\) are mixture parameters.",
+    "data": "1000 preprocessed six-dimensional profiles, derived by the source’s clustering/PCA pipeline.",
+    "model": [
+      "p(y_i\\mid\\theta)=\\sum_{k=1}^Kw_kt_{6,\\nu=4}(y_i;\\mu_k,\\Sigma_k)"
+    ],
+    "prior": [
+      "p(K,w,\\mu,\\Sigma,\\eta)=p_{\\rm source}(K,w,\\mu,\\Sigma,\\eta)"
+    ],
+    "target": [
+      "\\pi(\\theta,\\eta\\mid y)\\propto\\prod_i p(y_i\\mid\\theta)p(\\theta,\\eta)"
+    ],
+    "scope": "The hierarchical covariance prior and preprocessing are essential. \\(\\Sigma\\) here is the Student-t scale matrix, not automatically its covariance."
+  },
+  "aoki-forbidden-diagonal": {
+    "parameters": "n\\in\\mathbb Z_{\\ge0}^{3\\times3}",
+    "notation": "\\(n_{ij}\\) are cell counts, with structural diagonal zeros.",
+    "data": "Fixed row and column totals all one.",
+    "model": [
+      "\\mathcal F=\\{n:n_{ii}=0,\\ \\sum_jn_{ij}=1,\\ \\sum_in_{ij}=1\\}"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(n\\mid\\text{margins})\\propto\\frac{\\mathbf1_{\\mathcal F}(n)}{\\prod_{i,j}n_{ij}!}",
+      "|\\mathcal F|=2,\\quad\\Pr(n)=1/2\\ \\ (n\\in\\mathcal F)"
+    ],
+    "scope": "The two states are the two derangement permutation matrices. No ordinary 2×2 table move connects them without using a forbidden diagonal cell.",
+    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+  },
+  "wildlife-moss-frog-calls": {
+    "parameters": "z_{is}\\in\\{0,1\\},\\quad r_{is}\\in\\mathcal S,\\quad c_k,\\eta",
+    "notation": "s indexes sessions; z indicates presence, r animal position and c unknown caller identity.",
+    "data": "Six microphones, sessions of 30 seconds separated by 18 days; 98 and 86 calls.",
+    "model": [
+      "N_s=\\sum_{i=1}^{200}z_{is}",
+      "L(D\\mid z,r,c,\\eta)=L_{\\rm detection}(D\\mid z,r,c,\\eta)L_{\\rm arrival\\ times}(D\\mid r,c,\\eta)"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(z,r,c,\\eta\\mid D)\\propto L(D\\mid z,r,c,\\eta)p_{\\rm source}(z,r,c,\\eta)"
+    ],
+    "scope": "Sessions have separate populations and shared detection parameters. Detection function, call process, timing-error law and priors must use the source; calls are not identified animals."
+  },
+  "crafts-inpainting-highnoise-0": {
+    "parameters": "x\\in\\mathbb R^{10}",
+    "notation": "H selects zero-based coordinates [0,1,2,4,5,6,7,9]; \\(\\mu_{k}\\) and \\(\\Sigma_{k}\\) define the prior mixture.",
+    "data": "The frozen trial-0 vector y and covariance matrices; observation noise SD 5.",
+    "model": [
+      "y\\mid x\\sim\\mathcal N_8(Hx,25I_8)"
+    ],
+    "prior": [
+      "p(x)=0.4\\mathcal N_{10}(x;-5\\mathbf1,\\Sigma_1)+0.3\\mathcal N_{10}(x;0,\\Sigma_2)+0.3\\mathcal N_{10}(x;5\\mathbf1,\\Sigma_3)"
+    ],
+    "target": [
+      "\\pi(x\\mid y)\\propto\\mathcal N_8(y;Hx,25I_8)\\sum_{k=1}^3w_k\\mathcal N_{10}(x;\\mu_k,\\Sigma_k)"
+    ],
+    "scope": "\\(\\Sigma_{1}\\)=I, \\(\\Sigma_{2}\\) is diagonal with variances 1…2, and \\(\\Sigma_{3}\\) is the frozen rotated realization. Exact y and matrices are in the figure-value input provenance; replacing the rotation changes the posterior."
+  },
+  "zhang-contaminant-example4": {
+    "parameters": "\\theta=(x_s,y_s,t_{\\rm start},t_{\\rm stop})",
+    "notation": "\\(\\theta\\) specifies release location and its start/stop times; F solves groundwater transport.",
+    "data": "Synthetic Example 4 concentration observations, homogeneous conductivity K=8.",
+    "model": [
+      "D=F(\\theta)+\\epsilon"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm source}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid D)\\propto p_\\epsilon(D-F(\\theta))p(\\theta)"
+    ],
+    "scope": "The observation locations, transport coefficients, error likelihood, parameter bounds and prior must be transcribed from §3.4. This is not the separate 108-variable example."
+  },
+  "physics-harddisk-hexatic": {
+    "parameters": "r\\in([0,L)^2)^N,\\quad N=1024^2",
+    "notation": "\\(\\sigma\\) is disk radius, not diameter; periodic distances prevent overlap.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "\\chi(r)=\\prod_{i<j}\\mathbf1_{\\{d_{\\rm per}(r_i,r_j)\\ge2\\sigma\\}}",
+      "N\\pi\\sigma^2/L^2=0.708"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(r)=Z^{-1}\\chi(r)"
+    ],
+    "scope": "Uniform over labeled non-overlapping physical configurations. Positional order can distinguish phases even though the energy is constant throughout allowed configurations."
+  },
+  "hexagon-matchings": {
+    "parameters": "M\\subseteq E(G_5)",
+    "notation": "\\(G_{5}\\) is the paper’s chain of five hexagons with endpoint vertices; M contains nonincident edges.",
+    "data": "No observations; the fixed graph has 32 vertices.",
+    "model": [
+      "\\mathcal M=\\{M:\\deg_M(v)\\le1\\ \\forall v,\\ |M|\\in\\{15,16\\}\\}"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(M)=\\frac1{463}\\mathbf1_{\\mathcal M}(M)"
+    ],
+    "scope": "All perfect and near-perfect matchings have equal mass. There are 1 perfect, 32 endpoint-hole and 430 other-hole states. The exact edge list is part of the source reconstruction; the Stan file only normalizes supplied counts.",
+    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+  },
+  "quadrangulation-orientations": {
+    "parameters": "o:E(Q_6)\\to\\{\\rightarrow,\\leftarrow\\}",
+    "notation": "o orients every edge; \\(d_{v}\\) is the prescribed outdegree, including the distinguished outer vertices.",
+    "data": "No observations; the reconstructed \\(Q_{6}\\) plane graph has 31 vertices.",
+    "model": [
+      "\\mathcal O=\\{o:\\deg_o^+(v)=d_v\\ \\forall v\\}"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(o)=\\frac1{243}\\mathbf1_{\\mathcal O}(o)"
+    ],
+    "scope": "The exact \\(Q_{6}\\) edge list, embedding and outer-vertex degree convention are essential. The two outer sectors contain 121 orientations each and the central sector one; this is a finite member of the paper’s family.",
+    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+  },
+  "lattice-triangulations": {
+    "parameters": "T\\in\\mathcal T_{1\\times12}",
+    "notation": "T is a full triangulation of all lattice points; ℓ(T) sums Manhattan lengths of edges.",
+    "data": "No observations; finite starter \\(\\lambda\\)=2.",
+    "model": [
+      "\\ell(T)=\\sum_{(u,v)\\in E(T)}\\|u-v\\|_1"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(T)=\\frac{2^{\\ell(T)}}{\\sum_{S\\in\\mathcal T_{1\\times12}}2^{\\ell(S)}}"
+    ],
+    "scope": "Fixed boundary-edge lengths cancel in normalization. The exact finite count is 2704156; the length-favoring law is not uniform over triangulations.",
+    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+  },
+  "lj38-canonical": {
+    "parameters": "r_1,\\ldots,r_{38}\\in\\mathbb R^3",
+    "notation": "\\(r_{ij}\\) is particle separation; rCOM is center of mass.",
+    "data": "No observed dataset is conditioned on. The configuration, couplings and thermodynamic conditions below define the physical ensemble.",
+    "model": [
+      "U(r)=4\\epsilon\\sum_{i<j}[(\\sigma/r_{ij})^{12}-(\\sigma/r_{ij})^6]",
+      "\\mathcal C=\\{r:\\|r_i-r_{\\rm COM}\\|\\le2.25\\sigma\\ \\forall i\\}"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(r)\\propto e^{-U(r)/(0.14\\epsilon)}\\mathbf1_{\\mathcal C}(r)"
+    ],
+    "scope": "Overall translation must be fixed or factored out for a normalized configurational target. The confinement and temperature distinguish this finite cluster from bulk Lennard–Jones ensembles."
+  },
+  "bart-friedman-low-noise": {
+    "parameters": "\\{T_j,\\mu_j\\}_{j=1}^{200},\\quad\\sigma^2>0",
+    "notation": "\\(T_{j}\\) is a regression tree and \\(\\mu_{j}\\) its leaf means; \\(g_{j}\\) evaluates one tree.",
+    "data": "5000 fixed Friedman-function design/response pairs; generating noise variance .1.",
+    "model": [
+      "y_i\\mid T,\\mu,\\sigma^2\\sim\\mathcal N\\!\\left(\\sum_{j=1}^{200}g_j(x_i;T_j,\\mu_j),\\sigma^2\\right)"
+    ],
+    "prior": [
+      "p(T,\\mu,\\sigma^2)=p(\\sigma^2)\\prod_jp(T_j)p(\\mu_j\\mid T_j)"
+    ],
+    "target": [
+      "\\pi(T,\\mu,\\sigma^2\\mid X,y)\\propto\\prod_i p(y_i\\mid T,\\mu,\\sigma^2)p(T,\\mu,\\sigma^2)"
+    ],
+    "scope": "Tree-depth/split priors, leaf shrinkage and variance prior must match the source. The generating variance .1 is not an inference prior or a standard deviation."
+  },
+  "phylo-gephyromantis": {
+    "parameters": "T,\\quad t_{\\rm nodes},\\quad\\theta_{\\rm substitution},\\quad\\theta_{\\rm clock}",
+    "notation": "T is topology and node times define a dated evolutionary tree.",
+    "data": "Gephyromantis sequence data and calibrations from the selected BEAST 1.6.1 analysis.",
+    "model": [
+      "L(Y\\mid T,t,\\theta)=\\prod_s\\sum_{a_{\\rm internal}}\\rho_{a_{\\rm root}}\\prod_{(u,v)}P_{a_ua_v}(t_u-t_v;\\theta)"
+    ],
+    "prior": [
+      "p(T,t,\\theta)=p_{\\rm tree,clock,calibration}(T,t,\\theta)"
+    ],
+    "target": [
+      "\\pi(T,t,\\theta\\mid Y)\\propto L(Y\\mid T,t,\\theta)p(T,t,\\theta)"
+    ],
+    "scope": "The exact substitution model, clock, calibration distributions and tree prior require the original BEAST XML. The archived chain length and thinning do not define a posterior."
+  },
+  "jpda-five-by-sixteen": {
+    "parameters": "a_i\\in\\{0,1,\\ldots,16\\},\\quad i=1,\\ldots,5",
+    "notation": "\\(a_{i}\\)=0 is a missed detection; positive \\(a_{i}\\) assigns an observation to target i; positive assignments must be distinct.",
+    "data": "Five predicted centers at origin and unit-axis neighbors; sixteen observed points from Fig. 5.",
+    "model": [
+      "q_i(0)=1-0.8=0.2",
+      "q_i(j)=\\frac{0.8}{0.5}\\mathcal N_2(y_j;\\mu_i,I_2)\\mathbf1_{\\{\\|y_j-\\mu_i\\|^2\\le4\\}}"
+    ],
+    "prior": [],
+    "target": [
+      "\\Pr(a\\mid y)=Z^{-1}\\mathbf1_{\\{a\\text{ injective on positive assignments}\\}}\\prod_{i=1}^5q_i(a_i)"
+    ],
+    "scope": "Common Poisson clutter factors cancel. The finite reconstruction uses the printed centers/observations and source gate; it has 310294 valid partial assignments.",
+    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+  },
+  "neymanscott-2d-seed1": {
+    "parameters": "K\\ge0,\\quad\\{\\mu_k,A_k,\\Sigma_k\\}_{k=1}^K",
+    "notation": "Parents have locations \\(\\mu\\), amplitudes A and covariance matrices \\(\\Sigma\\); \\(\\lambda\\) is child intensity.",
+    "data": "Frozen seed-1 child points on [0,1]².",
+    "model": [
+      "\\lambda(x)=\\sum_{k=1}^K A_k\\mathcal N_2(x;\\mu_k,\\Sigma_k)",
+      "L(Y\\mid\\theta)=e^{-\\int_{[0,1]^2}\\lambda(x)dx}\\prod_{y\\in Y}\\lambda(y)"
+    ],
+    "prior": [
+      "K\\sim\\operatorname{Poisson}(10)",
+      "A_k\\sim\\operatorname{Gamma}(100/9,\\mathrm{rate}=10/9)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid Y)\\propto L(Y\\mid\\theta)p_{\\rm source}(\\theta)"
+    ],
+    "scope": "Source parent-location and inverse-Wishart covariance conventions (scale .001 I, 5 degrees of freedom), boundary treatment and any background process must be fixed. Do not replace the window integral by total amplitude without checking the source model."
+  },
+  "fernandez-nuclear-family-35": {
+    "parameters": "g_m,g_f,g_u\\in\\{AA,Aa,aa\\}",
+    "notation": "m,f are untyped parents; u is the untyped child; q(g) is probability of transmitting allele A.",
+    "data": "17 typed AA offspring, 17 typed Aa offspring and one untyped offspring.",
+    "model": [
+      "q(AA)=1,\\quad q(Aa)=1/2,\\quad q(aa)=0",
+      "p(AA\\mid m,f)=q(m)q(f)",
+      "p(Aa\\mid m,f)=q(m)(1-q(f))+(1-q(m))q(f)"
+    ],
+    "prior": [
+      "p(AA)=0.75^2,\\quad p(Aa)=2(0.75)(0.25),\\quad p(aa)=0.25^2"
+    ],
+    "target": [
+      "\\Pr(m,f,u\\mid D)\\propto p(m)p(f)p(u\\mid m,f)p(AA\\mid m,f)^{17}p(Aa\\mid m,f)^{17}"
+    ],
+    "scope": "Parents are independent Hardy–Weinberg founders. Summing the untyped child’s transmission probabilities gives one; the parental marginal therefore has only nine nominal states.",
+    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+  },
+  "robot-plaza1-21": {
+    "parameters": "X_j\\in SE(2),\\quad\\ell_k\\in\\mathbb R^2",
+    "notation": "X are robot poses and ℓ known-identity landmark locations; u are odometry and r ranges.",
+    "data": "Real Plaza1 observations through step 21 of the incremental graph; 0% association ambiguity.",
+    "model": [
+      "r_{jk}\\mid X_j,\\ell_k\\sim p_{\\rm range}(r_{jk}\\mid\\|\\operatorname{pos}(X_j)-\\ell_k\\|)"
+    ],
+    "prior": [],
+    "target": [
+      "\\pi(X,\\ell\\mid u,r)\\propto p_{\\rm anchor}(X,\\ell)\\prod_jp_{\\rm odometry}(u_j\\mid X_{j-1},X_j)\\prod_{j,k}p_{\\rm range}(r_{jk}\\mid X_j,\\ell_k)"
+    ],
+    "scope": "Source factor covariances, priors and exact step-21 graph determine the target. The final 95-dimensional graph is not this earlier 74-coordinate instance."
+  },
+  "austen-lda-five-topics": {
+    "parameters": "\\theta_d\\in\\Delta_4,\\quad\\phi_k\\in\\Delta_{1494}",
+    "notation": "\\(\\theta\\)d are paragraph topic proportions; \\(\\phi\\)k are topic-word probabilities; \\(w_{n}\\) is an observed word in paragraph \\(d_{n}\\).",
+    "data": "Training subset of 70% of 32877 tokens; 2025 paragraph IDs and 1495 vocabulary terms.",
+    "model": [
+      "z_n\\mid\\theta\\sim\\operatorname{Categorical}(\\theta_{d_n})",
+      "w_n\\mid z_n=k,\\phi\\sim\\operatorname{Categorical}(\\phi_k)"
+    ],
+    "prior": [
+      "\\theta_d\\sim\\operatorname{Dirichlet}(0.1\\mathbf1_5),\\quad\\phi_k\\sim\\operatorname{Dirichlet}(0.1\\mathbf1_{1495})"
+    ],
+    "target": [
+      "\\pi(\\theta,\\phi\\mid w)\\propto\\prod_n\\left(\\sum_{k=1}^5\\theta_{d_nk}\\phi_{kw_n}\\right)\\prod_dp(\\theta_d)\\prod_kp(\\phi_k)"
+    ],
+    "scope": "Latent topic assignments are summed out in this continuous-simplex representation. The held-out 30% is not included in the likelihood."
+  },
+  "linguistics-romance-alignment": {
+    "parameters": "T,\\quad b,\\quad A,\\quad\\eta",
+    "notation": "T is language topology rooted using Latin; b branch lengths, A latent alignments and \\(\\eta\\) sound-change/indel parameters.",
+    "data": "Nine languages, 102 cognate sets, 918 word forms, 79 segments and 98 concepts.",
+    "model": [
+      "L(W\\mid T,b,\\eta)=\\sum_A p_{\\rm TKF91}(W,A\\mid T,b,\\eta)"
+    ],
+    "prior": [
+      "p(T)=1/|\\mathcal T|,\\quad p(b,\\eta)=p_{\\rm source}(b,\\eta)"
+    ],
+    "target": [
+      "\\pi(T,b,\\eta\\mid W)\\propto L(W\\mid T,b,\\eta)p(T)p(b,\\eta)"
+    ],
+    "scope": "The sound-change matrix, TKF91 birth/death parameters, branch priors and segment encoding require the source. Fixed alignments would define a different posterior."
+  },
+  "lindsten-sp500-leverage-pgas": {
+    "parameters": "h_{1:102},\\quad\\mu\\in\\mathbb R,\\ |\\phi|<1,\\ \\sigma^2>0,\\ |\\rho|<1",
+    "notation": "h is log variance; correlated observation/state innovations encode leverage.",
+    "data": "Daily S&P 500 log returns, 1 Nov 2013–31 Mar 2014.",
+    "model": [
+      "y_t=e^{h_t/2}\\epsilon_t,\\quad h_{t+1}=\\mu+\\phi(h_t-\\mu)+\\sigma\\eta_t",
+      "\\begin{pmatrix}\\epsilon_t\\\\\\eta_t\\end{pmatrix}\\sim\\mathcal N_2\\!\\left(0,\\begin{pmatrix}1&\\rho\\\\\\rho&1\\end{pmatrix}\\right)"
+    ],
+    "prior": [
+      "h_1\\mid\\theta\\sim\\mathcal N(\\mu,\\sigma^2/(1-\\phi^2)),\\quad p(\\theta)=p_{\\rm Appendix\\ C}(\\theta)"
+    ],
+    "target": [
+      "\\pi(h,\\theta\\mid y)\\propto p(y,h\\mid\\theta)p(\\theta)"
+    ],
+    "scope": "Check the source’s innovation time-index convention and all Appendix C priors; treating state and return errors as independent removes leverage and changes the model."
+  },
+  "jackman-senate105-orientation": {
+    "parameters": "x_i\\in\\mathbb R^2,\\quad\\alpha_j\\in\\mathbb R,\\quad\\beta_j\\in\\mathbb R^2",
+    "notation": "\\(x_{i}\\) is a senator’s ideal point; \\(\\alpha_{j}\\) and \\(\\beta_{j}\\) are vote-specific intercept and discrimination.",
+    "data": "100 senators and 486 nonlopsided roll calls from the 105th Senate.",
+    "model": [
+      "\\Pr(y_{ij}=1\\mid\\theta)=F(\\alpha_j+\\beta_j^Tx_i)"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm initial\\ analysis}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid y)\\propto\\prod_{(i,j)\\in\\mathcal O}p_{ij}^{y_{ij}}(1-p_{ij})^{1-y_{ij}}p(\\theta)"
+    ],
+    "scope": "F, utility sign conventions, identifying constraints and vague priors must match the original spatial-voting analysis. The unspecified link is deliberate; choosing logistic versus probit without the source would change the target."
+  },
+  "cart-hidden-root": {
+    "parameters": "T,\\quad\\mu_\\ell\\in\\mathbb R,\\quad\\sigma^2>0",
+    "notation": "T partitions predictor space into leaves; \\(\\mu\\)ℓ is the mean in leaf ℓ.",
+    "data": "800 fixed observations, one continuous and one four-level categorical predictor; generating noise SD 2.",
+    "model": [
+      "y_i\\mid T,\\mu,\\sigma^2\\sim\\mathcal N(\\mu_{\\ell_T(x_i)},\\sigma^2)"
+    ],
+    "prior": [
+      "\\Pr(\\text{split at depth }d)=0.95(1+d)^{-0.5}"
+    ],
+    "target": [
+      "\\pi(T,\\mu,\\sigma^2\\mid X,y)\\propto\\prod_ip(y_i\\mid T,\\mu,\\sigma^2)p(T)p(\\mu,\\sigma^2\\mid T)"
+    ],
+    "scope": "Split-variable/cut priors and leaf/variance priors are required in addition to the depth probability. The generating root separates {A,B} from {C,D}; it is not fixed during inference."
+  },
+  "sambridge-rf-sixlayers": {
+    "parameters": "K\\ge1,\\quad d_1<\\cdots<d_{K-1},\\quad v_j>0,\\quad\\eta",
+    "notation": "K, d and v define a layered shear-wave profile; \\(\\eta\\) controls correlated noise.",
+    "data": "Synthetic Fig. 5 six-layer receiver function; generating noise scale .01.",
+    "model": [
+      "r=D-F(K,d,v),\\quad r\\sim p_{\\rm correlated}(r\\mid\\eta)"
+    ],
+    "prior": [
+      "p(K,d,v,\\eta)=p_{\\rm source}(K,d,v,\\eta)"
+    ],
+    "target": [
+      "\\pi(K,d,v,\\eta\\mid D)\\propto p_{\\rm correlated}(D-F(K,d,v)\\mid\\eta)p(K,d,v,\\eta)"
+    ],
+    "scope": "The source forward operator, noise covariance and dimension/depth/velocity priors are required. Six layers describes the generating truth, not a fixed inference dimension."
+  },
+  "tak-sensors-6": {
+    "parameters": "x_1,\\ldots,x_4\\in\\mathbb R^2",
+    "notation": "\\(x_{5}\\)=(.5,.3) and \\(x_{6}\\)=(.3,.7) are anchors; A is the observed network and d observed distances.",
+    "data": "The network and distance array from source Example 3; R=.3 and measurement SD .02.",
+    "model": [
+      "r_{ij}=\\|x_i-x_j\\|",
+      "L(A,d\\mid x)=p(A\\mid x,R=0.3)\\prod_{(i,j):A_{ij}=1}p(d_{ij}\\mid r_{ij},\\sigma=0.02)"
+    ],
+    "prior": [
+      "x_{ik}\\overset{\\mathrm{ind}}\\sim\\mathcal N(0,100)"
+    ],
+    "target": [
+      "\\pi(x\\mid A,d)\\propto L(A,d\\mid x)\\prod_{i=1}^4\\mathcal N_2(x_i;0,100I_2)"
+    ],
+    "scope": "The source edge-detection and range likelihoods, including observed nonedges, must be retained; a range-only Gaussian likelihood would omit information."
+  },
+  "herbst-smets-wouters-diffuse": {
+    "parameters": "\\theta\\in\\Theta_{\\rm diffuse},\\quad x_{1:T}",
+    "notation": "\\(\\theta\\) denotes free Smets–Wouters parameters and x the solved latent state.",
+    "data": "156 quarterly rows, seven observables; source t0=4.",
+    "model": [
+      "x_t=A(\\theta)x_{t-1}+B(\\theta)\\epsilon_t,\\quad y_t=C(\\theta)x_t+d(\\theta)+\\nu_t"
+    ],
+    "prior": [
+      "p(\\theta)=p_{\\rm diffuse}(\\theta)"
+    ],
+    "target": [
+      "\\pi(\\theta\\mid y)\\propto\\left[\\int p(y,x\\mid\\theta)\\,dx\\right]p_{\\rm diffuse}(\\theta)"
+    ],
+    "scope": "Full equilibrium equations, solution selection, initial-state and measurement conventions and the diffuse prior table remain source-defined. The baseline-prior model is not the same target."
+  },
+  "smith-stringer-creek-pdm": {
+    "parameters": "\\theta_{\\rm hydrology}\\in\\mathbb R^9,\\quad\\eta",
+    "notation": "\\(\\theta\\) controls the PDM rainfall/runoff and snowmelt model; \\(\\eta\\) denotes inferential error parameters.",
+    "data": "12-hour meteorological forcings and outlet discharge for the 555 ha Stringer Creek watershed.",
+    "model": [
+      "\\widehat Q=F_{\\rm PDM}(\\theta;\\text{forcing})",
+      "L(Q\\mid\\theta,\\eta)=p_\\eta(Q-\\widehat Q)"
+    ],
+    "prior": [
+      "p(\\theta,\\eta)=p_{\\rm source}(\\theta,\\eta)"
+    ],
+    "target": [
+      "\\pi(\\theta,\\eta\\mid Q)\\propto L(Q\\mid\\theta,\\eta)p(\\theta,\\eta)"
+    ],
+    "scope": "The source discusses ten inferential parameters, whereas nine are hydrologic. Error law, initial storage, parameter bounds and priors must be fixed; the simulator alone is not a posterior."
+  },
+  "entity-multilink": {
+    "parameters": "\\mathcal P\\text{ a partition of 730 records},\\quad\\eta",
+    "notation": "Each block represents a person/entity, with at most one record from each file; \\(\\eta\\) are comparison-model parameters.",
+    "data": "Three no-duplicate-within-file synthetic record sets; source no_dup_data and comparison bins.",
+    "model": [
+      "\\mathcal F=\\{\\mathcal P:\\text{no block contains two records from the same file}\\}",
+      "L(C\\mid\\mathcal P,\\eta)=p_{\\rm comparison}(C\\mid\\mathcal P,\\eta)"
+    ],
+    "prior": [
+      "p(\\mathcal P,\\eta)=p_{\\rm multilink}(\\mathcal P,\\eta)\\mathbf1_{\\mathcal F}(\\mathcal P)"
+    ],
+    "target": [
+      "\\pi(\\mathcal P,\\eta\\mid C)\\propto L(C\\mid\\mathcal P,\\eta)p(\\mathcal P,\\eta)"
+    ],
+    "scope": "The overlap prior, match/nonmatch comparison probabilities and missingness treatment follow supplement C.1–C.4; independent pairwise links would not enforce the partition constraints."
+  },
+  "zanella-correlated-bvs-100": {
+    "parameters": "\\gamma\\in\\{0,1\\}^{100}",
+    "notation": "\\(\\gamma\\) selects regression columns X\\(\\gamma\\); \\(\\beta\\)\\(\\gamma\\) are their coefficients and \\(\\sigma^{2}\\) the residual scale.",
+    "data": "Scenario 1, n=p=100 with first-two-predictor correlation .99; exact paper dataset/seed not retained.",
+    "model": [
+      "y\\mid\\beta_\\gamma,\\sigma^2,\\gamma\\sim\\mathcal N(X_\\gamma\\beta_\\gamma,\\sigma^2I)"
+    ],
+    "prior": [
+      "\\beta_\\gamma\\mid\\sigma^2,\\gamma\\sim\\mathcal N\\!\\left(0,1000\\sigma^2(X_\\gamma^TX_\\gamma)^{-1}\\right)",
+      "\\gamma_j\\overset{\\mathrm{iid}}\\sim\\operatorname{Bernoulli}(0.05)"
+    ],
+    "target": [
+      "\\Pr(\\gamma\\mid y,X)\\propto p(\\gamma)\\int p(y\\mid\\beta_\\gamma,\\sigma^2,\\gamma)p(\\beta_\\gamma\\mid\\sigma^2,\\gamma)p(\\sigma^2)\\,d\\beta_\\gamma\\,d\\sigma^2"
+    ],
+    "scope": "The variance prior, intercept/centering treatment and rank-deficient-model convention still need the source. The separately seeded realization is not a numerical reproduction of Fig. 4."
+  },
+  "kastner-two-factor-stochastic-volatility": {
+    "parameters": "\\Lambda\\in\\mathbb R^{10\\times2},\\quad f_t\\in\\mathbb R^2,\\quad h_t\\in\\mathbb R^{12}",
+    "notation": "\\(\\Lambda\\) are factor loadings; f latent factors; h log idiosyncratic and factor variances.",
+    "data": "Ten synthetic series over 1000 times, representative source seed 1.",
+    "model": [
+      "y_t=\\Lambda f_t+\\epsilon_t",
+      "\\epsilon_t\\sim\\mathcal N_{10}(0,\\operatorname{diag}(e^{h_{1:10,t}}))",
+      "f_t\\sim\\mathcal N_2(0,\\operatorname{diag}(e^{h_{11:12,t}}))",
+      "h_{it}=\\mu_i+\\phi_i(h_{i,t-1}-\\mu_i)+\\sigma_i\\eta_{it}"
+    ],
+    "prior": [
+      "p(\\Lambda,\\mu,\\phi,\\sigma)=p_{\\rm source}(\\Lambda,\\mu,\\phi,\\sigma)"
+    ],
+    "target": [
+      "\\pi(\\Lambda,f,h,\\theta\\mid y)\\propto p(y\\mid\\Lambda,f,h)p(f\\mid h)p(h\\mid\\theta)p(\\Lambda,\\theta)"
+    ],
+    "scope": "Triangular loading constraints, scale identification, stationary initial laws and paper-era priors must match the source. Sign transformations can leave the likelihood invariant."
+  },
+  "meadows-araisi-intcal20": {
+    "parameters": "n\\in\\mathcal T\\subset\\mathbb Z",
+    "notation": "n is final-ring calendar year; \\(g_{i}\\) is known ring offset for block i; C maps calendar dates to radiocarbon expectations.",
+    "data": "Twenty measurements before the Model 1 manual exclusions, fixed spruce ring gaps, IntCal20.",
+    "model": [
+      "t_i=n-g_i",
+      "L(n)=p_{\\rm calibration}(y_{\\rm retained}\\mid\\{t_i\\},\\mathrm{IntCal20})"
+    ],
+    "prior": [
+      "p(n)=p_{\\rm chronology}(n)"
+    ],
+    "target": [
+      "\\Pr(n\\mid y)\\propto L(n)p(n)"
+    ],
+    "scope": "Exact block averaging, calibration uncertainty, final-year support/prior and excluded measurements must follow the published chronology. The fixed gaps are observations, not independently sampled ages."
+  }
+}
