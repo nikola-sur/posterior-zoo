@@ -1,0 +1,158 @@
+{
+  "latin-square-order-three/sample.py": {
+    "outputs": "Nine cells L_0_0,\u2026,L_2_2, symbols 0\u20132, row-major order.",
+    "method": "Independent uniform draws from all 12 enumerated valid labeled squares.",
+    "setup": "Python 3.11+; standard library only.",
+    "note": "Direct independent sampling from this finite catalogue instance; not a local-MCMC mixing benchmark."
+  },
+  "latin-square-order-three/sample.jl": {
+    "outputs": "Nine cells L_0_0,\u2026,L_2_2, symbols 0\u20132, row-major order.",
+    "method": "Independent uniform draws from all 12 enumerated valid labeled squares.",
+    "setup": "Julia 1.10+; standard libraries only.",
+    "note": "Direct independent sampling from this finite catalogue instance; not a local-MCMC mixing benchmark."
+  },
+  "aoki-forbidden-diagonal/sample.py": {
+    "outputs": "Nine cell counts n_0_0,\u2026,n_2_2, row-major order.",
+    "method": "Independent uniform draws from both admissible contingency tables.",
+    "setup": "Python 3.11+; standard library only.",
+    "note": "Direct independent sampling from this finite catalogue instance; not a local-MCMC mixing benchmark."
+  },
+  "aoki-forbidden-diagonal/sample.jl": {
+    "outputs": "Nine cell counts n_0_0,\u2026,n_2_2, row-major order.",
+    "method": "Independent uniform draws from both admissible contingency tables.",
+    "setup": "Julia 1.10+; standard libraries only.",
+    "note": "Direct independent sampling from this finite catalogue instance; not a local-MCMC mixing benchmark."
+  },
+  "hexagon-matchings/sample.py": {
+    "outputs": "One 0/1 indicator for each of 36 graph edges; labels identify the endpoints.",
+    "method": "Independent uniform draws from all 463 perfect or near-perfect matchings.",
+    "setup": "Python 3.11+; standard library only.",
+    "note": "Direct independent sampling from this finite catalogue instance; not a local-MCMC mixing benchmark."
+  },
+  "hexagon-matchings/sample.jl": {
+    "outputs": "One 0/1 indicator for each of 36 graph edges; labels identify the endpoints.",
+    "method": "Independent uniform draws from all 463 perfect or near-perfect matchings.",
+    "setup": "Julia 1.10+; standard libraries only.",
+    "note": "Direct independent sampling from this finite catalogue instance; not a local-MCMC mixing benchmark."
+  },
+  "quadrangulation-orientations/sample.py": {
+    "outputs": "58 edge direction indicators: reverse_a_to_b=0 means a\u2192b, 1 means b\u2192a.",
+    "method": "Independent uniform draws from all 243 degree-constrained Q6 orientations.",
+    "setup": "Python 3.11+; standard library only.",
+    "note": "Direct independent sampling from this finite catalogue instance; not a local-MCMC mixing benchmark."
+  },
+  "quadrangulation-orientations/sample.jl": {
+    "outputs": "58 edge direction indicators: reverse_a_to_b=0 means a\u2192b, 1 means b\u2192a.",
+    "method": "Independent uniform draws from all 243 degree-constrained Q6 orientations.",
+    "setup": "Julia 1.10+; standard libraries only.",
+    "note": "Direct independent sampling from this finite catalogue instance; not a local-MCMC mixing benchmark."
+  },
+  "lattice-triangulations/sample.py": {
+    "outputs": "25 pairs of endpoint heights defining every cross-strip edge; boundary edges are fixed.",
+    "method": "Independent exact-integer backward sampling of 1\u00d712 triangulations with weight 2^total Manhattan length.",
+    "setup": "Python 3.11+; standard library only.",
+    "note": "Direct independent sampling from this finite catalogue instance; not a local-MCMC mixing benchmark."
+  },
+  "lattice-triangulations/sample.jl": {
+    "outputs": "25 pairs of endpoint heights defining every cross-strip edge; boundary edges are fixed.",
+    "method": "Independent exact-integer backward sampling of 1\u00d712 triangulations with weight 2^total Manhattan length.",
+    "setup": "Julia 1.10+; standard libraries only.",
+    "note": "Direct independent sampling from this finite catalogue instance; not a local-MCMC mixing benchmark."
+  },
+  "echard-four-branch-failure/sample.py": {
+    "outputs": "Physical coordinates x1,x2 and rotated coordinates u,v.",
+    "method": "Independent rejection sampling from standard bivariate normals conditional on four-branch failure.",
+    "setup": "Python 3.11+; standard library only.",
+    "note": "Direct independent conditional draws; rare-event rejection increases runtime. No warmup is needed."
+  },
+  "echard-four-branch-failure/sample.jl": {
+    "outputs": "Physical coordinates x1,x2 and rotated coordinates u,v.",
+    "method": "Independent rejection sampling from standard bivariate normals conditional on four-branch failure.",
+    "setup": "Julia 1.10+; standard libraries only.",
+    "note": "Direct independent conditional draws; rare-event rejection increases runtime. No warmup is needed."
+  },
+  "fernandez-nuclear-family-35/sample.py": {
+    "outputs": "Maternal, paternal and untyped-child genotypes as allele-A counts (0=aa, 1=Aa, 2=AA).",
+    "method": "Independent draws from the full nuclear-family genotype posterior using exact integer weights.",
+    "setup": "Python 3.11+; standard library only.",
+    "note": "Direct independent sampling; not a local-MCMC mixing benchmark."
+  },
+  "fernandez-nuclear-family-35/sample.jl": {
+    "outputs": "Maternal, paternal and untyped-child genotypes as allele-A counts (0=aa, 1=Aa, 2=AA).",
+    "method": "Independent draws from the full nuclear-family genotype posterior using exact integer weights.",
+    "setup": "Julia 1.10+; standard libraries only.",
+    "note": "Direct independent sampling; not a local-MCMC mixing benchmark."
+  },
+  "jpda-five-by-sixteen/sample.py": {
+    "outputs": "All five target assignments: 0 is missed, 1\u201316 index the embedded observation coordinates.",
+    "method": "Independent full joint assignments via weighted suffix dynamic programming.",
+    "setup": "Python 3.11+; standard library only.",
+    "note": "Direct independent sampling; not a local-MCMC mixing benchmark. Finite weights are evaluated in floating-point arithmetic."
+  },
+  "jpda-five-by-sixteen/sample.jl": {
+    "outputs": "All five target assignments: 0 is missed, 1\u201316 index the embedded observation coordinates.",
+    "method": "Independent full joint assignments via weighted suffix dynamic programming.",
+    "setup": "Julia 1.10+; standard libraries only.",
+    "note": "Direct independent sampling; not a local-MCMC mixing benchmark. Finite weights are evaluated in floating-point arithmetic."
+  },
+  "edge-triangle-seven/sample.py": {
+    "outputs": "All 21 upper-triangular adjacency indicators for the labeled graph.",
+    "method": "Independent finite-support draws from the seven-vertex edge\u2013triangle ERGM.",
+    "setup": "Python 3.11+; standard library only.",
+    "note": "Direct independent sampling; not a local-MCMC mixing benchmark. Finite weights are evaluated in floating-point arithmetic. Startup enumerates about two million graphs and uses tens of megabytes of memory."
+  },
+  "edge-triangle-seven/sample.jl": {
+    "outputs": "All 21 upper-triangular adjacency indicators for the labeled graph.",
+    "method": "Independent finite-support draws from the seven-vertex edge\u2013triangle ERGM.",
+    "setup": "Julia 1.10+; standard libraries only.",
+    "note": "Direct independent sampling; not a local-MCMC mixing benchmark. Finite weights are evaluated in floating-point arithmetic. Startup enumerates about two million graphs and uses tens of megabytes of memory."
+  },
+  "schofield-band-errors-three/sample.py": {
+    "outputs": "All 21 latent-history counts, with explicit history labels in CSV headers.",
+    "method": "Independent uniform draws from all 120 admissible latent-history configurations.",
+    "setup": "Python 3.11+; standard library only.",
+    "note": "Direct independent uniform draws; not a local-MCMC mixing benchmark."
+  },
+  "schofield-band-errors-three/sample.jl": {
+    "outputs": "All 21 latent-history counts, with explicit history labels in CSV headers.",
+    "method": "Independent uniform draws from all 120 admissible latent-history configurations.",
+    "setup": "Julia 1.10+; standard libraries only.",
+    "note": "Direct independent uniform draws; not a local-MCMC mixing benchmark."
+  },
+  "physics-layden-10/sample.py": {
+    "outputs": "All ten physical spins, each -1 or +1.",
+    "method": "Independent full-state draws from the enumerated ten-spin Ising target.",
+    "setup": "Python 3.11+; standard library only.",
+    "note": "Direct independent sampling; finite weights use floating-point arithmetic. Eight-decimal coefficients attributed to David Layden, Zenodo v1, CC BY 4.0; license and changes in script/readme."
+  },
+  "physics-layden-10/sample.jl": {
+    "outputs": "All ten physical spins, each -1 or +1.",
+    "method": "Independent full-state draws from the enumerated ten-spin Ising target.",
+    "setup": "Julia 1.10+; standard libraries only.",
+    "note": "Direct independent sampling; finite weights use floating-point arithmetic. Eight-decimal coefficients attributed to David Layden, Zenodo v1, CC BY 4.0; license and changes in script/readme."
+  },
+  "physics-potts-cw4/sample.py": {
+    "outputs": "Four color counts followed by colors at all 576 labeled sites.",
+    "method": "Independent Potts configurations via log-space count dynamic programming and uniform random placement.",
+    "setup": "Python 3.11+; standard library only.",
+    "note": "Direct independent sampling; finite weights use floating-point arithmetic."
+  },
+  "physics-potts-cw4/sample.jl": {
+    "outputs": "Four color counts followed by colors at all 576 labeled sites.",
+    "method": "Independent Potts configurations via log-space count dynamic programming and uniform random placement.",
+    "setup": "Julia 1.10+; standard libraries only.",
+    "note": "Direct independent sampling; finite weights use floating-point arithmetic."
+  },
+  "kou-hp20-square/sample.py": {
+    "outputs": "All 20 bead positions x_1,y_1,...,x_20,y_20; origin and first eastward bond fixed.",
+    "method": "Pivot Metropolis MCMC at temperature 0.5.",
+    "setup": "Python 3.11+; standard library only.",
+    "note": "Correlated MCMC configurations. Defaults discard 10,000 warmup proposals and retain one state per 100 proposals; neither setting guarantees convergence. Reflections remain separate. Check multiple chains and mixing."
+  },
+  "kou-hp20-square/sample.jl": {
+    "outputs": "All 20 bead positions x_1,y_1,...,x_20,y_20; origin and first eastward bond fixed.",
+    "method": "Pivot Metropolis MCMC at temperature 0.5.",
+    "setup": "Julia 1.10+; standard libraries only.",
+    "note": "Correlated MCMC configurations. Defaults discard 10,000 warmup proposals and retain one state per 100 proposals; neither setting guarantees convergence. Reflections remain separate. Check multiple chains and mixing."
+  }
+}

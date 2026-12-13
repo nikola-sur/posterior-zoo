@@ -11,8 +11,7 @@
       "\\pi(x)\\propto\\exp\\!\\left[-\\frac{r-10-6\\cos(6\\theta)}2\\right]",
       "p(r)=\\frac r4e^{-r/2},\\quad r\\ge0"
     ],
-    "scope": "This is the linear-radius kernel in the pinned implementation. The factor r belongs to the polar-coordinate density, not the Cartesian density.",
-    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance."
+    "scope": "This is the linear-radius kernel in the pinned implementation. The factor r belongs to the polar-coordinate density, not the Cartesian density."
   },
   "neal-funnel-ten": {
     "parameters": "(v,x_1,\\ldots,x_9)\\in\\mathbb R^{10}",
@@ -27,8 +26,7 @@
       "\\log\\pi(v,x)=-\\frac{v^2}{18}-\\frac{9v}{2}-\\frac{e^{-v}}2\\sum_{i=1}^9x_i^2+C",
       "\\Pr(v<-5)=\\Phi(-5/3)\\approx0.04779035"
     ],
-    "scope": "Independent draws use \\(v=3z_0\\) and \\(x_i=e^{v/2}z_i\\), where \\(z_0,\\ldots,z_9\\) are independent standard normals. The figure projects draws onto \\((v,x_1)\\); it is not a conditional slice.",
-    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance. Its first element is \\(v\\); elements 2–10 are the nine local coordinates."
+    "scope": "Independent draws use \\(v=3z_0\\) and \\(x_i=e^{v/2}z_i\\), where \\(z_0,\\ldots,z_9\\) are independent standard normals. The figure projects draws onto \\((v,x_1)\\); it is not a conditional slice."
   },
   "multinest-two-shells-10d": {
     "parameters": "x\\in[-6,6]^{10}",
@@ -44,8 +42,7 @@
     "target": [
       "\\pi(x)=Z^{-1}L(x)\\mathbf1_{[-6,6]^{10}}(x)"
     ],
-    "scope": "The radial Gaussian prefactor does not normalize the ten-dimensional shell. Radial integration includes the \\(r^{9}\\) volume factor.",
-    "implementation": "The Stan parameter is an unconstrained vector \\(z\\). The code maps it to the physical coordinates using \\(x_i=\\ell_i+(h_i-\\ell_i)\\operatorname{logit}^{-1}(z_i)\\), with the box limits in the data file, and adds the log absolute Jacobian. The equations above describe the density in physical coordinates, before this transformation."
+    "scope": "The radial Gaussian prefactor does not normalize the ten-dimensional shell. Radial integration includes the \\(r^{9}\\) volume factor."
   },
   "sbibm-two-moons-01": {
     "parameters": "\\theta\\in[-1,1]^2",
@@ -140,8 +137,7 @@
     "target": [
       "\\log\\pi(x)=\\operatorname{logsumexp}_k[-50\\|x-\\mu_k\\|^2]+C"
     ],
-    "scope": "",
-    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance."
+    "scope": ""
   },
   "pavliotis-square-difference-42297": {
     "parameters": "\\theta=(\\theta_1,\\theta_2)\\in\\mathbb R^2",
@@ -157,8 +153,7 @@
     "target": [
       "\\log\\pi(\\theta\\mid y)=-\\tfrac12(\\theta_1^2+\\theta_2^2)-\\tfrac12[y-(\\theta_1-\\theta_2)^2]^2+C"
     ],
-    "scope": "",
-    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance."
+    "scope": ""
   },
   "physics-potts-cw4": {
     "parameters": "k\\in\\mathbb Z_{\\ge0}^4,\\quad\\sum_{r=1}^4 k_r=576",
@@ -171,8 +166,7 @@
     "target": [
       "\\Pr(k)=\\frac{w(k)}{\\sum_{j:\\sum j_r=576}w(j)}"
     ],
-    "scope": "This is the exact count marginal of the complete-graph Potts law, not its continuous auxiliary-field representation.",
-    "implementation": "The Stan vector \\(z\\in\\mathbb R^3\\) is an auxiliary field, not the four color counts. Write \\(a=\\sqrt{2\\beta/(N-1)}Qz\\). Its log density is \\(-\\|z\\|^2/2+N\\log(\\sum_r e^{a_r}/4)\\). Conditional on the field, \\(k\\sim\\operatorname{Multinomial}(N,\\operatorname{softmax}(a))\\). The supplied matrix obeys \\(QQ^T=I_4-\\mathbf1\\mathbf1^T/4\\); Gaussian integration gives the count law above, up to a constant independent of counts."
+    "scope": "This is the exact count marginal of the complete-graph Potts law, not its continuous auxiliary-field representation."
   },
   "archaeology-turin-linen": {
     "parameters": "t\\in\\{1,\\ldots,1950\\}",
@@ -218,8 +212,7 @@
     "target": [
       "\\pi(\\mu,\\tau,\\theta\\mid y)\\propto\\prod_{j=1}^8\\mathcal N(y_j;\\theta_j,\\sigma_j^2)\\mathcal N(\\theta_j;\\mu,\\tau^2)\\,p(\\mu)p(\\tau)"
     ],
-    "scope": "The displayed target uses physical \\(\\tau>0\\). An implementation sampling \\(u=\\log\\tau\\) must include the Jacobian \\(d\\tau/du=e^u\\).",
-    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance. Here the code vector is \\((\\mu,\\log\\tau,\\theta_1,\\ldots,\\theta_8)\\). The added x[2] term is the log-scale Jacobian; the −8*x[2] term comes from the eight Gaussian group effects."
+    "scope": "The displayed target uses physical \\(\\tau>0\\). An implementation sampling \\(u=\\log\\tau\\) must include the Jacobian \\(d\\tau/du=e^u\\)."
   },
   "fab-manywell-32": {
     "parameters": "(x_1,y_1,\\ldots,x_{16},y_{16})\\in\\mathbb R^{32}",
@@ -232,8 +225,7 @@
     "target": [
       "Z=\\left[\\sqrt{2\\pi}\\int_{-\\infty}^{\\infty}e^{-u^4+6u^2+0.5u}\\,du\\right]^{16}"
     ],
-    "scope": "",
-    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance. The vector interleaves the pairs: \\(z_{2j-1}=x_j\\) and \\(z_{2j}=y_j\\)."
+    "scope": ""
   },
   "ardizzone-red-conditional": {
     "parameters": "x\\in\\mathbb R^2",
@@ -246,8 +238,7 @@
     "target": [
       "\\pi(x)=p(x\\mid c=\\mathrm{red})"
     ],
-    "scope": "This is the explicit conditional Gaussian mixture; no additional observation likelihood is multiplied into it.",
-    "implementation": "The Stan vector \\(z=x\\) is the two-dimensional position. Equal mixture weights and common Gaussian normalizers are constant in position and are omitted from target."
+    "scope": "This is the explicit conditional Gaussian mixture; no additional observation likelihood is multiplied into it."
   },
   "multinest-eggbox": {
     "parameters": "\\theta\\in[0,10\\pi]^2",
@@ -262,8 +253,7 @@
     "target": [
       "\\pi(\\theta)\\propto e^{[2+\\cos(\\theta_1/2)\\cos(\\theta_2/2)]^5}\\mathbf1_{[0,10\\pi]^2}(\\theta)"
     ],
-    "scope": "The fifth power is the log likelihood, not the likelihood itself.",
-    "implementation": "The Stan parameter is an unconstrained vector \\(z\\). The code maps it to the physical coordinates using \\(x_i=\\ell_i+(h_i-\\ell_i)\\operatorname{logit}^{-1}(z_i)\\), with the box limits in the data file, and adds the log absolute Jacobian. The equations above describe the density in physical coordinates, before this transformation."
+    "scope": "The fifth power is the log likelihood, not the likelihood itself."
   },
   "physics-layden-10": {
     "parameters": "s\\in\\{-1,+1\\}^{10}",
@@ -276,8 +266,7 @@
     "target": [
       "\\Pr(s)=\\frac{e^{-E(s)/0.1}}{\\sum_{u\\in\\{-1,+1\\}^{10}}e^{-E(u)/0.1}}"
     ],
-    "scope": "The frozen coefficients are supplied in the figure-value download. Bit 0 denotes spin +1; reversing energy signs changes the target.",
-    "implementation": "The Stan vector \\(z\\in\\mathbb R^{10}\\) is an auxiliary Gaussian field, not ten spins. Its log density is \\(-\\|z\\|^2/2+\\sum_i\\log[2\\cosh(b_i+(Lz)_i)]\\). Given a field draw, spins are independent with \\(\\Pr(s_i=+1\\mid z)=\\operatorname{logit}^{-1}(2[b_i+(Lz)_i])\\). Integrating out the field gives spin weights proportional to \\(\\exp(b^Ts+\\|L^Ts\\|^2/2)\\); the supplied coefficients encode the stated energy, up to a constant diagonal shift."
+    "scope": "The frozen coefficients are supplied in the figure-value download. Bit 0 denotes spin +1; reversing energy signs changes the target."
   },
   "polychord-rosenbrock-4": {
     "parameters": "x\\in[-5,5]^4",
@@ -292,8 +281,7 @@
     "target": [
       "\\pi(x)\\propto L(x)\\mathbf1_{[-5,5]^4}(x)"
     ],
-    "scope": "",
-    "implementation": "The Stan parameter is an unconstrained vector \\(z\\). The code maps it to the physical coordinates using \\(x_i=\\ell_i+(h_i-\\ell_i)\\operatorname{logit}^{-1}(z_i)\\), with the box limits in the data file, and adds the log absolute Jacobian. The equations above describe the density in physical coordinates, before this transformation."
+    "scope": ""
   },
   "tak-q0957-usno": {
     "parameters": "\\theta=(\\Delta,\\beta,\\mu,\\sigma^2,\\tau),\\quad\\sigma^2,\\tau>0",
@@ -324,8 +312,7 @@
     "target": [
       "\\pi(x)\\propto L(x)\\mathbf1_{[-5.12,5.12]^2}(x)"
     ],
-    "scope": "",
-    "implementation": "The Stan parameter is an unconstrained vector \\(z\\). The code maps it to the physical coordinates using \\(x_i=\\ell_i+(h_i-\\ell_i)\\operatorname{logit}^{-1}(z_i)\\), with the box limits in the data file, and adds the log absolute Jacobian. The equations above describe the density in physical coordinates, before this transformation."
+    "scope": ""
   },
   "sbibm-slcp-01": {
     "parameters": "\\theta\\in[-3,3]^5",
@@ -372,8 +359,7 @@
     "target": [
       "\\Pr(L)=\\frac1{12}\\mathbf1_{\\mathcal L_3}(L)"
     ],
-    "scope": "",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+    "scope": ""
   },
   "richardson-green-galaxy82": {
     "parameters": "K\\in\\mathbb N,\\quad w\\in\\Delta_{K-1},\\quad\\mu\\in\\mathbb R^K,\\quad\\sigma_j^2>0",
@@ -402,8 +388,7 @@
     "target": [
       "\\pi(\\phi)=Z^{-1}e^{-S(\\phi)}"
     ],
-    "scope": "",
-    "implementation": "The Stan vector stores one real field value per site. The right and up arrays in the supplied data encode periodic neighbors; each positive-direction bond is counted once."
+    "scope": ""
   },
   "gl229-kp": {
     "parameters": "\\theta=(\\theta_{\\rm orbit},c,j_1,\\ldots,j_5)",
@@ -448,8 +433,7 @@
     "target": [
       "\\pi(\\mu\\mid y)\\propto\\prod_{i=1}^{100}[1+(y_i-\\mu)^2]^{-1}"
     ],
-    "scope": "The location prior is improper Lebesgue measure; the resulting posterior for these observations is proper. This is not inference on mixture membership.",
-    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance."
+    "scope": "The location prior is improper Lebesgue measure; the resulting posterior for these observations is proper. This is not inference on mixture membership."
   },
   "green-coal-mining-changepoints": {
     "parameters": "K\\ge0,\\quad0<t_1<\\cdots<t_K<T,\\quad\\lambda_j>0",
@@ -480,8 +464,7 @@
     "target": [
       "\\Pr(r)\\propto e^{2C(r)}\\mathbf1_{\\{r\\text{ self-avoiding}\\}}"
     ],
-    "scope": "Sequence HPHPPHHPHPPHPHHPPHPH. Reflections remain separate configurations.",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+    "scope": "Sequence HPHPPHHPHPPHPHHPPHPH. Reflections remain separate configurations."
   },
   "dabg-gmm16-a525": {
     "parameters": "x\\in\\mathbb R^{16}",
@@ -494,8 +477,7 @@
     "target": [
       "\\pi(x)=\\tfrac23\\mathcal N_{16}(x;\\mu_-,D_-)+\\tfrac13\\mathcal N_{16}(x;\\mu_+,D_+)"
     ],
-    "scope": "",
-    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance."
+    "scope": ""
   },
   "echard-four-branch-failure": {
     "parameters": "x\\in\\mathbb R^2",
@@ -512,8 +494,7 @@
       "\\pi(x\\mid F)=\\frac{\\mathcal N_2(x;0,I_2)\\mathbf1_F(x)}{\\Pr(F)}",
       "\\pi_z(z\\mid F)\\propto\\exp\\!\\left[-\\tfrac12(z_1^2+z_2^2)\\right]\\mathbf1\\!\\left\\{|z_2|\\ge3\\;\\text{or}\\;|z_1|\\ge3+0.2z_2^2\\right\\}"
     ],
-    "scope": "The code uses z[1] = U and z[2] = V, not the original inputs. This orthogonal transformation has absolute Jacobian determinant one and preserves the squared norm, so the standard Gaussian log density has the same form in either coordinate system. Recover the original inputs using \\(x_1=(U+V)/\\sqrt2\\) and \\(x_2=(U-V)/\\sqrt2\\). The figure also uses rotated coordinates. This instance has D = 2; hard support can make ordinary HMC exploration difficult.",
-    "implementation": "The Stan vector is \\(z=(U,V)\\). The downloadable code includes the forward and inverse coordinate maps and enforces D = 2."
+    "scope": "The code uses z[1] = U and z[2] = V, not the original inputs. This orthogonal transformation has absolute Jacobian determinant one and preserves the squared norm, so the standard Gaussian log density has the same form in either coordinate system. Recover the original inputs using \\(x_1=(U+V)/\\sqrt2\\) and \\(x_2=(U-V)/\\sqrt2\\). The figure also uses rotated coordinates. This instance has D = 2; hard support can make ordinary HMC exploration difficult."
   },
   "dnest-spike-slab-20": {
     "parameters": "x\\in[-0.5,0.5]^{20}",
@@ -528,8 +509,7 @@
     "target": [
       "\\pi(x)\\propto L(x)\\mathbf1_{[-0.5,0.5]^{20}}(x)"
     ],
-    "scope": "These are normalized Gaussian component densities; omitting their scale normalizers changes relative weights.",
-    "implementation": "The Stan parameter is an unconstrained vector \\(z\\). The code maps it to the physical coordinates using \\(x_i=\\ell_i+(h_i-\\ell_i)\\operatorname{logit}^{-1}(z_i)\\), with the box limits in the data file, and adds the log absolute Jacobian. The equations above describe the density in physical coordinates, before this transformation."
+    "scope": "These are normalized Gaussian component densities; omitting their scale normalizers changes relative weights."
   },
   "brewer-galaxyfield47": {
     "parameters": "0\\le N\\le100,\\quad\\theta_j\\in\\Theta_{\\rm galaxy},\\quad\\sigma>0",
@@ -631,8 +611,7 @@
     "target": [
       "\\Pr(n)=|\\mathcal F|^{-1}\\mathbf1_{\\mathcal F}(n)"
     ],
-    "scope": "The latent-history ordering and constraint matrices must match the paper’s three-occasion construction. This is uniform on configurations, not a multinomial weighting of counts.",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+    "scope": "The latent-history ordering and constraint matrices must match the paper’s three-occasion construction. This is uniform on configurations, not a multinomial weighting of counts."
   },
   "chem-trypsin-benzamidine": {
     "parameters": "q\\in\\mathcal C",
@@ -954,8 +933,7 @@
       "\\Pr(G)=Z^{-1}\\exp\\!\\left[\\frac{-40E(G)+24T(G)}7\\right]",
       "Z=\\sum_{G\\in\\mathcal G_7}\\exp[(-40E(G)+24T(G))/7]"
     ],
-    "scope": "All 2²¹ adjacency configurations are in the support. Empty and complete graphs have equal unnormalized weight one.",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+    "scope": "All 2²¹ adjacency configurations are in the support. Empty and complete graphs have equal unnormalized weight one."
   },
   "physics-dipolar-spin-ice": {
     "parameters": "s\\in\\{-1,+1\\}^{1024}",
@@ -1980,8 +1958,7 @@
       "\\Pr(n\\mid\\text{margins})\\propto\\frac{\\mathbf1_{\\mathcal F}(n)}{\\prod_{i,j}n_{ij}!}",
       "|\\mathcal F|=2,\\quad\\Pr(n)=1/2\\ \\ (n\\in\\mathcal F)"
     ],
-    "scope": "The two states are the two derangement permutation matrices. No ordinary 2×2 table move connects them without using a forbidden diagonal cell.",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+    "scope": "The two states are the two derangement permutation matrices. No ordinary 2×2 table move connects them without using a forbidden diagonal cell."
   },
   "wildlife-moss-frog-calls": {
     "parameters": "z_{is}\\in\\{0,1\\},\\quad r_{is}\\in\\mathcal S,\\quad c_k,\\eta",
@@ -2052,8 +2029,7 @@
     "target": [
       "\\Pr(M)=\\frac1{463}\\mathbf1_{\\mathcal M}(M)"
     ],
-    "scope": "All perfect and near-perfect matchings have equal mass. There are 1 perfect, 32 endpoint-hole and 430 other-hole states. The exact edge list is part of the source reconstruction; the Stan file only normalizes supplied counts.",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+    "scope": "All perfect and near-perfect matchings have equal mass. There are 1 perfect, 32 endpoint-hole and 430 other-hole states. The exact edge list is part of the source reconstruction; the Stan file only normalizes supplied counts."
   },
   "quadrangulation-orientations": {
     "parameters": "o:E(Q_6)\\to\\{\\rightarrow,\\leftarrow\\}",
@@ -2066,8 +2042,7 @@
     "target": [
       "\\Pr(o)=\\frac1{243}\\mathbf1_{\\mathcal O}(o)"
     ],
-    "scope": "The exact \\(Q_{6}\\) edge list, embedding and outer-vertex degree convention are essential. The two outer sectors contain 121 orientations each and the central sector one; this is a finite member of the paper’s family.",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+    "scope": "The exact \\(Q_{6}\\) edge list, embedding and outer-vertex degree convention are essential. The two outer sectors contain 121 orientations each and the central sector one; this is a finite member of the paper’s family."
   },
   "lattice-triangulations": {
     "parameters": "T\\in\\mathcal T_{1\\times12}",
@@ -2080,8 +2055,7 @@
     "target": [
       "\\Pr(T)=\\frac{2^{\\ell(T)}}{\\sum_{S\\in\\mathcal T_{1\\times12}}2^{\\ell(S)}}"
     ],
-    "scope": "Fixed boundary-edge lengths cancel in normalization. The exact finite count is 2704156; the length-favoring law is not uniform over triangulations.",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+    "scope": "Fixed boundary-edge lengths cancel in normalization. The exact finite count is 2704156; the length-favoring law is not uniform over triangulations."
   },
   "lj38-canonical": {
     "parameters": "r_1,\\ldots,r_{38}\\in\\mathbb R^3",
@@ -2139,8 +2113,7 @@
     "target": [
       "\\Pr(a\\mid y)=Z^{-1}\\mathbf1_{\\{a\\text{ injective on positive assignments}\\}}\\prod_{i=1}^5q_i(a_i)"
     ],
-    "scope": "Common Poisson clutter factors cancel. The finite reconstruction uses the printed centers/observations and source gate; it has 310294 valid partial assignments.",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+    "scope": "Common Poisson clutter factors cancel. The finite reconstruction uses the printed centers/observations and source gate; it has 310294 valid partial assignments."
   },
   "neymanscott-2d-seed1": {
     "parameters": "K\\ge0,\\quad\\{\\mu_k,A_k,\\Sigma_k\\}_{k=1}^K",
@@ -2174,8 +2147,7 @@
     "target": [
       "\\Pr(m,f,u\\mid D)\\propto p(m)p(f)p(u\\mid m,f)p(AA\\mid m,f)^{17}p(Aa\\mid m,f)^{17}"
     ],
-    "scope": "Parents are independent Hardy–Weinberg founders. Summing the untyped child’s transmission probabilities gives one; the parental marginal therefore has only nine nominal states.",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry."
+    "scope": "Parents are independent Hardy–Weinberg founders. Summing the untyped child’s transmission probabilities gives one; the parental marginal therefore has only nine nominal states."
   },
   "robot-plaza1-21": {
     "parameters": "X_j\\in SE(2),\\quad\\ell_k\\in\\mathbb R^2",

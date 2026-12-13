@@ -1,0 +1,128 @@
+{
+  "ardizzone-red-conditional/sample_pymc.py": {
+    "outputs": "All 2 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "NUTS draws may remain trapped or highly correlated. Multiple initialized modes do not guarantee correct mode weights; inspect diagnostics and exploration before inference."
+  },
+  "dabg-gmm16-a525/sample_pymc.py": {
+    "outputs": "All 16 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "NUTS draws may remain trapped or highly correlated. Multiple initialized modes do not guarantee correct mode weights; inspect diagnostics and exploration before inference."
+  },
+  "dnest-spike-slab-20/sample_pymc.py": {
+    "outputs": "All 20 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "NUTS draws may remain trapped or highly correlated. Multiple initialized modes do not guarantee correct mode weights; inspect diagnostics and exploration before inference."
+  },
+  "fab-manywell-32/sample_pymc.py": {
+    "outputs": "All 32 physical target coordinates, in catalogue order. Coordinates interleave each double-well coordinate and its Gaussian partner.",
+    "method": "NUTS",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "NUTS draws may remain trapped or highly correlated. Multiple initialized modes do not guarantee correct mode weights; inspect diagnostics and exploration before inference."
+  },
+  "kou-mixture20/sample_pymc.py": {
+    "outputs": "All 2 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "NUTS draws may remain trapped or highly correlated. Multiple initialized modes do not guarantee correct mode weights; inspect diagnostics and exploration before inference."
+  },
+  "multinest-eggbox/sample_pymc.py": {
+    "outputs": "All 2 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "NUTS draws may remain trapped or highly correlated. Multiple initialized modes do not guarantee correct mode weights; inspect diagnostics and exploration before inference."
+  },
+  "multinest-two-shells-10d/sample_pymc.py": {
+    "outputs": "All 10 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "NUTS draws may remain trapped or highly correlated. Multiple initialized modes do not guarantee correct mode weights; inspect diagnostics and exploration before inference."
+  },
+  "neal-funnel-ten/sample_pymc.py": {
+    "outputs": "v and nine local coordinates x1,\u2026,x9, in the centered funnel parameterization.",
+    "method": "NUTS",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "NUTS draws may remain trapped or highly correlated. Multiple initialized modes do not guarantee correct mode weights; inspect diagnostics and exploration before inference."
+  },
+  "pavliotis-square-difference-42297/sample_pymc.py": {
+    "outputs": "All 2 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "NUTS draws may remain trapped or highly correlated. Multiple initialized modes do not guarantee correct mode weights; inspect diagnostics and exploration before inference."
+  },
+  "physics-layden-10/sample_pymc.py": {
+    "outputs": "All ten original spins (-1,+1), plus ten auxiliary Gaussian field coordinates z1,\u2026,z10.",
+    "method": "NUTS with conditional reconstruction of original discrete states",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "NUTS draws may remain trapped or highly correlated. Multiple initialized modes do not guarantee correct mode weights; inspect diagnostics and exploration before inference. Numerical coefficients are attributed to David Layden (Zenodo v1, CC BY 4.0)."
+  },
+  "physics-phi4-broken/sample_pymc.py": {
+    "outputs": "All 128 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "NUTS draws may remain trapped or highly correlated. Multiple initialized modes do not guarantee correct mode weights; inspect diagnostics and exploration before inference."
+  },
+  "physics-potts-cw4/sample_pymc.py": {
+    "outputs": "All 576 site colors (labels 1\u20134), plus the three auxiliary Gaussian field coordinates z1,\u2026,z3.",
+    "method": "NUTS with conditional reconstruction of original discrete states",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "NUTS draws may remain trapped or highly correlated. Multiple initialized modes do not guarantee correct mode weights; inspect diagnostics and exploration before inference."
+  },
+  "polychord-rastrigin/sample_pymc.py": {
+    "outputs": "All 2 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "NUTS draws may remain trapped or highly correlated. Multiple initialized modes do not guarantee correct mode weights; inspect diagnostics and exploration before inference."
+  },
+  "polychord-rosenbrock-4/sample_pymc.py": {
+    "outputs": "All 4 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "NUTS draws may remain trapped or highly correlated. Multiple initialized modes do not guarantee correct mode weights; inspect diagnostics and exploration before inference."
+  },
+  "vehtari-eight-schools-centered/sample_pymc.py": {
+    "outputs": "Population mean mu, physical scale tau>0 and eight school effects theta1,\u2026,theta8.",
+    "method": "NUTS",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "NUTS draws may remain trapped or highly correlated. Multiple initialized modes do not guarantee correct mode weights; inspect diagnostics and exploration before inference."
+  },
+  "yao-cauchy-location-100/sample_pymc.py": {
+    "outputs": "The real-valued physical Cauchy location theta.",
+    "method": "NUTS",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "NUTS draws may remain trapped or highly correlated. Multiple initialized modes do not guarantee correct mode weights; inspect diagnostics and exploration before inference."
+  },
+  "yao-flower-six/sample_pymc.py": {
+    "outputs": "All 2 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "NUTS draws may remain trapped or highly correlated. Multiple initialized modes do not guarantee correct mode weights; inspect diagnostics and exploration before inference."
+  },
+  "beck-au-shear-2dof/sample_pymc.py": {
+    "outputs": "Two positive physical storey-stiffness multipliers x1,x2 (not logarithms).",
+    "method": "NUTS",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "MCMC output may remain trapped or correlated; inspect divergences and independent-chain exploration before inference."
+  },
+  "crafts-inpainting-highnoise-0/sample_pymc.py": {
+    "outputs": "All ten physical latent image coordinates x1,\u2026,x10.",
+    "method": "NUTS",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "MCMC output may remain trapped or correlated; inspect divergences and independent-chain exploration before inference. Fixed numeric inputs attributed to Crafts et al., doi:10.7910/DVN/0L5KGB (CC0 1.0); all covariance normalizers retained."
+  },
+  "physics-u1-16/sample_pymc.py": {
+    "outputs": "512 physical angles wrapped to (-pi,pi]: 256 horizontal links followed by 256 vertical links, row-major site ordering.",
+    "method": "NUTS",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "MCMC output may remain trapped or correlated; inspect divergences and independent-chain exploration before inference."
+  },
+  "physics-faul-xy/sample_pymc.py": {
+    "outputs": "4096 physical spin angles wrapped to (-pi,pi], row-major on the 64\u00d764 torus.",
+    "method": "NUTS",
+    "setup": "Python 3.12\u20133.15. Install: python -m pip install pymc==6.5.0",
+    "note": "MCMC output may remain trapped or correlated; inspect divergences and independent-chain exploration before inference. This is a 4096-dimensional example and can be slow; winding-sector mixing is not guaranteed."
+  }
+}

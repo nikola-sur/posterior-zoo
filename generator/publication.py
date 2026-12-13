@@ -28,7 +28,7 @@ yao-cauchy-location-100 kou-hp20-square dabg-gmm16-a525 echard-four-branch-failu
 dnest-spike-slab-20 edge-triangle-seven aoki-forbidden-diagonal
 fernandez-nuclear-family-35 jpda-five-by-sixteen hexagon-matchings
 quadrangulation-orientations lattice-triangulations latin-square-order-three
-schofield-band-errors-three'''.split())
+schofield-band-errors-three crafts-inpainting-highnoise-0 beck-au-shear-2dof physics-u1-16 physics-faul-xy'''.split())
 
 
 LICENSED = {'physics-layden-10'}
@@ -94,42 +94,41 @@ def stage(destination):
         raise SystemExit('Staging must not replace the workspace or an ancestor.')
     destination.mkdir(parents=True)
     rows=json.loads((ROOT/'dist/catalog.json').read_text())
-    for name in ['reporting.js','model-specifications.json','index.html','favicon.svg','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','style.css','.nojekyll','rights.html']:
+    for name in ['citations.js','sampling.json','reporting.js','model-specifications.json','index.html','favicon.svg','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','style.css','.nojekyll','rights.html']:
         target=destination/'dist'/name;target.parent.mkdir(exist_ok=True)
         shutil.copyfile(ROOT/'dist'/name,target)
-    for directory in ['plots','figure-data','vendor']:
+    for directory in ['sampling','plots','figure-data','vendor']:
         shutil.copytree(ROOT/'dist'/directory,destination/'dist'/directory)
     for r in rows:
         r.pop('catalogue_audit', None)
         r.pop('reference_audit', None)
         r['reference'] = r['reference'].replace(' Recomputed by the reference recipe below.', '')
         review=decision(r)
-        original_code=r['code']
-        for field, folder, suffix in [('code','stan','stan'),('data','data','json'),('support','support','zip')]:
-            if review[field]:
-                target=destination/'dist'/folder/f"{r['id']}.{suffix}"
-                target.parent.mkdir(exist_ok=True)
-                shutil.copyfile(ROOT/'dist'/folder/target.name,target)
-            elif field == 'code':
-                r['code']=''
-            else:r[field]=False
-        if original_code and not r['code']:
-            r['upstream_implementation']=original_code
-            r['publication_note']='This public release links to the original implementation and data sources. Local benchmark files are withheld pending component-level redistribution review.'
+        # Legacy single-file Stan downloads include expectation-only calculators
+        # and incomplete build inputs. Only validated standalone programs are offered.
+        r['code']=''
+        r['data']=False
+        r['support']=False
+        r.pop('publication_note', None)
     (destination/'dist/catalog.json').write_text(json.dumps(rows,ensure_ascii=False,separators=(',',':')))
-    for name in ['README.md','AGENTS.md','manage.py','requirements.txt','RIGHTS.md','THIRD_PARTY_NOTICES.md']:
+    for name in ['CITATION.cff','README.md','AGENTS.md','manage.py','requirements.txt','RIGHTS.md','THIRD_PARTY_NOTICES.md']:
         shutil.copyfile(ROOT/name,destination/name)
     for directory in ['generator','docs','.github','tests']:
-        shutil.copytree(ROOT/directory,destination/directory,ignore=shutil.ignore_patterns('__pycache__'))
+        shutil.copytree(ROOT/directory,destination/directory,ignore=shutil.ignore_patterns('__pycache__', 'sampling_sources'))
     (destination/'.gitignore').write_text('.venv/\n__pycache__/\nregenerated/\npublic-release/\nresearch/\n.DS_Store\n')
     # Internal editorial records never enter the public snapshot.
     private_files = [
         'AGENTS.md', 'docs/figure-inventory.csv', 'docs/figure-review.json',
         'docs/publication-review.json', 'docs/independent-audit.md',
         'docs/reference-audit.md', 'docs/scientific-review.md', 'docs/validation.md',
+        'docs/syed-coverage.md', 'docs/sampling-gap-audit.json', 'docs/sampling-coverage.json', 'docs/sampling-validation.json',
         'generator/catalogue_audit.py', 'generator/audit_entries.py',
         'generator/inputs/catalogue-review-notes.json',
-        'generator/inputs/citation-audit.json', 'generator/inputs/catalogue-corrections.json',
+        'generator/inputs/citation-audit.json', 'generator/inputs/sampling-validation.json',
+        'generator/inputs/sampling-stan-validation.json',
+        'generator/inputs/sampling-pymc-validation.json',
+        'generator/inputs/sampling-turing-validation.json',
+        'generator/inputs/sampling-discrete-validation.json', 'generator/inputs/catalogue-corrections.json',
     ]
     for name in private_files:
         (destination/name).unlink(missing_ok=True)
@@ -149,6 +148,12 @@ Website: https://nikola-sur.github.io/posterior-zoo/
 Run `python3 manage.py check --public`, then
 `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`.
 
+## Generate samples
+
+Each model page offers the tested frameworks available for that exact target. Download a standalone program from **Generate samples**, install its listed dependencies and run the displayed command. Model inputs are embedded and output is a CSV of full states/parameters. MCMC output may mix poorly; these targets are deliberately difficult. Direct samplers are labeled separately.
+
+Some entries still lack complete runnable implementations. Source links remain available; a reference expectation calculator is not offered as a sampler.
+
 ## Reproducible calculations
 
 Install `requirements.txt`, then run `python -m unittest discover -s tests`
@@ -163,13 +168,32 @@ Each model page includes an introduction and rendered equations. Some complex mo
 
 GitHub Actions validates this snapshot and deploys `dist/` to GitHub Pages.
 Read RIGHTS.md and THIRD_PARTY_NOTICES.md for reuse information.
+
+## Citation and attribution
+
+When using this catalogue’s implementations, figures or explanations, cite both Posterior Zoo and the original model/paper/data sources listed on the relevant entry. The catalogue citation does not replace the original researchers’ work.
+
+Surjanovic, N. (2026). *Posterior Zoo: A visual catalogue of challenging distributions* [Website and software]. https://nikola-sur.github.io/posterior-zoo/
+
+```bibtex
+@misc{surjanovic2026posteriorzoo,
+  author = {Surjanovic, Nikola},
+  title = {{Posterior Zoo}: A visual catalogue of challenging distributions},
+  year = {2026},
+  howpublished = {Website and software},
+  url = {https://nikola-sur.github.io/posterior-zoo/}
+}
+```
+
+See CITATION.cff for machine-readable metadata. For reproducibility, also record the implementation filename and repository commit you used.
 """)
     receipts={str(p.relative_to(destination)):hashlib.sha256(p.read_bytes()).hexdigest()
               for p in sorted(destination.rglob('*')) if p.is_file()}
     (destination/'docs/release-files.json').write_text(json.dumps(receipts,indent=2)+'\n')
     assert not list(destination.rglob('*.zip'))
     assert not (destination/'research').exists()
-    print(f'Public snapshot: {len(rows)} records, {sum(bool(r["code"]) for r in rows)} Stan files, {sum(r["data"] for r in rows)} inputs, no support bundles.')
+    programs=json.loads((destination/'dist/sampling.json').read_text())
+    print(f'Public snapshot: {len(rows)} records, {sum(len(x["implementations"]) for x in programs.values())} standalone sampling programs, no legacy calculator downloads or support bundles.')
 
 
 if __name__ == '__main__':

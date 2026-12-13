@@ -6,7 +6,7 @@ David Layden (2023), *Quantum-enhanced Markov chain Monte Carlo*, Zenodo, versio
 
 The ten local fields and nine nonzero couplings were transcribed to eight decimal places from `code+data/experiments/problem_inst.pickle`. Deposit archive MD5: `5976aeb6f929c82d0fbe44c19bfd361d`; original instance-file SHA-256 recorded by the local audit: `632053c47b32ae04585e31c69075d0117ab1d0ffd14c19209d8c33bbf73f2db4`.
 
-Changes: this catalogue independently enumerates the classical state probabilities, produces new plots and transforms the coefficients into an auxiliary Gaussian Stan representation. The transformed input is `dist/data/physics-layden-10.json`; numeric transcription and enumeration are in `generator/enrich_figures.py`. No quantum-proposal dataset or original software is included. These changes do not imply endorsement by the original author. See the linked license for attribution and reuse terms.
+Changes: this catalogue independently enumerates the classical state probabilities, produces new plots and transforms the coefficients into an auxiliary Gaussian Stan representation. The transformed input is embedded in the standalone sampling programs under `dist/sampling/physics-layden-10/`; numeric transcription and enumeration are in `generator/enrich_figures.py`. No quantum-proposal dataset or original software is included. These changes do not imply endorsement by the original author. See the linked license for attribution and reuse terms.
 
 ## Published aggregate evidence
 

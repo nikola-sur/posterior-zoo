@@ -3,6 +3,7 @@
 Checks selected stated targets, not fidelity of every upstream experiment.
 Run: python -m generator.independent_math
 """
+import ast
 import json
 import math
 from pathlib import Path
@@ -46,7 +47,18 @@ def calculate():
     denominator=quad(density,0,np.inf,epsabs=1e-11)[0]
     record('vehtari-eight-schools-centered','P(tau < 1)',quad(density,0,1,epsabs=1e-11)[0]/denominator,
            .1999008490,1e-10,'Direct Gaussian covariance marginalization with N(0,5) mean and half-Cauchy(0,5) scale prior.')
-    y=np.array(json.loads((ROOT/'dist/data/yao-cauchy-location-100.json').read_text())['dat'])
+    data_path=ROOT/'dist/data/yao-cauchy-location-100.json'
+    if data_path.exists():
+        observations=json.loads(data_path.read_text())['dat']
+    else:
+        # Public downloads embed their inputs. Read the literal without importing
+        # CmdStanPy or executing the sampler, keeping this reference check lightweight.
+        program=ROOT/'dist/sampling/yao-cauchy-location-100/sample_stan.py'
+        tree=ast.parse(program.read_text())
+        assignment=next(node for node in tree.body if isinstance(node,ast.Assign)
+                        and any(isinstance(t,ast.Name) and t.id=='DATA' for t in node.targets))
+        observations=ast.literal_eval(assignment.value)['dat']
+    y=np.array(observations)
     shift=-np.log1p((y-10)**2).sum()
     density=lambda mu:np.exp(-np.log1p((y-mu)**2).sum()-shift)
     breaks=[-np.inf,-100,-20,-12,-10,-8,0,8,10,12,20,100,np.inf]

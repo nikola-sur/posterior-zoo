@@ -1,0 +1,86 @@
+{
+  "ardizzone-red-conditional/sample_stan.py": {
+    "outputs": "All 2 physical target coordinates, in catalogue order; chain and draw columns identify the run.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "dabg-gmm16-a525/sample_stan.py": {
+    "outputs": "All 16 physical target coordinates, in catalogue order; chain and draw columns identify the run.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "dnest-spike-slab-20/sample_stan.py": {
+    "outputs": "All 20 physical target coordinates, in catalogue order; chain and draw columns identify the run.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "fab-manywell-32/sample_stan.py": {
+    "outputs": "All 32 physical target coordinates, in catalogue order; chain and draw columns identify the run.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "kou-mixture20/sample_stan.py": {
+    "outputs": "All 2 physical target coordinates, in catalogue order; chain and draw columns identify the run.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "multinest-eggbox/sample_stan.py": {
+    "outputs": "All 2 physical target coordinates, in catalogue order; chain and draw columns identify the run.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "multinest-two-shells-10d/sample_stan.py": {
+    "outputs": "All 10 physical target coordinates, in catalogue order; chain and draw columns identify the run.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "neal-funnel-ten/sample_stan.py": {
+    "outputs": "The scale variable v and all nine x coordinates, with chain and draw identifiers.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "pavliotis-square-difference-42297/sample_stan.py": {
+    "outputs": "All 2 physical target coordinates, in catalogue order; chain and draw columns identify the run.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "physics-layden-10/sample_stan.py": {
+    "outputs": "All 10 spins (\u22121 or +1), reconstructed conditionally from each auxiliary-field draw; includes chain and draw identifiers.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "physics-phi4-broken/sample_stan.py": {
+    "outputs": "All 128 physical target coordinates, in catalogue order; chain and draw columns identify the run.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "physics-potts-cw4/sample_stan.py": {
+    "outputs": "All 576 color labels (1\u20134), reconstructed conditionally from each auxiliary-field draw; includes chain and draw identifiers.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "polychord-rastrigin/sample_stan.py": {
+    "outputs": "All 2 physical target coordinates, in catalogue order; chain and draw columns identify the run.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "polychord-rosenbrock-4/sample_stan.py": {
+    "outputs": "All 4 physical target coordinates, in catalogue order; chain and draw columns identify the run.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "vehtari-eight-schools-centered/sample_stan.py": {
+    "outputs": "Population mean mu, positive standard deviation tau, and all eight school effects theta; includes chain and draw identifiers.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "yao-cauchy-location-100/sample_stan.py": {
+    "outputs": "All 1 physical target coordinates, in catalogue order; chain and draw columns identify the run.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "yao-flower-six/sample_stan.py": {
+    "outputs": "All 2 physical target coordinates, in catalogue order; chain and draw columns identify the run.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "beck-au-shear-2dof/sample_stan.py": {
+    "outputs": "Both positive physical stiffness multipliers, with chain and draw identifiers.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "physics-u1-16/sample_stan.py": {
+    "outputs": "All 512 physical link angles in [0, 2\u03c0], horizontal links then vertical links; chain and draw identifiers.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "physics-faul-xy/sample_stan.py": {
+    "outputs": "All 4,096 physical spin angles in [0, 2\u03c0], in site order; chain and draw identifiers.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  },
+  "crafts-inpainting-highnoise-0/sample_stan.py": {
+    "outputs": "All ten physical signal coordinates, including observed and missing components; chain and draw identifiers.",
+    "setup": "Python 3.10+, a C++ compiler and make.\npython -m pip install cmdstanpy==1.3.2\npython -c \"import cmdstanpy; cmdstanpy.install_cmdstan(version='2.40.0')\""
+  }
+}

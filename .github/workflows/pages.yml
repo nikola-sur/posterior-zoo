@@ -27,6 +27,7 @@ jobs:
       - run: python -m generator.reference_checks --all
       - run: node tests/check_math.cjs
       - run: node tests/test_reporting.cjs
+      - run: node tests/test_citations.cjs
       - run: python manage.py check --public
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

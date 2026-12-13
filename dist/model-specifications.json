@@ -12,7 +12,6 @@
       "p(r)=\\frac r4e^{-r/2},\\quad r\\ge0"
     ],
     "scope": "This is the linear-radius kernel in the pinned implementation. The factor r belongs to the polar-coordinate density, not the Cartesian density.",
-    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance.",
     "introduction": "This is a deliberately designed two-dimensional distribution shaped like a six-petaled flower. There are no measurements to explain: the task is to visit all six directions in the correct proportions, including the low-density passages between them.",
     "figure_guide": "The six petals are equally likely directions. The low-density gaps between petals are barriers to moving around the origin. The alternate radial plot averages over direction rather than fixing an angle.",
     "instance": "Yao, Cademartori, Vehtari and Gelman, §5.3, Fig. 8. Two real coordinates with polar r,θ. Pinned Stan target at λ=1 uses log q=−(r−10−6cos(6θ))/2. Six petals, with angular strength A=6 from replication function defaults. Linear radius is literal in this implementation.",
@@ -32,7 +31,6 @@
       "\\Pr(v<-5)=\\Phi(-5/3)\\approx0.04779035"
     ],
     "scope": "Independent draws use \\(v=3z_0\\) and \\(x_i=e^{v/2}z_i\\), where \\(z_0,\\ldots,z_9\\) are independent standard normals. The figure projects draws onto \\((v,x_1)\\); it is not a conditional slice.",
-    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance. Its first element is \\(v\\); elements 2–10 are the nine local coordinates.",
     "introduction": "Imagine nine quantities whose variability is controlled by one shared setting. When that setting is small, all nine must stay close to zero; when it is large, they can spread out. This constructed example tests whether a sampler can explore both the narrow and wide regions.",
     "figure_guide": "The horizontal axis controls scale and the vertical axis shows one of the nine coordinates. The narrow neck on the left and wide opening on the right are two parts of the same distribution; each dot is an independent draw.",
     "instance": "Neal (2003), §8 and Fig. 14 in the journal version. v∼N(0,3²), xᵢ|v independently N(0,exp(v)) for i=1,…,9, where exp(v) is the variance. Start v=0 and all xᵢ=1.",
@@ -53,7 +51,6 @@
       "\\pi(x)=Z^{-1}L(x)\\mathbf1_{[-6,6]^{10}}(x)"
     ],
     "scope": "The radial Gaussian prefactor does not normalize the ten-dimensional shell. Radial integration includes the \\(r^{9}\\) volume factor.",
-    "implementation": "The Stan parameter is an unconstrained vector \\(z\\). The code maps it to the physical coordinates using \\(x_i=\\ell_i+(h_i-\\ell_i)\\operatorname{logit}^{-1}(z_i)\\), with the box limits in the data file, and adds the log absolute Jacobian. The equations above describe the density in physical coordinates, before this transformation.",
     "introduction": "Imagine probability concentrated near the surfaces of two separate balloons in ten dimensions. A useful sampler must discover both balloons and move around each surface. A two-dimensional slice shows rings, but projected samples can also appear inside them.",
     "figure_guide": "The two rings are a slice through ten-dimensional shells, with eight coordinates held at zero. They are not the marginal distribution of the plotted coordinates; the alternate projected draws illustrate that difference.",
     "instance": "Feroz et al. §6.2; D=10 matches the released Fortran default. Uniform [−6,6]¹⁰; centers −3.5 and +3.5 on first axis, zero elsewhere. Each term is a Normal radial kernel of width 0.1 around radius 2 with prefactor (√(2π)0.1)^−1.",
@@ -133,7 +130,6 @@
       "\\log\\pi(x)=\\operatorname{logsumexp}_k[-50\\|x-\\mu_k\\|^2]+C"
     ],
     "scope": "",
-    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance.",
     "introduction": "This constructed distribution has twenty small, widely separated Gaussian clusters, all equally probable. It is easy to explore one cluster accurately and still miss most of the distribution. The known equal weights make unequal visits straightforward to detect.",
     "figure_guide": "The twenty Gaussian means are fixed at the published coordinates. Each component has standard deviation 0.1. Darker contours indicate higher log density.",
     "instance": "Kou, Zhou & Wong (2006) Eq. 6: 20 equally weighted spherical normals in R² of standard deviation 0.1, each mean given in the 2×20 array. Most nearest competitors are more than 15 standard deviations away.",
@@ -154,7 +150,6 @@
       "\\log\\pi(\\theta\\mid y)=-\\tfrac12(\\theta_1^2+\\theta_2^2)-\\tfrac12[y-(\\theta_1-\\theta_2)^2]^2+C"
     ],
     "scope": "",
-    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance.",
     "introduction": "Suppose a measurement tells you the square of the difference between two unknown numbers. It cannot tell you which number is larger. With identical priors, the two possible orderings have equal posterior probability even though a local sampler may favor only one.",
     "figure_guide": "Interchanging the two coordinates preserves the likelihood. Each ordering has half of the posterior mass. Darker contours indicate higher log density.",
     "instance": "Two independent standard normal parameters, one observation y=4.2297, G(θ)=(θ₁−θ₂)², unit-variance Gaussian observation noise. Fix case A; case B shifts the first prior mean to 0.5.",
@@ -172,7 +167,6 @@
       "\\Pr(k)=\\frac{w(k)}{\\sum_{j:\\sum j_r=576}w(j)}"
     ],
     "scope": "This is the exact count marginal of the complete-graph Potts law, not its continuous auxiliary-field representation.",
-    "implementation": "The Stan vector \\(z\\in\\mathbb R^3\\) is an auxiliary field, not the four color counts. Write \\(a=\\sqrt{2\\beta/(N-1)}Qz\\). Its log density is \\(-\\|z\\|^2/2+N\\log(\\sum_r e^{a_r}/4)\\). Conditional on the field, \\(k\\sim\\operatorname{Multinomial}(N,\\operatorname{softmax}(a))\\). The supplied matrix obeys \\(QQ^T=I_4-\\mathbf1\\mathbf1^T/4\\); Gaussian integration gives the count law above, up to a constant independent of counts.",
     "introduction": "Each site in this simplified magnetic system can take one of four colors and prefers to agree with other sites. The question is how often one color dominates rather than the system remaining mixed. The count distribution combines both interaction strength and the number of configurations with each count.",
     "figure_guide": "The count marginal asks how many sites have one named color. The majority bar instead combines all four mutually exclusive possibilities for a color to occupy more than half the sites. Neither plot is a trace of a sampler.",
     "instance": "576 sites, complete graph, q=4, β=1.64 in the R implementation. Count vector (k₁,…,k₄) has unnormalized mass 576! ∏ exp[1.64 kᵣ(kᵣ−1)/575]/kᵣ!.",
@@ -212,7 +206,6 @@
       "\\pi(\\mu,\\tau,\\theta\\mid y)\\propto\\prod_{j=1}^8\\mathcal N(y_j;\\theta_j,\\sigma_j^2)\\mathcal N(\\theta_j;\\mu,\\tau^2)\\,p(\\mu)p(\\tau)"
     ],
     "scope": "The displayed target uses physical \\(\\tau>0\\). An implementation sampling \\(u=\\log\\tau\\) must include the Jacobian \\(d\\tau/du=e^u\\).",
-    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance. Here the code vector is \\((\\mu,\\log\\tau,\\theta_1,\\ldots,\\theta_8)\\). The added x[2] term is the log-scale Jacobian; the −8*x[2] term comes from the eight Gaussian group effects.",
     "introduction": "Eight schools ran studies of coaching, each producing an estimated effect with substantial uncertainty. A hierarchical model learns both each school’s effect and how much effects differ across schools. Small between-school variation tightly couples the school effects, producing difficult posterior geometry.",
     "figure_guide": "The curve shows uncertainty about the between-school standard deviation after averaging over the school effects and population mean. Values near zero mean the schools may have very similar effects; they also create the narrow part of the centered posterior.",
     "instance": "Observed coaching effects and standard errors at eight schools. Gaussian sampling errors and group effects, population mean Normal(0,5), between-school SD τ half-Cauchy(0,5). The centered joint coordinates include all eight effects.",
@@ -230,7 +223,6 @@
       "Z=\\left[\\sqrt{2\\pi}\\int_{-\\infty}^{\\infty}e^{-u^4+6u^2+0.5u}\\,du\\right]^{16}"
     ],
     "scope": "",
-    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance. The vector interleaves the pairs: \\(z_{2j-1}=x_j\\) and \\(z_{2j}=y_j\\).",
     "introduction": "This artificial distribution combines sixteen separate two-well problems. Each coordinate pair can occupy either well, creating many combinations of local peaks. Exploring a few coordinates well does not guarantee that the sampler has represented the full product distribution correctly.",
     "figure_guide": "Exact marginal of one independent pair from the 16-pair product. The tilt gives the two wells unequal mass. Darker contours indicate higher log density.",
     "instance": "Midgley et al. (ICLR 2023), Appendix E. On R^32, 16 independent (x,y) pairs have unnormalized log density −x⁴+6x²+0.5x−y²/2. Two local wells per x give 2^16 stationary maxima. The sign convention here splits at x=0.",
@@ -248,7 +240,6 @@
       "\\pi(x)=p(x\\mid c=\\mathrm{red})"
     ],
     "scope": "This is the explicit conditional Gaussian mixture; no additional observation likelihood is multiplied into it.",
-    "implementation": "The Stan vector \\(z=x\\) is the two-dimensional position. Equal mixture weights and common Gaussian normalizers are constant in position and are omitted from target.",
     "introduction": "In this toy inverse problem, you observe a color and want to infer the position that produced it. Four separated positions can all produce the red label. The conditional distribution therefore has four equally weighted Gaussian components, with no evidence favoring one position over the others.",
     "figure_guide": "Four positions yield the same color observation. The Gaussian components have equal weights. Darker contours indicate higher log density.",
     "instance": "Ardizzone et al. Fig. 2, red observation in the eight-component labeled 2D Gaussian experiment. The four equally likely red centers are (−2.4142,1), (−1,2.4142), (1,2.4142), (2.4142,1), each with isotropic standard deviation 0.2.",
@@ -268,7 +259,6 @@
       "\\pi(\\theta)\\propto e^{[2+\\cos(\\theta_1/2)\\cos(\\theta_2/2)]^5}\\mathbf1_{[0,10\\pi]^2}(\\theta)"
     ],
     "scope": "The fifth power is the log likelihood, not the likelihood itself.",
-    "implementation": "The Stan parameter is an unconstrained vector \\(z\\). The code maps it to the physical coordinates using \\(x_i=\\ell_i+(h_i-\\ell_i)\\operatorname{logit}^{-1}(z_i)\\), with the box limits in the data file, and adds the log absolute Jacobian. The equations above describe the density in physical coordinates, before this transformation.",
     "introduction": "This artificial likelihood resembles an egg carton, with many regularly spaced peaks. The parameter domain cuts through some peaks at its edges. Consequently, identical peak heights do not imply identical probability: boundary peaks contain less integrated mass.",
     "figure_guide": "Log likelihood on the full square. The box cuts through peaks at the boundary, changing their integrated weights. Darker contours indicate higher log density.",
     "instance": "Feroz, Hobson & Bridges (2009), §6.1, Eq. 32 in journal. Uniform prior on [0,10π]². Log likelihood is [2+cos(θ₁/2)cos(θ₂/2)]⁵. Eighteen maxima include eight full peaks, eight edge halves and two corner quarters.",
@@ -286,7 +276,6 @@
       "\\Pr(s)=\\frac{e^{-E(s)/0.1}}{\\sum_{u\\in\\{-1,+1\\}^{10}}e^{-E(u)/0.1}}"
     ],
     "scope": "The frozen coefficients are supplied in the figure-value download. Bit 0 denotes spin +1; reversing energy signs changes the target.",
-    "implementation": "The Stan vector \\(z\\in\\mathbb R^{10}\\) is an auxiliary Gaussian field, not ten spins. Its log density is \\(-\\|z\\|^2/2+\\sum_i\\log[2\\cosh(b_i+(Lz)_i)]\\). Given a field draw, spins are independent with \\(\\Pr(s_i=+1\\mid z)=\\operatorname{logit}^{-1}(2[b_i+(Lz)_i])\\). Integrating out the field gives spin weights proportional to \\(\\exp(b^Ts+\\|L^Ts\\|^2/2)\\); the supplied coefficients encode the stated energy, up to a constant diagonal shift.",
     "introduction": "Ten interacting spins can each point in one of two directions. At low temperature, a small number of configurations can carry most of the probability. Because there are only 1024 configurations, their probabilities can be calculated directly and used to check a sampler.",
     "figure_guide": "Six most probable configurations and the combined mass of all other 1,018 states at T = 0.1. Full enumeration uses the transcribed ten fields and nine bonds; a zero bit denotes spin +1, most significant bit first. State 480 carries 0.42634420. The magnetization marginal remains available as an alternate: a one-dimensional observable can hide distinct microscopic states.",
     "instance": "Fixed ten spins on an open line, ten fields and nine unequal bonds, T=0.1. Archived energy convention E=sᵀJs+sᵀh, J strictly upper triangular, bit 0 is +1.",
@@ -306,7 +295,6 @@
       "\\pi(x)\\propto L(x)\\mathbf1_{[-5,5]^4}(x)"
     ],
     "scope": "",
-    "implementation": "The Stan parameter is an unconstrained vector \\(z\\). The code maps it to the physical coordinates using \\(x_i=\\ell_i+(h_i-\\ell_i)\\operatorname{logit}^{-1}(z_i)\\), with the box limits in the data file, and adds the log absolute Jacobian. The equations above describe the density in physical coordinates, before this transformation.",
     "introduction": "This constructed target concentrates around a narrow, bending valley defined by neighboring coordinates. In the selected four-dimensional, bounded version, competing high-density regions add another difficulty. A sampler must handle both the curved geometry and movement between regions.",
     "figure_guide": "Rosenbrock density with the last two coordinates held at one. This slice isolates the two solutions near x₂ = 1. Darker contours indicate higher log density.",
     "instance": "Handley et al., §6.3 Fig. 11. Uniform prior [−5,5]⁴. Negative log likelihood, up to a constant, is Σᵢ₌₁³ [(1−xᵢ)²+100(xᵢ₊₁−xᵢ²)²].",
@@ -346,7 +334,6 @@
       "\\pi(x)\\propto L(x)\\mathbf1_{[-5.12,5.12]^2}(x)"
     ],
     "scope": "",
-    "implementation": "The Stan parameter is an unconstrained vector \\(z\\). The code maps it to the physical coordinates using \\(x_i=\\ell_i+(h_i-\\ell_i)\\operatorname{logit}^{-1}(z_i)\\), with the box limits in the data file, and adds the log absolute Jacobian. The equations above describe the density in physical coordinates, before this transformation.",
     "introduction": "This artificial landscape places a grid of local peaks beneath a broader envelope. Moving a short distance may improve density while trapping a sampler in one nearby peak. The example tests whether it also explores the other peaks with their correct relative weights.",
     "figure_guide": "Periodic peaks of the Rastrigin target under a quadratic envelope. Darker contours indicate higher log density.",
     "instance": "Handley, Hobson & Lasenby (2015), §6.2.2 Eq. 21. Uniform prior on [−5.12,5.12]²; log density up to a constant is −Σ[xᵢ²−10 cos(2πxᵢ)]. Fig. 8 shows a zoom to [−1.5,1.5]².",
@@ -406,7 +393,6 @@
       "\\Pr(L)=\\frac1{12}\\mathbf1_{\\mathcal L_3}(L)"
     ],
     "scope": "",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry.",
     "introduction": "A Latin square places symbols in a grid so that every row and column contains each symbol once. This tiny example assigns equal probability to all twelve labeled 3×3 solutions. It illustrates how an apparently natural local move can fail to connect even a small state space.",
     "figure_guide": "All 12 order-three Latin squares, each with mass 1/12. The three colors encode symbols. Every row and column uses each color once.",
     "instance": "Uniform law over labeled 3×3 Latin squares on symbols 0,1,2; row/column/symbol permutations remain distinct. This is a zoo-selected finite structural control instantiating the published family.",
@@ -463,7 +449,6 @@
       "\\pi(\\phi)=Z^{-1}e^{-S(\\phi)}"
     ],
     "scope": "",
-    "implementation": "The Stan vector stores one real field value per site. The right and up arrays in the supplied data encode periodic neighbors; each positive-direction bond is counted once.",
     "introduction": "A scalar field assigns a real-valued quantity to every site of a lattice. Neighbor interactions encourage collective behavior, while a local potential shapes preferred values. Different large-scale field configurations can be separated by regions of low equilibrium probability.",
     "figure_guide": "Slice along equal field values on all 128 lattice sites. The log density is shifted by 1,000 for display.",
     "instance": "16×8 periodic real scalar lattice, λ=0.022, κ=0.5. Paper Eq. 32 gives S=Σₓ[(1−2λ)φₓ²+λφₓ⁴−2κΣμ φₓφₓ₊μ].",
@@ -541,7 +526,6 @@
       "\\pi(\\mu\\mid y)\\propto\\prod_{i=1}^{100}[1+(y_i-\\mu)^2]^{-1}"
     ],
     "scope": "The location prior is improper Lebesgue measure; the resulting posterior for these observations is proper. This is not inference on mixture membership.",
-    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance.",
     "introduction": "These observations form two widely separated groups, but the fitted model asks for one common Cauchy location. The Cauchy’s heavy tails allow either group to be treated as extreme observations. The resulting competing explanations can have very unequal posterior probabilities.",
     "figure_guide": "Log posterior shifted to zero at the plotted minimum. The logarithmic scale makes the smaller peak visible.",
     "instance": "A scalar location on the real line, flat Lebesgue prior, known Cauchy scale 1. For the exact paper-code realization call R set.seed(100), draw 50 observations from Cauchy(−10,1) and 50 from Cauchy(10,1), in that order. The paper describes random mixture membership. The code fixes the group sizes.",
@@ -581,7 +565,6 @@
       "\\Pr(r)\\propto e^{2C(r)}\\mathbf1_{\\{r\\text{ self-avoiding}\\}}"
     ],
     "scope": "Sequence HPHPPHHPHPPHPHHPPHPH. Reflections remain separate configurations.",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry.",
     "introduction": "A simplified protein is a chain on a square lattice, with each monomer labeled hydrophobic or polar. Hydrophobic contacts lower its energy, but the chain cannot pass through itself. Sampling aims to represent possible folds and their equilibrium probabilities, not merely find the lowest-energy fold.",
     "figure_guide": "Enumeration counts reweighted by the Boltzmann factor at T = 0.5.",
     "instance": "Kou et al. §6.3; length-20 sequence HPHPPHHPHPPHPHHPPHPH, 2D square-lattice self-avoiding walks, unit energy reward for each nonbonded neighboring H–H pair. Set T=0.5 in their folding-transition range; fix origin and first bond direction, retaining reflections.",
@@ -599,7 +582,6 @@
       "\\pi(x)=\\tfrac23\\mathcal N_{16}(x;\\mu_-,D_-)+\\tfrac13\\mathcal N_{16}(x;\\mu_+,D_+)"
     ],
     "scope": "",
-    "implementation": "The supplied data set bounded = 0, so the implementation uses \\(x=z\\). The optional logistic box transformation in the shared code is inactive for this instance.",
     "introduction": "This constructed Gaussian mixture has two separated components with different weights and coordinate spreads. Finding both centers is not enough: a sampler must spend about twice as much probability in one component as the other. The exact mixture provides a direct reference.",
     "figure_guide": "First coordinate of the Gaussian mixture. The component at −5.25 has twice the integrated weight and smaller variance.",
     "instance": "Grenioux, Noble and Gabrié (ICLR 2025), §3.1 and Fig. 2, d=16, a=5.25. On R^16 the two component means are the ±a all-ones vectors. Negative component weight 2/3, positive 1/3. Diagonal variances equally spaced from 0.01 to 0.20 and reversed for the other component.",
@@ -621,7 +603,6 @@
       "\\pi_z(z\\mid F)\\propto\\exp\\!\\left[-\\tfrac12(z_1^2+z_2^2)\\right]\\mathbf1\\!\\left\\{|z_2|\\ge3\\;\\text{or}\\;|z_1|\\ge3+0.2z_2^2\\right\\}"
     ],
     "scope": "The code uses z[1] = U and z[2] = V, not the original inputs. This orthogonal transformation has absolute Jacobian determinant one and preserves the squared norm, so the standard Gaussian log density has the same form in either coordinate system. Recover the original inputs using \\(x_1=(U+V)/\\sqrt2\\) and \\(x_2=(U-V)/\\sqrt2\\). The figure also uses rotated coordinates. This instance has D = 2; hard support can make ordinary HMC exploration difficult.",
-    "implementation": "The Stan vector is \\(z=(U,V)\\). The downloadable code includes the forward and inverse coordinate maps and enforces D = 2.",
     "introduction": "Two uncertain inputs feed a simplified engineering failure model. We condition on the system having failed and ask which input combinations could have caused it. Several disconnected or weakly connected failure regions make this harder than sampling the original Gaussian inputs.",
     "figure_guide": "Standard Gaussian conditioned on the four-branch failure event. Only points beyond the failure boundaries are allowed. Darker contours indicate higher log density.",
     "instance": "Condition two independent standard normals on failure of the published four-branch system (curved offset 3, linear offset 6/√2). Equivalently in orthogonal standard normals U=(X₁+X₂)/√2, V=(X₁−X₂)/√2, failure means |V|≥3 or |U|≥3+0.2V².",
@@ -641,7 +622,6 @@
       "\\pi(x)\\propto L(x)\\mathbf1_{[-0.5,0.5]^{20}}(x)"
     ],
     "scope": "These are normalized Gaussian component densities; omitting their scale normalizers changes relative weights.",
-    "implementation": "The Stan parameter is an unconstrained vector \\(z\\). The code maps it to the physical coordinates using \\(x_i=\\ell_i+(h_i-\\ell_i)\\operatorname{logit}^{-1}(z_i)\\), with the box limits in the data file, and adds the log absolute Jacobian. The equations above describe the density in physical coordinates, before this transformation.",
     "introduction": "A broad Gaussian region overlaps a much narrower, strongly weighted region in twenty dimensions. Most of the narrow region is difficult to discover from the broad one. This is a constructed continuous mixture; despite the name, neither component is a point mass at zero.",
     "figure_guide": "One coordinate after integrating the other 19 over the box. The log scale exposes the broad low-weight component.",
     "instance": "Brewer, Pártay & Csányi (2011) §5, Eqs. 9–11. Uniform prior on [−0.5,0.5]²⁰. Likelihood sums the normalized isotropic Gaussian centered at 0, SD 0.1, and 100 times the normalized Gaussian centered at 0.031 in each coordinate, SD 0.01.",
@@ -792,7 +772,6 @@
       "\\Pr(n)=|\\mathcal F|^{-1}\\mathbf1_{\\mathcal F}(n)"
     ],
     "scope": "The latent-history ordering and constraint matrices must match the paper’s three-occasion construction. This is uniform on configurations, not a multinomial weighting of counts.",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry.",
     "introduction": "A bird may be seen on several occasions, but its identification band can be read incorrectly. The observed histories can then correspond to different hidden histories of individual birds. This small constructed example puts equal weight on all histories satisfying the observation and error-balance constraints.",
     "figure_guide": "Grouping the 120 equiprobable encounter histories by number of misidentification pairs.",
     "instance": "Three occasions, exactly one observation for each of the seven nonempty encounter histories. Twenty-one latent histories. Counts must balance false negatives and false positives on each resighting occasion. The paper intentionally takes a uniform distribution over the feasible configurations.",
@@ -1088,7 +1067,6 @@
       "Z=\\sum_{G\\in\\mathcal G_7}\\exp[(-40E(G)+24T(G))/7]"
     ],
     "scope": "All 2²¹ adjacency configurations are in the support. Empty and complete graphs have equal unnormalized weight one.",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry.",
     "introduction": "A random graph is weighted by how many edges and triangles it contains. In this small example, sparse and dense graphs can both be favored while intermediate graphs are suppressed. Every graph can be enumerated, making the global probabilities available without relying on a long simulation.",
     "figure_guide": "The horizontal axis counts edges, combining all labeled graphs with that count. Sparse and dense regions have substantial probability, while the logarithmic axis reveals the much less likely intermediate counts.",
     "instance": "Finite illustration selected for this zoo from the Bhamidi–Bresler–Sly edge/triangle ERGM. Seven labeled vertices, simple undirected edges, π(G) ∝ exp{(−40 E + 24 T)/7}, where E and T count edges and unordered triangles. The chosen coefficients give equal weights to the empty and complete graphs.",
@@ -2471,7 +2449,6 @@
       "|\\mathcal F|=2,\\quad\\Pr(n)=1/2\\ \\ (n\\in\\mathcal F)"
     ],
     "scope": "The two states are the two derangement permutation matrices. No ordinary 2×2 table move connects them without using a forbidden diagonal cell.",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry.",
     "introduction": "A small contingency table has fixed row and column totals, but diagonal cells are forbidden. Only two tables satisfy all constraints, and both are equally probable. Standard small table updates cannot connect them, making this a transparent example of a sampler that cannot explore its target.",
     "figure_guide": "The two displayed tables are the complete support, with probability one half each. Crosses mark forbidden diagonal cells. The obstacle is not uncertainty about their weights: it is that ordinary 2×2 moves cannot connect them.",
     "instance": "Aoki and Takemura original 3 × 3 example. Unit row and column totals and all three diagonal cells structurally zero. Conditional quasi-independence law.",
@@ -2581,7 +2558,6 @@
       "\\Pr(M)=\\frac1{463}\\mathbf1_{\\mathcal M}(M)"
     ],
     "scope": "All perfect and near-perfect matchings have equal mass. There are 1 perfect, 32 endpoint-hole and 430 other-hole states. The exact edge list is part of the source reconstruction; the Stan file only normalizes supplied counts.",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry.",
     "introduction": "A matching pairs graph vertices along edges without using any vertex twice. This target includes both complete pairings and pairings leaving two vertices unmatched. A chain can spend most of its time in abundant near-perfect states and rarely find the single perfect matching.",
     "figure_guide": "The bars group all matchings by the unmatched vertices. The perfect matching is only one of 463 equally likely states. The logarithmic axis keeps that small probability visible next to the much larger near-perfect groups.",
     "instance": "Fig. 3 planar bipartite hexagon graph: k six-cycles in a chain, plus end vertices u,v; 6k+2 vertices. Broder targets the uniform law over all perfect AND near-perfect matchings. k=5 is a zoo-selected finite starter.",
@@ -2599,7 +2575,6 @@
       "\\Pr(o)=\\frac1{243}\\mathbf1_{\\mathcal O}(o)"
     ],
     "scope": "The exact \\(Q_{6}\\) edge list, embedding and outer-vertex degree convention are essential. The two outer sectors contain 121 orientations each and the central sector one; this is a finite member of the paper’s family.",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry.",
     "introduction": "Every edge of a planar graph must be given a direction while satisfying fixed outgoing-edge counts. Many valid orientations exist, but local face reversals connect two large groups through a very small central set. The finite example makes that bottleneck and its probability explicit.",
     "figure_guide": "All 243 uniform 2-orientations of the reconstructed Q₆ graph, grouped into left (121), central (1), and right (121) sectors. Directed four-cycle enumeration reproduces the archived finite count. Transitions between sides pass through the central sector; the logarithmic axis shows its 1/243 mass. This is a finite illustration of the paper’s graph family.",
     "instance": "Uniform 2-orientations of the Q_n plane quadrangulation in Fig. 3 on 5n+1 vertices. Outer distinguished vertices and prescribed degrees follow §3. Zoo-selected n=6 yields 31 vertices.",
@@ -2617,7 +2592,6 @@
       "\\Pr(T)=\\frac{2^{\\ell(T)}}{\\sum_{S\\in\\mathcal T_{1\\times12}}2^{\\ell(S)}}"
     ],
     "scope": "Fixed boundary-edge lengths cancel in normalization. The exact finite count is 2704156; the length-favoring law is not uniform over triangulations.",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry.",
     "introduction": "A triangulation joins lattice points with noncrossing edges to divide a rectangle into triangles. Here longer edges are favored, so very different elongated arrangements can dominate. Local edge flips may struggle to move between those arrangements through shorter, less probable intermediates.",
     "figure_guide": "Normalized midpoint-height marginal for the catalogue’s finite 1 × 12 triangulation instance at λ = 2. Integer dynamic programming sums all 2,704,156 paths with weight 2 to the total absolute path height (constant edge-length terms cancel). The logarithmic axis reveals suppressed central states. This finite instance illustrates the paper’s family; it is not a measured asymptotic mixing time.",
     "instance": "Full triangulations of all lattice vertices of [0,m]×[0,n] with probability proportional to lambda to the sum of Manhattan edge lengths. Hard phase lambda>1. A finite starter, explicitly zoo-selected, is a skinny 1×12 rectangle at lambda=2.",
@@ -2712,7 +2686,6 @@
       "\\Pr(a\\mid y)=Z^{-1}\\mathbf1_{\\{a\\text{ injective on positive assignments}\\}}\\prod_{i=1}^5q_i(a_i)"
     ],
     "scope": "Common Poisson clutter factors cancel. The finite reconstruction uses the printed centers/observations and source gate; it has 310294 valid partial assignments.",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry.",
     "introduction": "Several objects are predicted near a set of noisy detections, some of which may be clutter. Each object can be missed or assigned one detection, and detections cannot be reused. The posterior weighs competing assignments under those global consistency constraints.",
     "figure_guide": "The bars show how many of the five targets received a detection, after summing over every valid assignment. Different identity assignments can fall in the same bar, so agreement on this count alone does not prove all assignments were explored.",
     "instance": "Oh, Russell and Sastry §IV-E Fig. 5. Five predicted 2D centers at origin and its four unit-coordinate neighbors, sixteen observed points printed in the paper. Identity covariance, detection probability 0.8, Poisson clutter intensity 0.5 per unit area; gate at squared Mahalanobis radius 4.",
@@ -2755,7 +2728,6 @@
       "\\Pr(m,f,u\\mid D)\\propto p(m)p(f)p(u\\mid m,f)p(AA\\mid m,f)^{17}p(Aa\\mid m,f)^{17}"
     ],
     "scope": "Parents are independent Hardy–Weinberg founders. Summing the untyped child’s transmission probabilities gives one; the parental marginal therefore has only nine nominal states.",
-    "implementation": "The downloadable Stan program has no sampled parameters. It normalizes supplied stratum counts and log weights and computes an observable exactly; it does not sample the discrete configurations defined above. The supplied data select the finite-sum branch. The separate Potts branch in the shared utility is inactive for this entry.",
     "introduction": "The genotypes of two parents are unknown, while most of their children’s genotypes are observed. Mendelian inheritance constrains the possible parental combinations. Exchanging the parents creates two equally plausible explanations, with only a very small probability assigned to an intermediate combination.",
     "figure_guide": "Each cell is a pair of parental genotypes. The two large off-diagonal cells exchange the parents and have equal mass; the tiny central bridge is visible because color is on a logarithmic scale.",
     "instance": "Two untyped parents, 35 offspring, 17 observed AA and 17 Aa, one untyped child; founder A frequency 0.75, Hardy–Weinberg and Mendelian transmission. A finite target on 27 nominal triples.",

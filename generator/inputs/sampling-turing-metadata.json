@@ -1,0 +1,128 @@
+{
+  "polychord-rosenbrock-4/sample_turing.jl": {
+    "outputs": "All 4 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "dnest-spike-slab-20/sample_turing.jl": {
+    "outputs": "All 20 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "physics-phi4-broken/sample_turing.jl": {
+    "outputs": "All 128 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "yao-flower-six/sample_turing.jl": {
+    "outputs": "All 2 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "pavliotis-square-difference-42297/sample_turing.jl": {
+    "outputs": "All 2 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "physics-layden-10/sample_turing.jl": {
+    "outputs": "All ten physical spins (-1 or +1), reconstructed from their exact conditional probabilities given each sampled auxiliary Gaussian field.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "multinest-two-shells-10d/sample_turing.jl": {
+    "outputs": "All 10 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "dabg-gmm16-a525/sample_turing.jl": {
+    "outputs": "All 16 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "fab-manywell-32/sample_turing.jl": {
+    "outputs": "All 32 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "yao-cauchy-location-100/sample_turing.jl": {
+    "outputs": "All 1 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "vehtari-eight-schools-centered/sample_turing.jl": {
+    "outputs": "mu, positive tau and all eight school effects theta. The internal log(tau) coordinate is exponentiated for output.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "ardizzone-red-conditional/sample_turing.jl": {
+    "outputs": "All 2 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "physics-potts-cw4/sample_turing.jl": {
+    "outputs": "All 576 site colors (1\u20134), reconstructed from the exact categorical conditional given each sampled auxiliary Gaussian field.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "kou-mixture20/sample_turing.jl": {
+    "outputs": "All 2 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "multinest-eggbox/sample_turing.jl": {
+    "outputs": "All 2 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "polychord-rastrigin/sample_turing.jl": {
+    "outputs": "All 2 physical target coordinates, in catalogue order.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "neal-funnel-ten/sample_turing.jl": {
+    "outputs": "v and all nine local coordinates x[1] through x[9], in the centered funnel parameterization.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "beck-au-shear-2dof/sample_turing.jl": {
+    "outputs": "Both positive physical stiffness multipliers x[1], x[2]; sampled log coordinates are exponentiated.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "crafts-inpainting-highnoise-0/sample_turing.jl": {
+    "outputs": "All ten physical coordinates of the posterior signal, including observed and missing coordinates.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "physics-u1-16/sample_turing.jl": {
+    "outputs": "All 512 link angles in (-pi, pi], horizontal links first then vertical links; each group uses row-major lattice-site order.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\")); Pkg.add(PackageSpec(name=\"ReverseDiff\", version=\"1.17.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  },
+  "physics-faul-xy/sample_turing.jl": {
+    "outputs": "All 4096 spin angles in (-pi, pi], in row-major lattice-site order.",
+    "method": "NUTS",
+    "setup": "Julia 1.10.8 or newer.\njulia --project=. -e 'using Pkg; Pkg.add(PackageSpec(name=\"Turing\", version=\"0.49.0\")); Pkg.add(PackageSpec(name=\"ReverseDiff\", version=\"1.17.0\"))'",
+    "note": "NUTS draws may remain trapped or highly correlated. Diagnostics are saved beside samples.csv; inspect them and compare multiple chains before scientific use."
+  }
+}

@@ -6,7 +6,9 @@ archive=root/'pigeons-stan-reproducibility.zip'
 def check(folder, public=False):
  rows=json.loads((folder/'catalog.json').read_text(encoding='utf8'))
  assert len(rows)==len(set(r['id'] for r in rows))==160
- files=['reporting.js','model-specifications.json','index.html','favicon.svg','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','style.css']
+ files=['citations.js','reporting.js','model-specifications.json','index.html','favicon.svg','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','style.css']
+ from generator.sampling import validate as validate_sampling
+ files.extend(validate_sampling(folder, rows))
  from generator.model_specifications import fingerprint as spec_fingerprint
  specs=json.loads((folder/'model-specifications.json').read_text())
  assert set(specs)=={r['id'] for r in rows}
@@ -68,7 +70,7 @@ if __name__=='__main__':
   out=root/'regenerated'
   if out.exists():sys.exit('Move the previous regenerated folder before rebuilding.')
   out.mkdir()
-  for name in ['reporting.js','index.html','favicon.svg','app.js','benchmarks.js','style.css','rights.html','.nojekyll']:shutil.copy(d/name,out)
+  for name in ['citations.js','reporting.js','index.html','favicon.svg','app.js','benchmarks.js','style.css','rights.html','.nojekyll']:shutil.copy(d/name,out)
   with tempfile.TemporaryDirectory() as tmp:
    with zipfile.ZipFile(archive) as z:z.extractall(tmp)
    for p in (root/'generator').glob('*.py'):shutil.copy(p,tmp)
@@ -85,6 +87,8 @@ if __name__=='__main__':
   for source in (root/'generator/stan-overrides').glob('*.stan'):
    shutil.copy(source,out/'stan'/source.name)
   shutil.copytree(d/'vendor',out/'vendor')
+  from generator.sampling import build as build_sampling
+  build_sampling(out)
   from generator.benchmarks import build
   build(out)
   from generator.publication import inventory

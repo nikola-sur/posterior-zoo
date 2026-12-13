@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite Posterior Zoo when using its implementations, figures or explanations, and also cite the original model, paper and data sources listed on the relevant entry. The catalogue citation does not replace those sources."
+type: software
+title: "Posterior Zoo: A visual catalogue of challenging distributions"
+authors:
+  - family-names: Surjanovic
+    given-names: Nikola
+date-released: 2026-12-13
+url: "https://nikola-sur.github.io/posterior-zoo/"
+repository-code: "https://github.com/nikola-sur/posterior-zoo"
