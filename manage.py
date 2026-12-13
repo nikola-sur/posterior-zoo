@@ -6,7 +6,7 @@ archive=root/'pigeons-stan-reproducibility.zip'
 def check(folder, public=False):
  rows=json.loads((folder/'catalog.json').read_text(encoding='utf8'))
  assert len(rows)==len(set(r['id'] for r in rows))==160
- files=['index.html','favicon.svg','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','catalogue-audit.json','catalogue-audit.csv','style.css']
+ files=['index.html','favicon.svg','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','style.css']
  for r in rows:
   key=r['id']
   files.append(f'plots/{key}.webp')
@@ -28,13 +28,14 @@ def check(folder, public=False):
   assert path.stat().st_size>0,name
   if name.endswith('.zip'):
    with zipfile.ZipFile(path) as z:assert z.testzip() is None
- from generator.catalogue_audit import fingerprint
- audit=json.loads((folder/'catalogue-audit.json').read_text())
- assert len(audit['entries'])==160
- audit_by_id={r['id']:r for r in audit['entries']}
- assert set(audit_by_id)=={r['id'] for r in rows}
- for row in rows:
-  assert audit_by_id[row['id']]['content_sha256']==fingerprint(row), row['id']
+ if not public:
+  from generator.catalogue_audit import fingerprint
+  audit=json.loads((folder/'catalogue-audit.json').read_text())
+  assert len(audit['entries'])==160
+  audit_by_id={r['id']:r for r in audit['entries']}
+  assert set(audit_by_id)=={r['id'] for r in rows}
+  for row in rows:
+   assert audit_by_id[row['id']]['content_sha256']==fingerprint(row), row['id']
  benchmarks=json.loads((folder/'benchmarks.json').read_text())
  assert len(benchmarks['comparisons'])==71
  for result in benchmarks['comparisons']:
@@ -49,7 +50,10 @@ def check(folder, public=False):
   assert not archive.exists(), 'Research archive must stay local'
   assert not list(folder.rglob('*.zip')), 'Support archives not cleared'
   assert all(not r['code'] or r['id'] in (INDEPENDENT | LICENSED) for r in rows)
-  allowed=set(files)|{'catalog.json','.nojekyll','rights.html','figure-inventory.csv','figure-review.json','publication-review.json'}
+  assert all('catalogue_audit' not in r and 'reference_audit' not in r for r in rows), 'Internal reviews must not be published'
+  for name in ['catalogue-audit.json','catalogue-audit.csv','figure-inventory.csv','figure-review.json','publication-review.json','reference-checks']:
+   assert not (folder/name).exists(), f'Internal review export: {name}'
+  allowed=set(files)|{'catalog.json','.nojekyll','rights.html'}
   actual={str(p.relative_to(folder)) for p in folder.rglob('*') if p.is_file()}
   assert actual==allowed, (actual-allowed,allowed-actual)
  print(len(rows),'records and',len(files),'assets checked')

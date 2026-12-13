@@ -94,12 +94,15 @@ def stage(destination):
         raise SystemExit('Staging must not replace the workspace or an ancestor.')
     destination.mkdir(parents=True)
     rows=json.loads((ROOT/'dist/catalog.json').read_text())
-    for name in ['index.html','favicon.svg','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','catalogue-audit.json','catalogue-audit.csv','style.css','.nojekyll','rights.html']:
+    for name in ['index.html','favicon.svg','app.js','benchmarks.js','benchmarks.json','benchmark-comparisons.csv','style.css','.nojekyll','rights.html']:
         target=destination/'dist'/name;target.parent.mkdir(exist_ok=True)
         shutil.copyfile(ROOT/'dist'/name,target)
-    for directory in ['plots','figure-data','reference-checks']:
+    for directory in ['plots','figure-data']:
         shutil.copytree(ROOT/'dist'/directory,destination/'dist'/directory)
     for r in rows:
+        r.pop('catalogue_audit', None)
+        r.pop('reference_audit', None)
+        r['reference'] = r['reference'].replace(' Recomputed by the reference recipe below.', '')
         review=decision(r)
         original_code=r['code']
         for field, folder, suffix in [('code','stan','stan'),('data','data','json'),('support','support','zip')]:
@@ -119,9 +122,44 @@ def stage(destination):
     for directory in ['generator','docs','.github','tests']:
         shutil.copytree(ROOT/directory,destination/directory,ignore=shutil.ignore_patterns('__pycache__'))
     (destination/'.gitignore').write_text('.venv/\n__pycache__/\nregenerated/\npublic-release/\nresearch/\n.DS_Store\n')
-    inventory(rows,destination/'dist')
-    # Inventory the unfiltered local catalogue separately in docs, and expose
-    # the actual public availability beside the website's exported inventory.
+    # Internal editorial records never enter the public snapshot.
+    private_files = [
+        'AGENTS.md', 'docs/figure-inventory.csv', 'docs/figure-review.json',
+        'docs/publication-review.json', 'docs/independent-audit.md',
+        'docs/reference-audit.md', 'docs/scientific-review.md', 'docs/validation.md',
+        'generator/catalogue_audit.py', 'generator/audit_entries.py',
+        'generator/inputs/catalogue-review-notes.json',
+        'generator/inputs/citation-audit.json', 'generator/inputs/catalogue-corrections.json',
+    ]
+    for name in private_files:
+        (destination/name).unlink(missing_ok=True)
+    # Keep numerical regression fixtures, excluding editorial audit fields.
+    fixture_path=destination/'generator/inputs/entry-audits.json'
+    fixtures=json.loads(fixture_path.read_text())
+    fixture_path.write_text(json.dumps({key:{field:value[field] for field in
+        ('expected','expected_summary','reference_type','limitations')} for key,value in fixtures.items()},indent=2)+'\n')
+    (destination/'README.md').write_text("""# Posterior Zoo
+
+A paper-backed visual catalogue of challenging distributions.
+
+Website: https://nikola-sur.github.io/posterior-zoo/
+
+## Local preview
+
+Run `python3 manage.py check --public`, then
+`python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`.
+
+## Reproducible calculations
+
+Install `requirements.txt`, then run `python -m unittest discover -s tests`
+and `python -m generator.reference_checks --all`.
+These finite reference calculations are not sampler benchmarks.
+
+## Publication
+
+GitHub Actions validates this snapshot and deploys `dist/` to GitHub Pages.
+Read RIGHTS.md and THIRD_PARTY_NOTICES.md for reuse information.
+""")
     receipts={str(p.relative_to(destination)):hashlib.sha256(p.read_bytes()).hexdigest()
               for p in sorted(destination.rglob('*')) if p.is_file()}
     (destination/'docs/release-files.json').write_text(json.dumps(receipts,indent=2)+'\n')
